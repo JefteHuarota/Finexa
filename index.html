@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finexa · Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F5F7;
+  --card:#FFFFFF;
+  --ink:#14151A;
+  --text:#15161A;
+  --text-soft:#8A8D97;
+  --text-faint:#B7B9C2;
+  --border:#E8E8EC;
+  --green:#158F5F;
+  --green-bg:#E5F7EF;
+  --red:#D6393E;
+  --red-bg:#FDECEC;
+  --amber:#AD760A;
+  --amber-bg:#FCF1DC;
+  --blue:#3457D5;
+  --blue-bg:#EAF0FD;
+  --accent:#3F4FE0;
+}
+*{box-sizing:border-box;}
+html,body{height:100%;}
+body{
+  margin:0;
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;}
+ul{list-style:none;margin:0;padding:0;}
+h1,h2,h3,h4{margin:0;}
+p{margin:0;}
+.disp{font-family:'Manrope',sans-serif;}
+
+.app{display:flex;min-height:100vh;}
+
+/* Sidebar */
+.sidebar{width:254px;flex-shrink:0;background:#fff;border-right:1px solid var(--border);padding:24px 16px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto;}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 26px;}
+.brand-mark{width:32px;height:32px;border-radius:9px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex-shrink:0;}
+.brand-name{font-size:19px;font-weight:800;letter-spacing:-.03em;}
+
+.nav{display:flex;flex-direction:column;gap:3px;}
+.nav-item{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:12px;color:var(--text-soft);font-size:14px;font-weight:600;cursor:pointer;transition:background .15s,color .15s;user-select:none;}
+.nav-item svg{width:18px;height:18px;flex-shrink:0;}
+.nav-item:hover{background:#F2F2F5;color:var(--text);}
+.nav-item.active{background:var(--ink);color:#fff;}
+.sidebar-spacer{flex:1;min-height:14px;}
+
+.promo{margin:6px 4px 14px;padding:18px 16px;border-radius:18px;background:var(--ink);color:#fff;}
+.promo-icon{width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;margin-bottom:12px;}
+.promo-icon svg{width:15px;height:15px;}
+.promo h4{font-size:13.5px;font-weight:700;margin:0 0 4px;}
+.promo p{font-size:12px;color:rgba(255,255,255,.62);line-height:1.5;margin:0 0 14px;}
+.promo button{width:100%;background:#fff;color:var(--ink);border:none;padding:9px;border-radius:11px;font-size:12.5px;font-weight:700;cursor:pointer;}
+.promo button:hover{background:#EDEDF0;}
+
+.sidebar-footer{display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--border);padding-top:10px;}
+
+/* Main */
+.main{flex:1;padding:26px 32px 60px;min-width:0;height:100vh;overflow-y:auto;}
+
+.topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:20px;}
+.page-title{font-size:25px;font-weight:800;letter-spacing:-.03em;}
+.page-sub{color:var(--text-soft);font-size:13.5px;margin-top:3px;}
+.topbar-right{display:flex;align-items:center;gap:12px;}
+.search{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--border);border-radius:999px;padding:9px 16px;color:var(--text-faint);width:210px;flex-shrink:0;}
+.search svg{width:16px;height:16px;flex-shrink:0;}
+.search input{border:none;outline:none;background:transparent;font-family:inherit;font-size:13.5px;color:var(--text);width:100%;}
+.search input::placeholder{color:var(--text-faint);}
+.icon-btn{width:38px;height:38px;border-radius:999px;background:#fff;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text-soft);cursor:pointer;position:relative;flex-shrink:0;}
+.icon-btn svg{width:17px;height:17px;}
+.icon-btn .ping{position:absolute;top:8px;right:9px;width:7px;height:7px;border-radius:999px;background:var(--red);border:1.5px solid #fff;}
+.avatar{width:38px;height:38px;border-radius:999px;background:#3A3D46;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;}
+.avatar svg{width:18px;height:18px;}
+
+.filters-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px;position:relative;}
+.pill-group{display:flex;background:#fff;border:1px solid var(--border);padding:4px;border-radius:999px;gap:2px;position:relative;}
+.pill{padding:8px 17px;border-radius:999px;font-size:13px;font-weight:600;color:var(--text-soft);cursor:pointer;}
+.pill.active{background:var(--ink);color:#fff;}
+.pill-dropdown{position:absolute;top:calc(100% + 8px);left:0;background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:0 14px 30px rgba(20,20,25,.14);padding:8px;display:none;z-index:90;min-width:190px;max-height:250px;overflow-y:auto;}
+.pill-dropdown.open{display:block;}
+.pill-dropdown-item{padding:9px 12px;border-radius:10px;font-size:13px;font-weight:600;color:var(--text);cursor:pointer;}
+.pill-dropdown-item:hover{background:#F2F2F5;}
+.date-badge{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--border);padding:9px 16px;border-radius:999px;font-size:13px;font-weight:600;color:var(--text);}
+.date-badge svg{width:15px;height:15px;color:var(--text-soft);}
+
+/* Views */
+.view{display:none;}
+.view.active{display:block;}
+
+/* KPI */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:18px;}
+.kpi-card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:20px 20px 18px;box-shadow:0 1px 2px rgba(20,20,25,.03);}
+.kpi-card.dark{background:var(--ink);border:none;color:#fff;}
+.kpi-label{font-size:13px;color:var(--text-soft);font-weight:600;margin-bottom:16px;}
+.kpi-card.dark .kpi-label{color:rgba(255,255,255,.55);}
+.kpi-value{font-size:23px;font-weight:800;letter-spacing:-.02em;margin-bottom:10px;}
+.kpi-trend{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;}
+.kpi-trend svg{width:12px;height:12px;flex-shrink:0;}
+.kpi-trend.positive{color:var(--green);}
+.kpi-trend.negative{color:var(--red);}
+.kpi-trend .muted{color:var(--text-soft);font-weight:500;}
+.kpi-card.dark .kpi-trend .muted{color:rgba(255,255,255,.5);}
+
+/* Charts row */
+.charts-row{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-bottom:18px;}
+.analytics-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px;}
+.card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:22px;box-shadow:0 1px 2px rgba(20,20,25,.03);}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;}
+.card-title{font-size:15.5px;font-weight:700;}
+.card-round-btn{width:32px;height:32px;border-radius:999px;background:#F2F2F5;display:flex;align-items:center;justify-content:center;color:var(--text-soft);cursor:pointer;flex-shrink:0;border:none;}
+.card-round-btn svg{width:15px;height:15px;}
+
+.bar-chart-wrap{display:flex;gap:16px;}
+.bar-axis{display:flex;flex-direction:column;justify-content:space-between;font-size:11px;color:var(--text-faint);text-align:right;height:206px;flex-shrink:0;}
+.bar-plot-col{flex:1;display:flex;flex-direction:column;min-width:0;}
+.bar-plot{height:206px;display:flex;align-items:flex-end;gap:14px;border-bottom:1px solid var(--border);}
+.bar-col{flex:1;height:100%;display:flex;align-items:flex-end;}
+.bar{width:100%;max-width:36px;margin:0 auto;border-radius:8px 8px 3px 3px;background:var(--ink);min-height:4px;}
+.bar.current{background:var(--accent);}
+.bar-labels{display:flex;gap:14px;padding-top:12px;}
+.bar-labels span{flex:1;text-align:center;font-size:11.5px;color:var(--text-soft);font-weight:600;}
+.bar-labels span.current{color:var(--text);font-weight:800;}
+
+.side-col{display:flex;flex-direction:column;gap:16px;}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+.nav-arrow{width:26px;height:26px;border-radius:999px;background:#F2F2F5;display:flex;align-items:center;justify-content:center;color:var(--text-soft);cursor:pointer;flex-shrink:0;border:none;}
+.nav-arrow svg{width:13px;height:13px;}
+.cal-title{font-size:14.5px;font-weight:700;}
+.cal-strip{display:flex;gap:5px;}
+.cal-day{flex:1;text-align:center;border-radius:14px;padding:11px 2px;}
+.cal-day .dow{display:block;font-size:11px;color:var(--text-faint);margin-bottom:8px;font-weight:600;}
+.cal-day .num{font-size:14.5px;font-weight:700;}
+.cal-day.today{background:var(--ink);}
+.cal-day.today .dow{color:rgba(255,255,255,.5);}
+.cal-day.today .num{color:#fff;}
+
+.gauge-card{display:flex;align-items:center;gap:16px;}
+.gauge-ring{position:relative;width:76px;height:76px;flex-shrink:0;}
+.gauge-ring svg{transform:rotate(-90deg);width:100%;height:100%;}
+.gauge-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;}
+.gauge-info h4{font-size:12.5px;font-weight:700;margin:0 0 8px;}
+
+/* Sections */
+.section-card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:22px;margin-bottom:18px;box-shadow:0 1px 2px rgba(20,20,25,.03);}
+.section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px;flex-wrap:wrap;}
+.section-head h3{font-size:16px;font-weight:700;margin:0 0 4px;}
+.section-head p{font-size:13px;color:var(--text-soft);}
+.section-head p b{color:var(--red);}
+.ghost-btn{background:#F2F2F5;border:none;padding:9px 16px;border-radius:999px;font-size:12.5px;font-weight:700;color:var(--text);cursor:pointer;flex-shrink:0;}
+.ghost-btn:hover{background:#E7E7EB;}
+
+.table-scroll{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;min-width:680px;}
+th{text-align:left;font-size:11.5px;font-weight:700;color:var(--text-faint);text-transform:uppercase;letter-spacing:.03em;padding:0 14px 12px;border-bottom:1px solid var(--border);white-space:nowrap;}
+td{padding:13px 14px;font-size:13.5px;border-bottom:1px solid var(--border);white-space:nowrap;}
+tbody tr:last-child td{border-bottom:none;}
+.client-cell{display:flex;align-items:center;gap:10px;font-weight:700;}
+.avatar-sm{width:30px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;color:#fff;flex-shrink:0;}
+
+.badge{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap;}
+.badge svg{width:11px;height:11px;}
+.badge.green{background:var(--green-bg);color:var(--green);}
+.badge.blue{background:var(--blue-bg);color:var(--blue);}
+.badge.amber{background:var(--amber-bg);color:var(--amber);}
+.badge.red{background:var(--red-bg);color:var(--red);}
+
+.link-danger{background:none;border:none;color:var(--red);font-weight:700;font-size:12px;cursor:pointer;padding:0;}
+.link-danger:hover{text-decoration:underline;}
+.reconcile-cell{display:flex;align-items:center;gap:10px;}
+.btn-chip{background:#F2F2F5;border:none;padding:6px 12px;border-radius:999px;font-size:11.5px;font-weight:700;color:var(--text);cursor:pointer;flex-shrink:0;}
+.btn-chip:hover{background:#E7E7EB;}
+
+/* Severity meter + call dots */
+.severity{display:flex;flex-direction:column;gap:6px;min-width:66px;}
+.sev-days{font-size:12.5px;font-weight:700;}
+.sev-track{width:100%;height:4px;border-radius:99px;background:#EDEDF0;overflow:hidden;}
+.sev-fill{height:100%;border-radius:99px;}
+.sev-fill.red{background:var(--red);}
+.sev-fill.amber{background:var(--amber);}
+.call-dots{display:flex;gap:3px;align-items:center;}
+.call-dots span{width:6px;height:6px;border-radius:999px;background:#E5E5E9;}
+.call-dots span.on{background:var(--ink);}
+
+/* Progress mini (créditos) */
+.progress-mini{display:flex;flex-direction:column;gap:5px;min-width:70px;}
+.p-label{font-size:12px;font-weight:700;}
+.p-track{width:100%;height:5px;border-radius:99px;background:#EDEDF0;}
+.p-fill{height:100%;border-radius:99px;background:var(--accent);}
+
+/* Toggle switch (cobranza) */
+.switch{position:relative;display:inline-flex;align-items:center;cursor:pointer;}
+.switch input{position:absolute;opacity:0;width:0;height:0;}
+.switch-track{width:38px;height:22px;border-radius:999px;background:#E5E5E9;position:relative;transition:background .2s;display:inline-block;}
+.switch-thumb{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:999px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .2s;}
+.switch input:checked + .switch-track{background:var(--ink);}
+.switch input:checked + .switch-track .switch-thumb{transform:translateX(16px);}
+
+/* Analytics: donut, line chart, rank list */
+.donut-wrap{display:flex;align-items:center;gap:22px;}
+.donut{width:126px;height:126px;border-radius:50%;position:relative;flex-shrink:0;}
+.donut-hole{position:absolute;inset:20px;background:#fff;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.donut-hole span{font-size:19px;font-weight:800;}
+.donut-hole small{font-size:10.5px;color:var(--text-soft);font-weight:600;}
+.donut-legend{display:flex;flex-direction:column;gap:10px;}
+.legend-row{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--text);}
+.legend-row .ldot{width:9px;height:9px;border-radius:999px;flex-shrink:0;display:inline-block;}
+.line-chart{width:100%;height:150px;}
+.line-chart-labels{display:flex;justify-content:space-between;padding:0 4px;margin-top:4px;}
+.line-chart-labels span{font-size:11.5px;color:var(--text-soft);font-weight:600;}
+.rank-list{display:flex;flex-direction:column;gap:14px;}
+.rank-row{display:grid;grid-template-columns:150px 1fr auto;align-items:center;gap:12px;}
+.rank-name{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.rank-track{height:8px;border-radius:99px;background:#EDEDF0;overflow:hidden;}
+.rank-fill{height:100%;border-radius:99px;background:var(--red);}
+.rank-amt{font-size:13px;font-weight:700;color:var(--text-soft);white-space:nowrap;}
+
+.page-footer{text-align:center;font-size:12px;color:var(--text-faint);padding:14px 0 6px;}
+
+/* Assistant (full page) */
+.view[data-view="asistente"]{display:none;}
+.view[data-view="asistente"].active{display:flex;flex-direction:column;height:calc(100vh - 86px);}
+.assistant-shell{flex:1;display:flex;flex-direction:column;min-height:0;background:#fff;border:1px solid var(--border);border-radius:20px;padding:20px 22px;box-shadow:0 1px 2px rgba(20,20,25,.03);}
+.assistant-header{display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--border);}
+.assistant-header-left{display:flex;align-items:center;gap:12px;}
+.assistant-icon{width:38px;height:38px;border-radius:11px;background:var(--ink);display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;}
+.assistant-icon svg{width:18px;height:18px;}
+.assistant-header-left h2{font-size:16px;font-weight:800;}
+.assistant-header-left .tag{display:inline-block;margin-top:3px;font-size:10.5px;font-weight:700;color:var(--amber);background:var(--amber-bg);padding:2px 8px;border-radius:999px;}
+.assistant-body{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding:18px 2px;}
+.assistant-suggestions{display:flex;flex-wrap:wrap;gap:8px;padding:2px 2px 14px;}
+.assistant-input-row{display:flex;gap:10px;padding-top:12px;border-top:1px solid var(--border);}
+
+.msg{max-width:74%;padding:11px 14px;border-radius:16px;font-size:13.5px;line-height:1.6;}
+.msg.wide{max-width:96%;}
+.msg.bot{background:#F2F2F5;align-self:flex-start;border-bottom-left-radius:4px;}
+.msg.user{background:var(--ink);color:#fff;align-self:flex-end;border-bottom-right-radius:4px;}
+.msg ul{margin:8px 0 0;padding:0 0 0 16px;list-style:disc;}
+.msg li{margin-bottom:3px;}
+.msg p{margin-bottom:2px;}
+
+.chat-table-wrap{margin-top:10px;border:1px solid var(--border);border-radius:12px;overflow:auto;background:#fff;}
+.chat-table{width:100%;border-collapse:collapse;min-width:0;}
+.chat-table th{background:#F7F7F9;text-align:left;padding:8px 10px;font-size:11.5px;font-weight:700;color:var(--text-soft);cursor:pointer;user-select:none;white-space:nowrap;text-transform:none;letter-spacing:0;border-bottom:1px solid var(--border);}
+.chat-table th:hover{color:var(--text);}
+.chat-table td{padding:8px 10px;font-size:12.5px;border-top:1px solid var(--border);white-space:nowrap;}
+
+.typing-ind{display:flex;gap:4px;padding:13px 15px;background:#F2F2F5;border-radius:16px;border-bottom-left-radius:4px;align-self:flex-start;width:fit-content;}
+.typing-ind span{width:6px;height:6px;border-radius:999px;background:#B7B9C2;animation:blink 1.1s infinite ease-in-out;}
+.typing-ind span:nth-child(2){animation-delay:.18s;}
+.typing-ind span:nth-child(3){animation-delay:.36s;}
+@keyframes blink{0%,80%,100%{opacity:.25;}40%{opacity:1;}}
+
+.chip{background:#fff;border:1px solid var(--border);border-radius:999px;padding:7px 13px;font-size:12px;font-weight:700;color:var(--text);cursor:pointer;}
+.chip:hover{background:#F2F2F5;}
+
+.chat-input{flex:1;border:1px solid var(--border);border-radius:999px;padding:12px 18px;font-size:13.5px;font-family:inherit;outline:none;color:var(--text);}
+.chat-input:focus{border-color:#C9CAD2;}
+.chat-send{width:44px;height:44px;border-radius:999px;background:var(--ink);border:none;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;}
+.chat-send svg{width:17px;height:17px;}
+.chat-send:hover{background:#000;}
+
+@media (max-width:1100px){
+  .charts-row{grid-template-columns:1fr;}
+  .analytics-row{grid-template-columns:1fr;}
+  .kpi-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media (max-width:720px){
+  .sidebar{display:none;}
+  .main{padding:20px 16px 60px;}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark disp">F</div>
+      <div class="brand-name disp">Finexa</div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-item active" data-nav data-view="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/></svg>
+        Dashboard
+      </div>
+      <div class="nav-item" data-nav data-view="clientes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.7-3.4 3-5.2 5.5-5.2s4.8 1.8 5.5 5.2"/><circle cx="17.4" cy="9" r="2.6"/><path d="M16 14.4c2.2.3 3.8 1.9 4.3 4.4"/></svg>
+        Clientes
+      </div>
+      <div class="nav-item" data-nav data-view="creditos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="2.4"/><path d="M2.5 10h19"/><path d="M6.2 15h4"/></svg>
+        Créditos
+      </div>
+      <div class="nav-item" data-nav data-view="cartera">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.3 22 20.5H2Z"/><path d="M12 10v4"/><path d="M12 17.1h.01"/></svg>
+        Cartera vencida
+      </div>
+      <div class="nav-item" data-nav data-view="cobranza">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3.1l1.3 4.3-2 1.6a12 12 0 0 0 5.5 5.6l1.6-2 4.3 1.3V18a2 2 0 0 1-2.1 2A16.4 16.4 0 0 1 3 5.1 2 2 0 0 1 5 4Z"/></svg>
+        Cobranza
+      </div>
+      <div class="nav-item" data-nav data-view="conciliacion">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.2A8 8 0 0 0 6.3 6.3L4 8.6"/><path d="M4 4v4.6h4.6"/><path d="M4 12.8a8 8 0 0 0 13.7 4.7L20 15.2"/><path d="M20 20v-4.6h-4.6"/></svg>
+        Conciliación
+      </div>
+      <div class="nav-item" data-nav data-view="analitica">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M12 20V4"/><path d="M20 20v-7"/></svg>
+        Analítica
+      </div>
+      <div class="nav-item" data-nav data-view="asistente">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l1.8 5.2 5.2 1.8-5.2 1.8L12 17.5l-1.8-5.2L5 10.5l5.2-1.8L12 2.5z"/></svg>
+        Asistente IA
+      </div>
+    </nav>
+
+    <div class="sidebar-spacer"></div>
+
+    <div class="promo">
+      <div class="promo-icon">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l1.8 5.2 5.2 1.8-5.2 1.8L12 17.5l-1.8-5.2L5 10.5l5.2-1.8L12 2.5z"/></svg>
+      </div>
+      <h4>Asistente IA</h4>
+      <p>Genera reportes de cartera y consulta datos con lenguaje natural.</p>
+      <button id="promoOpenChat">Probar el asistente</button>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 13.5a7.7 7.7 0 0 0 0-3l2-1.6-2-3.4-2.4.8a7.6 7.6 0 0 0-2.6-1.5L16 2.2h-4l-.4 2.6a7.6 7.6 0 0 0-2.6 1.5l-2.4-.8-2 3.4 2 1.6a7.7 7.7 0 0 0 0 3l-2 1.6 2 3.4 2.4-.8a7.6 7.6 0 0 0 2.6 1.5l.4 2.6h4l.4-2.6a7.6 7.6 0 0 0 2.6-1.5l2.4.8 2-3.4Z"/></svg>
+        Configuración
+      </div>
+      <div class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.3"/><path d="M9.3 9.3a2.8 2.8 0 1 1 3.9 2.6c-.9.5-1.4 1-1.4 2.1"/><path d="M12 17.1h.01"/></svg>
+        Centro de ayuda
+      </div>
+      <div class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h4"/><path d="M16 16l4-4-4-4"/><path d="M20 12H9"/></svg>
+        Cerrar sesión
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <div class="page-title disp" id="pageTitle">Dashboard</div>
+        <div class="page-sub" id="pageSub">Resumen general de la cartera · Finexa Financiera</div>
+      </div>
+      <div class="topbar-right">
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" placeholder="Buscar cliente, crédito...">
+        </div>
+        <div class="icon-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 4 1.5 5.5 2 6.3H4c.5-.8 2-2.3 2-6.3Z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>
+          <span class="ping"></span>
+        </div>
+        <div class="avatar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.2-4.2 4-6.4 7.5-6.4s6.3 2.2 7.5 6.4"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="filters-row" id="filtersRow">
+      <div class="pill-group" id="pillGroup">
+        <div class="pill" data-pill="dia">Día</div>
+        <div class="pill" data-pill="semana">Semana</div>
+        <div class="pill active" data-pill="mes">Mes</div>
+        <div class="pill" data-pill="anio">Año</div>
+        <div class="pill-dropdown" id="pillDropdown"></div>
+      </div>
+      <div class="date-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2.4"/><path d="M3.5 10h17"/><path d="M8 3v4M16 3v4"/></svg>
+        <span id="dateBadgeText">1 – 31 Ago 2026</span>
+      </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="view active" data-view="dashboard">
+      <section class="kpi-grid">
+        <div class="kpi-card dark">
+          <div class="kpi-label">Cartera total</div>
+          <div class="kpi-value disp">$14,382,600</div>
+          <div class="kpi-trend positive">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 10 10l4 4 6-7"/><path d="M15 7h5v5"/></svg>
+            4.2% <span class="muted">vs. mes anterior</span>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Clientes activos</div>
+          <div class="kpi-value disp">1,284</div>
+          <div class="kpi-trend positive">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 10 10l4 4 6-7"/><path d="M15 7h5v5"/></svg>
+            1.7% <span class="muted">vs. mes anterior</span>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Cartera vencida</div>
+          <div class="kpi-value disp">$342,750</div>
+          <div class="kpi-trend negative">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 10 10l4 4 6-7"/><path d="M15 7h5v5"/></svg>
+            12.4% <span class="muted">vs. mes anterior</span>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Tasa de morosidad</div>
+          <div class="kpi-value disp">2.38%</div>
+          <div class="kpi-trend positive">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8 10 14l4-4 6 7"/><path d="M15 17h5v-5"/></svg>
+            0.3 pp <span class="muted">vs. mes anterior</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="charts-row">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Cartera y cobranza mensual</div>
+            <button class="card-round-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+            </button>
+          </div>
+          <div class="bar-chart-wrap">
+            <div class="bar-axis">
+              <span>1.6M</span><span>1.2M</span><span>800K</span><span>400K</span><span>0</span>
+            </div>
+            <div class="bar-plot-col">
+              <div class="bar-plot">
+                <div class="bar-col"><div class="bar" style="height:74%"></div></div>
+                <div class="bar-col"><div class="bar" style="height:84%"></div></div>
+                <div class="bar-col"><div class="bar" style="height:61%"></div></div>
+                <div class="bar-col"><div class="bar" style="height:89%"></div></div>
+                <div class="bar-col"><div class="bar" style="height:79%"></div></div>
+                <div class="bar-col"><div class="bar current" style="height:94%"></div></div>
+              </div>
+              <div class="bar-labels">
+                <span>Mar</span><span>Abr</span><span>May</span><span>Jun</span><span>Jul</span><span class="current">Ago</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="side-col">
+          <div class="card">
+            <div class="cal-head">
+              <button class="nav-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5-7 7 7 7"/></svg></button>
+              <div class="cal-title">Agosto 2026</div>
+              <button class="nav-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 5 7 7-7 7"/></svg></button>
+            </div>
+            <div class="cal-strip">
+              <div class="cal-day"><span class="dow">Mié</span><span class="num">19</span></div>
+              <div class="cal-day"><span class="dow">Jue</span><span class="num">20</span></div>
+              <div class="cal-day"><span class="dow">Vie</span><span class="num">21</span></div>
+              <div class="cal-day today"><span class="dow">Sáb</span><span class="num">22</span></div>
+              <div class="cal-day"><span class="dow">Dom</span><span class="num">23</span></div>
+            </div>
+          </div>
+
+          <div class="card gauge-card">
+            <div class="gauge-ring">
+              <svg viewBox="0 0 80 80">
+                <circle cx="40" cy="40" r="34" fill="none" stroke="#EFEFF2" stroke-width="7"/>
+                <circle cx="40" cy="40" r="34" fill="none" stroke="#17181C" stroke-width="7" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="38.5"/>
+              </svg>
+              <div class="gauge-num disp">82%</div>
+            </div>
+            <div class="gauge-info">
+              <h4>Cartera al corriente</h4>
+              <div class="kpi-trend positive">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 10 10l4 4 6-7"/><path d="M15 7h5v5"/></svg>
+                0.9% <span class="muted">vs. mes anterior</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- CLIENTES -->
+    <div class="view" data-view="clientes">
+      <section class="section-card">
+        <div class="section-head">
+          <div><h3>Directorio de clientes</h3><p>9 clientes registrados</p></div>
+          <button class="ghost-btn">Nuevo cliente</button>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Cliente</th><th>Teléfono</th><th>Créditos activos</th><th>Saldo total</th><th>Estado</th><th>Cliente desde</th></tr></thead>
+            <tbody>
+              <tr><td><div class="client-cell"><div class="avatar-sm" style="background:#3F9C7B">AH</div>Alejandro Hernández</div></td><td>452 108 5521</td><td>1</td><td>$5,000</td><td><span class="badge green">Al día</span></td><td>Ene 2026</td></tr>
+              <tr><td><div class="client-cell"><div class="avatar-sm" style="background:#4C7EA8">RM</div>Roberto Martínez</div></td><td>443 220 9087</td><td>1</td><td>$35,000</td><td><span class="badge blue">Pagado</span></td><td>Oct 2025</td></tr>
+              <tr><td><div class="client-cell"><div class="avatar-sm" style="background:#C98A3E">AP</div>Adrián Paz</div></td><td>351 664 0219</td><td>1</td><td>$4,200</td><td><span class="badge amber">Pago parcial</span></td><td>Mar 2026</td></tr>
+              <tr><td><div class="client-cell"><div class="avatar-sm" style="background:#6A6FBF">AT</div>Andrew Telles</div></td><td>555 019 4432</td><td>1</td><td>$7,000</td><td><span class="badge blue">Pagado</span></td><td>Dic 2025</td></tr>
+              <tr><td><div class="client-cell"><div class="avatar-sm" style="background:#D0645F">JR</div>Jesús Rodríguez</div></td><td>443 587 2201</td><td>1</td><td>$23,000</td><td><span class="badge red">Atrasado</span></td><td>Feb 2026</td></tr>
+              <tr><td><div class="client-cell"><div class="avatar-sm" style="background:#8A6FBF">RS</div>Rodrigo Suárez</div></td><td>452 330 1187</td><td>1</td><td>$10,000</td><td><span class="badge red">Atrasado</span></td><td>Abr 2026</td></tr>
+              <tr><td><div class="client-cell"><div class="avatar-sm" style="background:#D0645F">MG</div>Marina Gómez Vidal</div></td><td>351 998 4420</td><td>1</td><td>$42,000</td><td><span class="badge red">Atrasado</span></td><td>Nov 2025</td></tr>
+              <tr><td><div class="client-cell"><div class="avatar-sm" style="background:#4C7EA8">CD</div>Carlos Delgado Ruiz</div></td><td>443 771 0093</td><td>1</td><td>$8,200</td><td><span class="badge red">Atrasado</span></td><td>May 2026</td></tr>
+              <tr><td><div class="client-cell"><div class="avatar-sm" style="background:#3F9C7B">ML</div>María Fernanda López</div></td><td>452 664 2298</td><td>1</td><td>$15,500</td><td><span class="badge amber">Atrasado</span></td><td>Jun 2026</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- CREDITOS -->
+    <div class="view" data-view="creditos">
+      <section class="section-card">
+        <div class="section-head">
+          <div><h3>Créditos otorgados</h3><p>Créditos activos y su progreso de pago</p></div>
+          <button class="ghost-btn">Nuevo crédito</button>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Cliente</th><th>Crédito</th><th>Tipo</th><th>Monto</th><th>Progreso</th><th>Tasa</th><th>Estado</th></tr></thead>
+            <tbody>
+              <tr><td><div class="client-cell"><div class="avatar-sm" style="background:#3F9C7B">AH</div>Alejandro Hernández</div></td><td>#1</td><td>Personal</td><td>$5,000</td><td><div class="progress-mini"><span class="p-label">1 / 12</span><div class="p-track"><div class="p-fill" style="width:8%"></div></div></div></td><td>24% anual</td><td><span class="badge green">Activo</span></td></tr>
+              <tr><td><div class="client-cell"><div class="avatar-sm" style="background:#4C7EA8">RM</div>Roberto Martínez</div></td><td>#40</td><td>Empresarial</td><td>$35,000</td><td><div class="progress-mini"><span class="p-label">7 / 40</span><div class="p-track"><div class="p-fill" style="width:18%"></div></div></div></td><td>19% anual</td><td><span class="badge green">Activo</span></td></tr>
+              <tr><td><div class="client-cell"><div class="avatar-sm" style="background:#C98A3E">AP</div>Adrián Paz</div></td><td>#70</td><td>Personal</td><td>$4,200</td><td><div class="progress-mini"><span class="p-label">5 / 70</span><div class="p-track"><div class="p-fill" style="width:7%"></div></div></div></td><td>26% anual</td><td><span class="badge green">Activo</span></td></tr>
+              <tr><td><div class="client-cell"><div class="avatar-sm" style="background:#6A6FBF">AT</div>Andrew Telles</div></td><td>#93</td><td>Empresarial</td><td>$7,000</td><td><div class="progress-mini"><span class="p-label">40 / 93</span><div class="p-track"><div class="p-fill" style="width:43%"></div></div></div></td><td>18% anual</td><td><span class="badge green">Activo</span></td></tr>
+              <tr><td><div class="client-cell"><div class="avatar-sm" style="background:#D0645F">JR</div>Jesús Rodríguez</div></td><td>#2</td><td>Personal</td><td>$23,000</td><td><div class="progress-mini"><span class="p-label">29 / 36</span><div class="p-track"><div class="p-fill" style="width:81%"></div></div></div></td><td>25% anual</td><td><span class="badge red">Vencido</span></td></tr>
+              <tr><td><div class="client-cell"><div class="avatar-sm" style="background:#8A6FBF">RS</div>Rodrigo Suárez</div></td><td>#4</td><td>Personal</td><td>$10,000</td><td><div class="progress-mini"><span class="p-label">13 / 18</span><div class="p-track"><div class="p-fill" style="width:72%"></div></div></div></td><td>25% anual</td><td><span class="badge red">Vencido</span></td></tr>
+              <tr><td><div class="client-cell"><div class="avatar-sm" style="background:#9B9F45">ST</div>Sofía Ramírez Torres</div></td><td>#12</td><td>Personal</td><td>$6,000</td><td><div class="progress-mini"><span class="p-label">12 / 12</span><div class="p-track"><div class="p-fill" style="width:100%"></div></div></div></td><td>22% anual</td><td><span class="badge blue">Liquidado</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- CARTERA VENCIDA -->
+    <div class="view" data-view="cartera">
+      <section class="section-card">
+        <div class="section-head">
+          <div>
+            <h3>Cartera vencida</h3>
+            <p><b>47 clientes</b> con pagos atrasados · $342,750 en total</p>
+          </div>
+          <button class="ghost-btn">Ver todos</button>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>Cliente</th><th>Crédito</th><th>Cuota</th><th>Fecha esperada</th><th>Días de atraso</th><th>Monto vencido</th><th>Llamadas</th><th>Acciones</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><div class="client-cell"><div class="avatar-sm" style="background:#D0645F">MG</div>Marina Gómez Vidal</div></td>
+                <td>#31</td><td>3 / 24</td><td>20/05/2026</td>
+                <td><div class="severity"><span class="sev-days">35 días</span><div class="sev-track"><div class="sev-fill red" style="width:88%"></div></div></div></td>
+                <td>$42,000</td>
+                <td><div class="call-dots" aria-label="6 llamadas"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span></div></td>
+                <td><button class="link-danger">Detener cobranza</button></td>
+              </tr>
+              <tr>
+                <td><div class="client-cell"><div class="avatar-sm" style="background:#C98A3E">JR</div>Jesús Rodríguez</div></td>
+                <td>#2</td><td>29 / 36</td><td>31/05/2026</td>
+                <td><div class="severity"><span class="sev-days">24 días</span><div class="sev-track"><div class="sev-fill red" style="width:60%"></div></div></div></td>
+                <td>$23,000</td>
+                <td><div class="call-dots" aria-label="3 llamadas"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span><span></span></div></td>
+                <td><button class="link-danger">Detener cobranza</button></td>
+              </tr>
+              <tr>
+                <td><div class="client-cell"><div class="avatar-sm" style="background:#4C7EA8">CD</div>Carlos Delgado Ruiz</div></td>
+                <td>#55</td><td>22 / 30</td><td>02/06/2026</td>
+                <td><div class="severity"><span class="sev-days">21 días</span><div class="sev-track"><div class="sev-fill red" style="width:53%"></div></div></div></td>
+                <td>$8,200</td>
+                <td><div class="call-dots" aria-label="5 llamadas"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div></td>
+                <td><button class="link-danger">Detener cobranza</button></td>
+              </tr>
+              <tr>
+                <td><div class="client-cell"><div class="avatar-sm" style="background:#6A6FBF">RS</div>Rodrigo Suárez</div></td>
+                <td>#4</td><td>13 / 18</td><td>31/05/2026</td>
+                <td><div class="severity"><span class="sev-days">15 días</span><div class="sev-track"><div class="sev-fill red" style="width:38%"></div></div></div></td>
+                <td>$10,000</td>
+                <td><div class="call-dots" aria-label="4 llamadas"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></div></td>
+                <td><button class="link-danger">Detener cobranza</button></td>
+              </tr>
+              <tr>
+                <td><div class="client-cell"><div class="avatar-sm" style="background:#3F9C7B">ML</div>María Fernanda López</div></td>
+                <td>#18</td><td>7 / 12</td><td>15/06/2026</td>
+                <td><div class="severity"><span class="sev-days">8 días</span><div class="sev-track"><div class="sev-fill amber" style="width:20%"></div></div></div></td>
+                <td>$15,500</td>
+                <td><div class="call-dots" aria-label="1 llamada"><span class="on"></span><span></span><span></span><span></span><span></span><span></span></div></td>
+                <td><button class="link-danger">Detener cobranza</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- COBRANZA -->
+    <div class="view" data-view="cobranza">
+      <section class="section-card">
+        <div class="section-head">
+          <div><h3>Cola de llamadas</h3><p>Seguimiento de cobranza para clientes en atraso</p></div>
+          <button class="ghost-btn">Actualizar</button>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Cliente</th><th>Días atraso</th><th>Próxima llamada</th><th>Último resultado</th><th>Agente</th><th>Cobranza activa</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><div class="client-cell"><div class="avatar-sm" style="background:#D0645F">MG</div>Marina Gómez Vidal</div></td>
+                <td><span class="badge red">35 días</span></td><td>Hoy · 4:00 PM</td><td>No contestó</td><td>Diego Ramos</td>
+                <td><label class="switch"><input type="checkbox" checked><span class="switch-track"><span class="switch-thumb"></span></span></label></td>
+              </tr>
+              <tr>
+                <td><div class="client-cell"><div class="avatar-sm" style="background:#C98A3E">JR</div>Jesús Rodríguez</div></td>
+                <td><span class="badge red">24 días</span></td><td>Mañana · 10:00 AM</td><td>Promesa de pago</td><td>Ana Cortés</td>
+                <td><label class="switch"><input type="checkbox"><span class="switch-track"><span class="switch-thumb"></span></span></label></td>
+              </tr>
+              <tr>
+                <td><div class="client-cell"><div class="avatar-sm" style="background:#4C7EA8">CD</div>Carlos Delgado Ruiz</div></td>
+                <td><span class="badge red">21 días</span></td><td>Hoy · 6:30 PM</td><td>No contestó</td><td>Diego Ramos</td>
+                <td><label class="switch"><input type="checkbox" checked><span class="switch-track"><span class="switch-thumb"></span></span></label></td>
+              </tr>
+              <tr>
+                <td><div class="client-cell"><div class="avatar-sm" style="background:#6A6FBF">RS</div>Rodrigo Suárez</div></td>
+                <td><span class="badge amber">15 días</span></td><td>25/08/2026</td><td>Promesa de pago</td><td>Ana Cortés</td>
+                <td><label class="switch"><input type="checkbox"><span class="switch-track"><span class="switch-thumb"></span></span></label></td>
+              </tr>
+              <tr>
+                <td><div class="client-cell"><div class="avatar-sm" style="background:#3F9C7B">ML</div>María Fernanda López</div></td>
+                <td><span class="badge amber">8 días</span></td><td>26/08/2026</td><td>Sin contactar</td><td>Diego Ramos</td>
+                <td><label class="switch"><input type="checkbox" checked><span class="switch-track"><span class="switch-thumb"></span></span></label></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- CONCILIACION -->
+    <div class="view" data-view="conciliacion">
+      <section class="section-card">
+        <div class="section-head">
+          <div><h3>Conciliación bancaria</h3><p>Movimientos detectados desde la cuenta bancaria · 3 de 4 conciliados</p></div>
+          <button class="ghost-btn">Sincronizar</button>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Cuenta</th><th>Referencia</th><th>Concepto</th><th>Fecha</th><th>Monto</th><th>Estado</th></tr></thead>
+            <tbody>
+              <tr><td>324884</td><td>Ref. 1</td><td>Abono</td><td>02/06/2026</td><td>$5,000</td><td><span class="badge green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9 17.5 20 6"/></svg>Conciliado</span></td></tr>
+              <tr><td>424885</td><td>Ref. 29</td><td>Abono</td><td>02/06/2026</td><td>$23,000</td><td><span class="badge green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9 17.5 20 6"/></svg>Conciliado</span></td></tr>
+              <tr><td>424885</td><td>Ref. 29</td><td>Abono</td><td>02/06/2026</td><td>$23,000</td><td><div class="reconcile-cell"><span class="badge red">Sin conciliar</span><button class="btn-chip">Conciliar</button></div></td></tr>
+              <tr><td>229041</td><td>Ref. 47</td><td>Abono</td><td>01/06/2026</td><td>$12,500</td><td><span class="badge green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9 17.5 20 6"/></svg>Conciliado</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- ANALITICA -->
+    <div class="view" data-view="analitica">
+      <section class="analytics-row">
+        <div class="card">
+          <div class="card-header"><div class="card-title">Cartera por tipo de crédito</div></div>
+          <div class="donut-wrap">
+            <div class="donut" style="background:conic-gradient(var(--accent) 0% 68%, #E9E9EE 68% 100%);">
+              <div class="donut-hole"><span class="disp">68%</span><small>Personal</small></div>
+            </div>
+            <div class="donut-legend">
+              <div class="legend-row"><span class="ldot" style="background:var(--accent)"></span>Personal · 68%</div>
+              <div class="legend-row"><span class="ldot" style="background:#E9E9EE"></span>Empresarial · 32%</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Tendencia de morosidad</div></div>
+          <svg viewBox="0 0 300 130" class="line-chart">
+            <polygon points="20,37 72,50 124,70 176,77 228,83 280,85 280,110 20,110" fill="var(--accent)" opacity="0.08"></polygon>
+            <polyline points="20,37 72,50 124,70 176,77 228,83 280,85" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></polyline>
+            <circle cx="20" cy="37" r="3" fill="var(--accent)"></circle>
+            <circle cx="72" cy="50" r="3" fill="var(--accent)"></circle>
+            <circle cx="124" cy="70" r="3" fill="var(--accent)"></circle>
+            <circle cx="176" cy="77" r="3" fill="var(--accent)"></circle>
+            <circle cx="228" cy="83" r="3" fill="var(--accent)"></circle>
+            <circle cx="280" cy="85" r="4" fill="#17181C"></circle>
+          </svg>
+          <div class="line-chart-labels"><span>Mar</span><span>Abr</span><span>May</span><span>Jun</span><span>Jul</span><span>Ago</span></div>
+        </div>
+      </section>
+
+      <section class="analytics-row">
+        <div class="section-card">
+          <div class="section-head"><div><h3>Mayores saldos vencidos</h3><p>Ranking por monto adeudado</p></div></div>
+          <div class="rank-list">
+            <div class="rank-row"><span class="rank-name">Marina Gómez Vidal</span><div class="rank-track"><div class="rank-fill" style="width:100%"></div></div><span class="rank-amt">$42,000</span></div>
+            <div class="rank-row"><span class="rank-name">Jesús Rodríguez</span><div class="rank-track"><div class="rank-fill" style="width:55%"></div></div><span class="rank-amt">$23,000</span></div>
+            <div class="rank-row"><span class="rank-name">María Fernanda López</span><div class="rank-track"><div class="rank-fill" style="width:37%"></div></div><span class="rank-amt">$15,500</span></div>
+            <div class="rank-row"><span class="rank-name">Rodrigo Suárez</span><div class="rank-track"><div class="rank-fill" style="width:24%"></div></div><span class="rank-amt">$10,000</span></div>
+            <div class="rank-row"><span class="rank-name">Carlos Delgado Ruiz</span><div class="rank-track"><div class="rank-fill" style="width:20%"></div></div><span class="rank-amt">$8,200</span></div>
+          </div>
+        </div>
+        <div class="section-card">
+          <div class="section-head"><div><h3>Antigüedad de cartera vencida</h3><p>Clientes agrupados por días de atraso</p></div></div>
+          <table>
+            <thead><tr><th>Rango</th><th>Clientes</th><th>Monto</th></tr></thead>
+            <tbody>
+              <tr><td>0 – 15 días</td><td>2</td><td>$25,500</td></tr>
+              <tr><td>16 – 30 días</td><td>2</td><td>$31,200</td></tr>
+              <tr><td>31 – 60 días</td><td>1</td><td>$42,000</td></tr>
+              <tr><td>60+ días</td><td>0</td><td>$0</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- ASISTENTE IA -->
+    <div class="view" data-view="asistente">
+      <div class="assistant-shell">
+        <div class="assistant-header">
+          <div class="assistant-header-left">
+            <div class="assistant-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l1.8 5.2 5.2 1.8-5.2 1.8L12 17.5l-1.8-5.2L5 10.5l5.2-1.8L12 2.5z"/></svg></div>
+            <div>
+              <h2 class="disp">Asistente Finexa</h2>
+              <span class="tag">Vista previa · datos ficticios</span>
+            </div>
+          </div>
+          <button class="ghost-btn" id="newChatBtn">Nueva conversación</button>
+        </div>
+        <div class="assistant-body" id="assistantBody">
+          <div class="msg bot">¡Hola! 👋 Soy el asistente de Finexa. Aún no estoy conectado a la base de datos real, pero puedo mostrarte cómo se vería trabajar conmigo. Pregúntame por los clientes en cartera vencida, los créditos activos, el directorio completo, o pídeme un resumen del mes.</div>
+        </div>
+        <div class="assistant-suggestions" id="assistantChips">
+          <div class="chip" data-chip>Clientes en cartera vencida</div>
+          <div class="chip" data-chip>Créditos activos</div>
+          <div class="chip" data-chip>Todos los clientes</div>
+          <div class="chip" data-chip>Resumen del mes</div>
+        </div>
+        <div class="assistant-input-row">
+          <input type="text" class="chat-input" id="assistantInput" placeholder="Pregunta algo sobre tus clientes, créditos o cartera...">
+          <button class="chat-send" id="assistantSend">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 3 10.5l7.5 3L14 21l7-18Z"/><path d="M10.5 13.5 21 3"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer">Finexa © 2026 · Panel interno de administración</div>
+  </main>
+</div>
+
+<script>
+(function(){
+
+  /* ---------- View switching ---------- */
+  var VIEW_META = {
+    dashboard:{title:'Dashboard', sub:'Resumen general de la cartera · Finexa Financiera'},
+    clientes:{title:'Clientes', sub:'Directorio general de clientes'},
+    creditos:{title:'Créditos', sub:'Créditos otorgados y su progreso'},
+    cartera:{title:'Cartera vencida', sub:'Clientes con pagos atrasados'},
+    cobranza:{title:'Cobranza', sub:'Gestión de llamadas y seguimiento'},
+    conciliacion:{title:'Conciliación bancaria', sub:'Movimientos detectados desde la cuenta bancaria'},
+    analitica:{title:'Analítica', sub:'Métricas detalladas de la cartera'},
+    asistente:{title:'Asistente IA', sub:'Consulta datos con lenguaje natural'}
+  };
+
+  function switchView(key){
+    document.querySelectorAll('.view').forEach(function(v){ v.classList.remove('active'); });
+    var target = document.querySelector('.view[data-view="'+key+'"]');
+    if(target){ target.classList.add('active'); }
+    document.querySelectorAll('[data-nav]').forEach(function(n){ n.classList.remove('active'); });
+    var navItem = document.querySelector('[data-nav][data-view="'+key+'"]');
+    if(navItem){ navItem.classList.add('active'); }
+    var meta = VIEW_META[key];
+    if(meta){
+      document.getElementById('pageTitle').textContent = meta.title;
+      document.getElementById('pageSub').textContent = meta.sub;
+    }
+    var filtersRow = document.getElementById('filtersRow');
+    if(filtersRow){ filtersRow.style.display = (key === 'asistente') ? 'none' : 'flex'; }
+    document.querySelector('.main').scrollTop = 0;
+  }
+
+  document.querySelectorAll('[data-nav]').forEach(function(item){
+    item.addEventListener('click', function(){
+      switchView(item.getAttribute('data-view'));
+    });
+  });
+
+  var promoBtn = document.getElementById('promoOpenChat');
+  if(promoBtn){ promoBtn.addEventListener('click', function(){ switchView('asistente'); }); }
+
+  /* ---------- Filter pills with dropdowns ---------- */
+  var PILL_OPTIONS = {
+    dia:['22 Ago 2026','21 Ago 2026','20 Ago 2026','19 Ago 2026','18 Ago 2026'],
+    semana:['18 – 24 Ago 2026','11 – 17 Ago 2026','4 – 10 Ago 2026','28 Jul – 3 Ago 2026'],
+    mes:['Agosto 2026','Julio 2026','Junio 2026','Mayo 2026','Abril 2026','Marzo 2026'],
+    anio:['2026','2025','2024']
+  };
+  var PILL_DEFAULT = {dia:'22 Ago 2026', semana:'18 – 24 Ago 2026', mes:'1 – 31 Ago 2026', anio:'Ene – Dic 2026'};
+  var openPill = null;
+  var pillDropdown = document.getElementById('pillDropdown');
+
+  document.querySelectorAll('[data-pill]').forEach(function(pill){
+    pill.addEventListener('click', function(e){
+      e.stopPropagation();
+      var key = pill.getAttribute('data-pill');
+      document.querySelectorAll('[data-pill]').forEach(function(p){ p.classList.remove('active'); });
+      pill.classList.add('active');
+      document.getElementById('dateBadgeText').textContent = PILL_DEFAULT[key];
+      if(openPill === key){
+        closePillDropdown();
+        return;
+      }
+      openPill = key;
+      pillDropdown.innerHTML = PILL_OPTIONS[key].map(function(opt){
+        return '<div class="pill-dropdown-item" data-opt="'+opt+'">'+opt+'</div>';
+      }).join('');
+      pillDropdown.classList.add('open');
+    });
+  });
+  pillDropdown.addEventListener('click', function(e){
+    var item = e.target.closest('.pill-dropdown-item');
+    if(!item){ return; }
+    document.getElementById('dateBadgeText').textContent = item.getAttribute('data-opt');
+    closePillDropdown();
+  });
+  document.addEventListener('click', function(){ closePillDropdown(); });
+  function closePillDropdown(){
+    pillDropdown.classList.remove('open');
+    openPill = null;
+  }
+
+  /* ---------- Assistant: fictional data + interactive tables ---------- */
+  var OVERDUE_ROWS = [
+    {name:'Marina Gómez Vidal', credit:'#31', days:35, amount:42000, calls:6},
+    {name:'Jesús Rodríguez', credit:'#2', days:24, amount:23000, calls:3},
+    {name:'Carlos Delgado Ruiz', credit:'#55', days:21, amount:8200, calls:5},
+    {name:'Rodrigo Suárez', credit:'#4', days:15, amount:10000, calls:4},
+    {name:'María Fernanda López', credit:'#18', days:8, amount:15500, calls:1}
+  ];
+  var CREDITS_ROWS = [
+    {name:'Alejandro Hernández', credit:'#1', type:'Personal', amount:5000, installment:'1/12'},
+    {name:'Roberto Martínez', credit:'#40', type:'Empresarial', amount:35000, installment:'7/40'},
+    {name:'Adrián Paz', credit:'#70', type:'Personal', amount:4200, installment:'5/70'},
+    {name:'Andrew Telles', credit:'#93', type:'Empresarial', amount:7000, installment:'40/93'},
+    {name:'Jesús Rodríguez', credit:'#2', type:'Personal', amount:23000, installment:'29/36'},
+    {name:'Rodrigo Suárez', credit:'#4', type:'Personal', amount:10000, installment:'13/18'},
+    {name:'Sofía Ramírez Torres', credit:'#12', type:'Personal', amount:6000, installment:'12/12'}
+  ];
+  var CLIENTS_ROWS = [
+    {name:'Alejandro Hernández', credit:'#1', status:'Al día', amount:5000},
+    {name:'Roberto Martínez', credit:'#40', status:'Pagado', amount:35000},
+    {name:'Adrián Paz', credit:'#70', status:'Pago parcial', amount:4200},
+    {name:'Andrew Telles', credit:'#93', status:'Pagado', amount:7000},
+    {name:'Jesús Rodríguez', credit:'#2', status:'Atrasado', amount:23000},
+    {name:'Rodrigo Suárez', credit:'#4', status:'Atrasado', amount:10000},
+    {name:'Marina Gómez Vidal', credit:'#31', status:'Atrasado', amount:42000},
+    {name:'Carlos Delgado Ruiz', credit:'#55', status:'Atrasado', amount:8200},
+    {name:'María Fernanda López', credit:'#18', status:'Atrasado', amount:15500}
+  ];
+  var TABLE_DEFS = {
+    overdue:{columns:[
+      {key:'name', label:'Cliente'},
+      {key:'credit', label:'Crédito'},
+      {key:'days', label:'Días atraso'},
+      {key:'amount', label:'Monto', fmt:'money'},
+      {key:'calls', label:'Llamadas'}
+    ]},
+    credits:{columns:[
+      {key:'name', label:'Cliente'},
+      {key:'credit', label:'Crédito'},
+      {key:'type', label:'Tipo'},
+      {key:'amount', label:'Monto', fmt:'money'},
+      {key:'installment', label:'Cuota'}
+    ]},
+    clients:{columns:[
+      {key:'name', label:'Cliente'},
+      {key:'credit', label:'Crédito'},
+      {key:'status', label:'Estado'},
+      {key:'amount', label:'Monto', fmt:'money'}
+    ]}
+  };
+
+  var tableStore = {};
+  var tableCounter = 0;
+
+  function fmtVal(val, kind){
+    if(kind === 'money'){ return '$' + Number(val).toLocaleString('es-MX'); }
+    return val;
+  }
+
+  function tableInnerHtml(id){
+    var state = tableStore[id];
+    var def = TABLE_DEFS[state.type];
+    var thead = '<tr>';
+    def.columns.forEach(function(c){
+      var arrow = state.sortCol === c.key ? (state.sortDir === 1 ? ' ▲' : ' ▼') : '';
+      thead += '<th onclick="sortChatTable(\''+id+'\',\''+c.key+'\')">'+c.label+arrow+'</th>';
+    });
+    thead += '</tr>';
+    var tbody = '';
+    state.rows.forEach(function(r){
+      tbody += '<tr>';
+      def.columns.forEach(function(c){
+        tbody += '<td>'+fmtVal(r[c.key], c.fmt)+'</td>';
+      });
+      tbody += '</tr>';
+    });
+    return '<table class="chat-table"><thead>'+thead+'</thead><tbody>'+tbody+'</tbody></table>';
+  }
+
+  function buildTable(type, rows){
+    tableCounter++;
+    var id = 'chattbl' + tableCounter;
+    tableStore[id] = {rows: rows.map(function(r){ return Object.assign({}, r); }), sortCol:null, sortDir:1, type:type};
+    return '<div class="chat-table-wrap" id="'+id+'">' + tableInnerHtml(id) + '</div>';
+  }
+
+  window.sortChatTable = function(id, col){
+    var state = tableStore[id];
+    if(!state){ return; }
+    if(state.sortCol === col){ state.sortDir *= -1; } else { state.sortCol = col; state.sortDir = 1; }
+    state.rows.sort(function(a,b){
+      var av = a[col], bv = b[col];
+      if(typeof av === 'string'){ av = av.toLowerCase(); bv = bv.toLowerCase(); }
+      if(av < bv){ return -1 * state.sortDir; }
+      if(av > bv){ return 1 * state.sortDir; }
+      return 0;
+    });
+    var wrap = document.getElementById(id);
+    if(wrap){ wrap.innerHTML = tableInnerHtml(id); }
+  };
+
+  function normalize(s){
+    return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  }
+
+  function respondAssistant(text){
+    var q = normalize(text);
+    var html, wide = false;
+    if(q.indexOf('venc') !== -1 || q.indexOf('atras') !== -1 || q.indexOf('riesgo') !== -1){
+      html = '<p>Estos son los clientes en cartera vencida <b>(datos de ejemplo)</b>. Haz clic en un encabezado para ordenar:</p>' + buildTable('overdue', OVERDUE_ROWS);
+      wide = true;
+    } else if(q.indexOf('credit') !== -1){
+      html = '<p>Créditos activos <b>(datos de ejemplo)</b>:</p>' + buildTable('credits', CREDITS_ROWS);
+      wide = true;
+    } else if(q.indexOf('cliente') !== -1){
+      html = '<p>Directorio de clientes <b>(datos de ejemplo)</b>:</p>' + buildTable('clients', CLIENTS_ROWS);
+      wide = true;
+    } else if(q.indexOf('resum') !== -1){
+      html = 'Resumen del mes <b>(datos de ejemplo)</b>: cartera total de $14,382,600, 1,284 clientes activos y una tasa de morosidad de 2.38%. La cartera vencida subió 12.4% respecto al mes anterior.';
+    } else {
+      html = 'Aún no estoy conectado a la base de datos de Finexa. Cuando lo esté, podré responder esto con información real y en tiempo real 🚀';
+    }
+    return {html: html, wide: wide};
+  }
+
+  var assistantBody = document.getElementById('assistantBody');
+  var assistantInput = document.getElementById('assistantInput');
+  var assistantSend = document.getElementById('assistantSend');
+
+  function escapeHtml(s){
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  function addAssistantMsg(html, who){
+    var div = document.createElement('div');
+    div.className = 'msg ' + who;
+    div.innerHTML = html;
+    assistantBody.appendChild(div);
+    assistantBody.scrollTop = assistantBody.scrollHeight;
+  }
+
+  function showAssistantTyping(){
+    var t = document.createElement('div');
+    t.className = 'typing-ind';
+    t.id = 'assistantTyping';
+    t.innerHTML = '<span></span><span></span><span></span>';
+    assistantBody.appendChild(t);
+    assistantBody.scrollTop = assistantBody.scrollHeight;
+  }
+  function hideAssistantTyping(){
+    var t = document.getElementById('assistantTyping');
+    if(t){ t.remove(); }
+  }
+
+  function doAssistantSend(text){
+    var val = (typeof text === 'string' ? text : assistantInput.value).trim();
+    if(!val){ return; }
+    addAssistantMsg(escapeHtml(val), 'user');
+    assistantInput.value = '';
+    showAssistantTyping();
+    setTimeout(function(){
+      hideAssistantTyping();
+      var r = respondAssistant(val);
+      addAssistantMsg(r.html, r.wide ? 'bot wide' : 'bot');
+    }, 850 + Math.random()*450);
+  }
+
+  assistantSend.addEventListener('click', function(){ doAssistantSend(); });
+  assistantInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ doAssistantSend(); }
+  });
+  document.querySelectorAll('#assistantChips [data-chip]').forEach(function(chip){
+    chip.addEventListener('click', function(){ doAssistantSend(chip.textContent.trim()); });
+  });
+  document.getElementById('newChatBtn').addEventListener('click', function(){
+    assistantBody.innerHTML = '<div class="msg bot">¡Hola! 👋 Soy el asistente de Finexa. Pregúntame por los clientes en cartera vencida, los créditos activos, el directorio completo, o pídeme un resumen del mes.</div>';
+  });
+
+})();
+</script>
+</body>
+</html>
