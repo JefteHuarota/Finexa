@@ -55,8 +55,11 @@ p{margin:0;}
 .promo button{width:100%;background:#fff;color:var(--ink);border:none;padding:9px;border-radius:11px;font-size:12.5px;font-weight:700;cursor:pointer;}
 .promo button:hover{background:#EDEDF0;}
 .sidebar-footer{display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--border);padding-top:10px;position:relative;}
-.footer-dropdown{position:absolute;bottom:calc(100% + 8px);left:0;right:0;background:#fff;border:1px solid var(--border);border-radius:14px;box-shadow:0 14px 30px rgba(20,20,25,.14);padding:8px;display:none;z-index:90;}
-.footer-dropdown.open{display:block;}
+.footer-dropdown{position:absolute;bottom:calc(100% + 8px);left:0;right:0;background:#fff;border:1px solid var(--border);border-radius:14px;box-shadow:0 14px 30px rgba(20,20,25,.14);padding:8px;z-index:90;opacity:0;transform:translateY(6px) scale(.98);transform-origin:bottom left;pointer-events:none;transition:opacity .18s ease,transform .18s ease;max-height:70vh;overflow-y:auto;}
+.footer-dropdown.open{opacity:1;transform:translateY(0) scale(1);pointer-events:auto;}
+.footer-dropdown-item{display:flex;align-items:center;gap:9px;}
+.footer-dropdown-item .fi-dot{width:6px;height:6px;border-radius:999px;background:var(--text-faint);flex-shrink:0;}
+.footer-dropdown-divider{height:1px;background:var(--border);margin:6px 4px;}
 .footer-dropdown-title{font-size:11px;font-weight:700;color:var(--text-faint);text-transform:uppercase;letter-spacing:.04em;padding:6px 12px 4px;}
 .footer-dropdown-item{padding:9px 12px;border-radius:10px;font-size:13px;font-weight:600;color:var(--text);cursor:pointer;}
 .footer-dropdown-item:hover{background:#F2F2F5;}
@@ -77,12 +80,20 @@ p{margin:0;}
 .icon-btn{width:38px;height:38px;border-radius:999px;background:#fff;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text-soft);cursor:pointer;position:relative;flex-shrink:0;}
 .icon-btn svg{width:17px;height:17px;}
 .icon-btn .ping{position:absolute;top:8px;right:9px;width:7px;height:7px;border-radius:999px;background:var(--red);border:1.5px solid #fff;}
-.notif-dropdown{position:absolute;top:calc(100% + 10px);right:0;width:300px;background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:0 14px 30px rgba(20,20,25,.14);padding:8px;display:none;z-index:95;}
-.notif-dropdown.open{display:block;}
-.notif-item{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;cursor:pointer;}
+.notif-dropdown{position:absolute;top:calc(100% + 10px);right:0;width:320px;background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:0 14px 30px rgba(20,20,25,.14);padding:8px;z-index:95;opacity:0;transform:translateY(-6px) scale(.98);transform-origin:top right;pointer-events:none;transition:opacity .18s ease,transform .18s ease;max-height:70vh;overflow-y:auto;}
+.notif-dropdown.open{opacity:1;transform:translateY(0) scale(1);pointer-events:auto;}
+.notif-item{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:12px;cursor:pointer;}
 .notif-item:hover{background:#F2F2F5;}
-.notif-item b{font-size:12.5px;font-weight:700;}
+.notif-dot{width:8px;height:8px;border-radius:999px;flex-shrink:0;margin-top:5px;}
+.notif-dot.amber{background:var(--amber);}
+.notif-dot.green{background:var(--green);}
+.notif-dot.blue{background:var(--blue);}
+.notif-dot.red{background:var(--red);}
+.notif-item b{display:block;font-size:12.5px;font-weight:700;line-height:1.4;}
 .notif-item span{font-size:11px;color:var(--text-soft);}
+.notif-footer{display:flex;justify-content:space-between;align-items:center;padding:8px 10px 4px;border-top:1px solid var(--border);margin-top:4px;}
+.notif-footer button{background:none;border:none;font-size:11.5px;font-weight:700;color:var(--accent);cursor:pointer;padding:0;}
+.notif-footer button:hover{text-decoration:underline;}
 .avatar{width:38px;height:38px;border-radius:999px;background:#3A3D46;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;}
 .avatar svg{width:18px;height:18px;}
 
@@ -90,8 +101,8 @@ p{margin:0;}
 .pill-group{display:flex;background:#fff;border:1px solid var(--border);padding:4px;border-radius:999px;gap:2px;position:relative;}
 .pill{padding:8px 17px;border-radius:999px;font-size:13px;font-weight:600;color:var(--text-soft);cursor:pointer;}
 .pill.active{background:var(--ink);color:#fff;}
-.pill-dropdown{position:absolute;top:calc(100% + 8px);left:0;background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:0 14px 30px rgba(20,20,25,.14);padding:8px;display:none;z-index:90;min-width:190px;max-height:250px;overflow-y:auto;}
-.pill-dropdown.open{display:block;}
+.pill-dropdown{position:absolute;top:calc(100% + 8px);left:0;background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:0 14px 30px rgba(20,20,25,.14);padding:8px;z-index:90;min-width:190px;max-height:250px;overflow-y:auto;opacity:0;transform:translateY(-6px) scale(.98);transform-origin:top left;pointer-events:none;transition:opacity .18s ease,transform .18s ease;}
+.pill-dropdown.open{opacity:1;transform:translateY(0) scale(1);pointer-events:auto;}
 .pill-dropdown-item{padding:9px 12px;border-radius:10px;font-size:13px;font-weight:600;color:var(--text);cursor:pointer;}
 .pill-dropdown-item:hover{background:#F2F2F5;}
 .date-badge{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--border);padding:9px 16px;border-radius:999px;font-size:13px;font-weight:600;color:var(--text);}
@@ -171,7 +182,9 @@ th{text-align:left;font-size:11.5px;font-weight:700;color:var(--text-faint);text
 td{padding:13px 14px;font-size:13.5px;border-bottom:1px solid var(--border);white-space:nowrap;}
 tbody tr{transition:background .15s;cursor:pointer;}
 tbody tr:hover{background:#FAFAFC;}
-tbody tr.row-selected{background:var(--blue-bg);}
+tbody tr.row-selected{background:var(--blue-bg);box-shadow:inset 3px 0 0 var(--accent);}
+tbody tr td:first-child{transition:padding-left .15s;}
+tbody tr.row-selected td:first-child{padding-left:17px;}
 tbody tr:last-child td{border-bottom:none;}
 .client-cell{display:flex;align-items:center;gap:10px;font-weight:700;}
 .avatar-sm{width:30px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;color:#fff;flex-shrink:0;}
@@ -656,12 +669,12 @@ tbody tr:last-child td{border-bottom:none;}
         <div class="assistant-header">
           <div class="assistant-header-left">
             <div class="assistant-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l1.8 5.2 5.2 1.8-5.2 1.8L12 17.5l-1.8-5.2L5 10.5l5.2-1.8L12 2.5z"/></svg></div>
-            <div><h2 class="disp">Asistente Finexa</h2><span class="tag">Vista previa · datos ficticios</span></div>
+            <div><h2 class="disp">Asistente Finexa</h2><span class="tag">Beta</span></div>
           </div>
           <button class="ghost-btn" id="newChatBtn">Nueva conversación</button>
         </div>
         <div class="assistant-body" id="assistantBody">
-          <div class="msg bot">¡Hola! 👋 Soy el asistente de Finexa. Aún no estoy conectado a la base de datos real, pero puedo mostrarte cómo se vería trabajar conmigo. Pregúntame por los clientes en cartera vencida, los créditos activos, el directorio completo, o pídeme un resumen del mes.</div>
+          <div class="msg bot">¡Hola! 👋 Soy el asistente de Finexa. Pregúntame por los clientes en cartera vencida, los créditos activos, el directorio completo, o pídeme un resumen del mes.</div>
         </div>
         <div class="assistant-suggestions" id="assistantChips">
           <div class="chip" data-chip>Clientes en cartera vencida</div>
@@ -765,9 +778,15 @@ tbody tr:last-child td{border-bottom:none;}
 
   /* ---------- Sidebar footer dropdowns ---------- */
   var FOOTER_OPTIONS = {
-    config:{title:'Configuración', items:['Perfil de la cuenta','Notificaciones','Seguridad y accesos','Apariencia']},
-    help:{title:'Centro de ayuda', items:['Preguntas frecuentes','Contactar soporte','Documentación','Enviar sugerencia']},
-    logout:{title:'¿Cerrar sesión?', items:['Cerrar esta sesión','Cerrar en todos los dispositivos','Cancelar']}
+    config:{title:'Configuración', items:[
+      'Perfil de la cuenta','Usuarios y permisos','Notificaciones','Seguridad y accesos',
+      'Integraciones bancarias','Apariencia','Idioma y región','Facturación de la cuenta'
+    ]},
+    help:{title:'Centro de ayuda', items:[
+      'Preguntas frecuentes','Documentación de Finexa','Contactar soporte','Historial de tickets',
+      'Novedades del producto','Enviar sugerencia'
+    ]},
+    logout:{title:'¿Cerrar sesión?', items:['Cambiar de cuenta','Cerrar esta sesión'], danger:['Cerrar en todos los dispositivos']}
   };
   document.querySelectorAll('[data-footer]').forEach(function(item){
     item.addEventListener('click', function(e){
@@ -778,7 +797,11 @@ tbody tr:last-child td{border-bottom:none;}
       openFooter = key;
       var def = FOOTER_OPTIONS[key];
       var html = '<div class="footer-dropdown-title">'+def.title+'</div>';
-      def.items.forEach(function(opt){ html += '<div class="footer-dropdown-item">'+opt+'</div>'; });
+      def.items.forEach(function(opt){ html += '<div class="footer-dropdown-item"><span class="fi-dot"></span>'+opt+'</div>'; });
+      if(def.danger){
+        html += '<div class="footer-dropdown-divider"></div>';
+        def.danger.forEach(function(opt){ html += '<div class="footer-dropdown-item" style="color:var(--red)"><span class="fi-dot" style="background:var(--red)"></span>'+opt+'</div>'; });
+      }
       footerDropdown.innerHTML = html;
       footerDropdown.classList.add('open');
     });
@@ -786,10 +809,12 @@ tbody tr:last-child td{border-bottom:none;}
 
   /* ---------- Notifications ---------- */
   var NOTIFS = [
-    {title:'Jesús Rodríguez lleva 24 días de atraso', time:'Hace 2 h'},
-    {title:'Se concilió un abono de $23,000', time:'Hace 5 h'},
-    {title:'Nuevo crédito otorgado a Sofía Ramírez Torres', time:'Hace 1 día'},
-    {title:'Carlos Delgado Ruiz no contestó la llamada de cobranza', time:'Hace 1 día'}
+    {title:'Jesús Rodríguez lleva 24 días de atraso', time:'Hace 2 h', type:'red'},
+    {title:'Se concilió un abono de $23,000 (Ref. 29)', time:'Hace 5 h', type:'green'},
+    {title:'Nuevo crédito otorgado a Sofía Ramírez Torres', time:'Hace 1 día', type:'blue'},
+    {title:'Carlos Delgado Ruiz no contestó la llamada de cobranza', time:'Hace 1 día', type:'amber'},
+    {title:'Rodrigo Suárez prometió pagar el 25/08/2026', time:'Hace 1 día', type:'amber'},
+    {title:'La cartera vencida subió 12.4% este mes', time:'Hace 2 días', type:'red'}
   ];
   var notifBtn = document.getElementById('notifBtn');
   notifBtn.addEventListener('click', function(e){
@@ -797,9 +822,17 @@ tbody tr:last-child td{border-bottom:none;}
     closePillDropdown(); closeFooterDropdown();
     if(notifDropdown.classList.contains('open')){ closeNotifDropdown(); return; }
     var html = '<div class="footer-dropdown-title">Notificaciones</div>';
-    NOTIFS.forEach(function(n){ html += '<div class="notif-item"><b>'+n.title+'</b><span>'+n.time+'</span></div>'; });
+    NOTIFS.forEach(function(n){ html += '<div class="notif-item"><span class="notif-dot '+n.type+'"></span><div><b>'+n.title+'</b><span>'+n.time+'</span></div></div>'; });
+    html += '<div class="notif-footer"><button type="button" id="notifMarkRead">Marcar todas como leídas</button><button type="button" id="notifViewAll">Ver todas</button></div>';
     notifDropdown.innerHTML = html;
     notifDropdown.classList.add('open');
+  });
+  notifDropdown.addEventListener('click', function(e){
+    if(e.target.id === 'notifMarkRead' || e.target.id === 'notifViewAll'){
+      var ping = notifBtn.querySelector('.ping');
+      if(ping){ ping.style.display = 'none'; }
+      closeNotifDropdown();
+    }
   });
 
   /* ---------- Currency toggle ---------- */
@@ -932,16 +965,16 @@ tbody tr:last-child td{border-bottom:none;}
     var q = normalize(text);
     var html, wide = false;
     if(q.indexOf('venc') !== -1 || q.indexOf('atras') !== -1 || q.indexOf('riesgo') !== -1){
-      html = '<p>Estos son los clientes en cartera vencida <b>(datos de ejemplo)</b>. Haz clic en un encabezado para ordenar:</p>' + buildTable('overdue', OVERDUE_ROWS);
+      html = '<p>Estos son los clientes en cartera vencida. Haz clic en un encabezado para ordenar:</p>' + buildTable('overdue', OVERDUE_ROWS);
       wide = true;
     } else if(q.indexOf('credit') !== -1){
-      html = '<p>Créditos activos <b>(datos de ejemplo)</b>:</p>' + buildTable('credits', CREDITS_ROWS);
+      html = '<p>Créditos activos:</p>' + buildTable('credits', CREDITS_ROWS);
       wide = true;
     } else if(q.indexOf('cliente') !== -1){
-      html = '<p>Directorio de clientes <b>(datos de ejemplo)</b>:</p>' + buildTable('clients', CLIENTS_ROWS);
+      html = '<p>Directorio de clientes:</p>' + buildTable('clients', CLIENTS_ROWS);
       wide = true;
     } else if(q.indexOf('resum') !== -1){
-      html = 'Resumen del mes <b>(datos de ejemplo)</b>: cartera total de ' + formatMoney(14382600) + ', 1,284 clientes activos y una tasa de morosidad de 2.38%. La cartera vencida subió 12.4% respecto al mes anterior.';
+      html = 'Resumen del mes: cartera total de ' + formatMoney(14382600) + ', 1,284 clientes activos y una tasa de morosidad de 2.38%. La cartera vencida subió 12.4% respecto al mes anterior.';
     } else {
       html = 'Aún no estoy conectado a la base de datos de Finexa. Cuando lo esté, podré responder esto con información real y en tiempo real 🚀';
     }
