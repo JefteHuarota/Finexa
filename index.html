@@ -301,6 +301,100 @@ tbody tr:last-child td{border-bottom:none;}
   .sidebar{display:none;}
   .main{padding:20px 16px 60px;}
 }
+/* ===== v4 additions ===== */
+.view.active{animation:viewIn .28s ease both}
+@keyframes viewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.bar{transform-origin:bottom;animation:growY .7s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes growY{from{transform:scaleY(0)}}
+.head-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.search-sm{display:flex;align-items:center;gap:8px;background:#F5F5F7;border:1px solid var(--border);border-radius:999px;padding:8px 14px;width:250px;transition:border-color .15s,box-shadow .15s,background .15s}
+.search-sm:focus-within{background:#fff;border-color:#C9CAD2;box-shadow:0 0 0 3px rgba(63,79,224,.08)}
+.search-sm svg{width:15px;height:15px;color:var(--text-faint);flex-shrink:0}
+.search-sm input{border:none;outline:none;background:transparent;font-family:inherit;font-size:13px;width:100%;color:var(--text)}
+.search-sm input::placeholder{color:var(--text-faint)}
+.tabs{display:flex;gap:4px;background:#fff;border:1px solid var(--border);border-radius:999px;padding:4px;width:fit-content;margin-bottom:16px;max-width:100%;overflow-x:auto}
+.tab{border:none;background:transparent;padding:9px 18px;border-radius:999px;font-size:13px;font-weight:700;color:var(--text-soft);cursor:pointer;transition:background .2s,color .2s;white-space:nowrap}
+.tab:hover{color:var(--text)}
+.tab.active{background:var(--ink);color:#fff}
+table.wide{min-width:1100px}
+table.xwide{min-width:1500px}
+.cell-trunc{max-width:230px;overflow:hidden;text-overflow:ellipsis}
+.mono{font-variant-numeric:tabular-nums}
+.txt-green{color:var(--green);font-weight:700}
+.txt-red{color:var(--red);font-weight:700}
+.empty{text-align:center;color:var(--text-soft);padding:28px!important;cursor:default}
+tbody tr[data-go]{cursor:pointer}
+tbody tr[data-go]:hover{background:var(--blue-bg)}
+tbody tr.row-out{opacity:0;transform:translateX(24px);transition:opacity .28s,transform .28s}
+.btn-dark{background:var(--ink);color:#fff;border:none;padding:9px 16px;border-radius:999px;font-size:12.5px;font-weight:700;cursor:pointer;transition:transform .15s,background .15s;white-space:nowrap}
+.btn-dark:hover{background:#000;transform:translateY(-1px)}
+.btn-danger{background:var(--red);color:#fff;border:none;padding:9px 16px;border-radius:999px;font-size:12.5px;font-weight:700;cursor:pointer}
+.btn-soft-danger{background:var(--red-bg);color:var(--red);border:none;padding:6px 12px;border-radius:999px;font-size:11.5px;font-weight:700;cursor:pointer;transition:background .15s;white-space:nowrap}
+.btn-soft-danger:hover{background:#FADADB}
+.btn-soft{background:#F2F2F5;color:var(--text);border:none;padding:6px 12px;border-radius:999px;font-size:11.5px;font-weight:700;cursor:pointer;transition:background .15s;white-space:nowrap}
+.btn-soft:hover{background:#E7E7EB}
+.btn-soft-green{background:var(--green-bg);color:var(--green);border:none;padding:6px 12px;border-radius:999px;font-size:11.5px;font-weight:700;cursor:pointer;transition:background .15s;white-space:nowrap}
+.btn-soft-green:hover{background:#CFEFE0}
+.dl-btn{display:inline-flex;align-items:center;gap:5px;background:var(--blue-bg);color:var(--blue);padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:700;text-decoration:none;transition:background .15s;white-space:nowrap}
+.dl-btn:hover{background:#D9E5FB}
+.dl-btn svg{width:12px;height:12px}
+.sw-cell{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:700;color:var(--text-soft)}
+.back-btn{background:#fff;border:1px solid var(--border);border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:700;color:var(--text);cursor:pointer;transition:background .15s}
+.back-btn:hover{background:#F2F2F5}
+.detail-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.detail-head-left{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.avatar-lg{width:52px;height:52px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;color:#fff;flex-shrink:0}
+.detail-title{font-size:21px;font-weight:800;letter-spacing:-.02em}
+.detail-sub{color:var(--text-soft);font-size:13px;margin-top:2px}
+.field-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px 22px}
+.field label{display:block;font-size:11px;font-weight:700;color:var(--text-faint);text-transform:uppercase;letter-spacing:.04em;margin-bottom:5px}
+.field .val{font-size:14px;font-weight:600;word-break:break-word}
+.field.wide{grid-column:1/-1}
+.f-input{width:100%;border:1px solid var(--border);border-radius:11px;padding:9px 12px;font-family:inherit;font-size:13.5px;color:var(--text);background:#fff;outline:none;transition:border-color .15s,box-shadow .15s}
+.f-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(63,79,224,.1)}
+.aval-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
+.aval-card{border:1px solid var(--border);border-radius:16px;padding:18px;background:#FBFBFC;transition:box-shadow .2s,transform .2s}
+.aval-card:hover{box-shadow:0 8px 22px rgba(20,20,25,.06);transform:translateY(-2px)}
+.aval-card h4{font-size:13.5px;font-weight:800;margin-bottom:14px}
+.aval-card .field-grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.mini-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:18px}
+.stat{background:#fff;border:1px solid var(--border);border-radius:16px;padding:16px 18px;transition:transform .2s,box-shadow .2s}
+.stat:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(20,20,25,.06)}
+.stat small{display:block;font-size:11px;font-weight:700;color:var(--text-faint);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
+.stat b{font-size:22px;font-weight:800;font-family:'Manrope',sans-serif}
+.plan-scroll{max-height:470px;overflow:auto;border:1px solid var(--border);border-radius:14px}
+.plan-scroll table{min-width:920px}
+.plan-scroll thead th{position:sticky;top:0;background:#fff;z-index:2;padding-top:12px;border-bottom:1px solid var(--border)}
+.plan-scroll tfoot td{position:sticky;bottom:0;background:#FAFAFC;font-weight:800;border-top:1px solid var(--border);border-bottom:none}
+tr.p-paid td{background:#F7FBF9}
+tr.p-over td{background:#FEF5F5}
+tr.p-next td{background:var(--blue-bg)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--text-soft);font-weight:600;margin-bottom:12px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:99px;margin-right:6px}
+.obs-input{width:100%;min-width:230px;border:1px solid transparent;background:#F5F5F7;border-radius:10px;padding:7px 10px;font-family:inherit;font-size:12.5px;color:var(--text);outline:none;transition:border-color .15s,background .15s}
+.obs-input:hover{background:#EFEFF2}
+.obs-input:focus{background:#fff;border-color:var(--accent)}
+.toggle-list{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:6px}
+.toggle-item{display:flex;align-items:center;gap:12px;background:#F7F7F9;border-radius:14px;padding:12px 16px;font-size:13px;font-weight:700}
+.log-list{display:flex;flex-direction:column}
+.log-item{display:flex;gap:12px;font-size:12.5px;padding:9px 4px;border-bottom:1px solid var(--border)}
+.log-item:last-child{border-bottom:none}
+.log-item time{color:var(--text-faint);font-weight:700;min-width:130px;font-variant-numeric:tabular-nums}
+.modal-overlay{position:fixed;inset:0;background:rgba(13,14,16,.4);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s;z-index:200;padding:20px}
+.modal-overlay.open{opacity:1;pointer-events:auto}
+.modal{background:#fff;border-radius:22px;width:620px;max-width:100%;max-height:90vh;display:flex;flex-direction:column;transform:translateY(14px) scale(.97);transition:transform .25s cubic-bezier(.2,.8,.2,1);box-shadow:0 30px 60px rgba(10,10,15,.25)}
+.modal-overlay.open .modal{transform:none}
+.modal-head{padding:22px 24px 14px;display:flex;justify-content:space-between;align-items:center}
+.modal-head h3{font-size:17px;font-weight:800}
+.modal-body{padding:4px 24px 8px;overflow-y:auto}
+.modal-body p{font-size:13.5px;color:var(--text-soft);line-height:1.6}
+.modal-foot{padding:16px 24px 22px;display:flex;justify-content:flex-end;gap:10px}
+.toast-wrap{position:fixed;bottom:24px;right:24px;display:flex;flex-direction:column;gap:10px;z-index:300}
+.toast{background:var(--ink);color:#fff;padding:12px 16px;border-radius:14px;font-size:13px;font-weight:600;box-shadow:0 14px 30px rgba(10,10,15,.28);animation:toastIn .28s cubic-bezier(.2,.8,.2,1);max-width:340px;transition:opacity .25s,transform .25s}
+.toast.out{opacity:0;transform:translateY(8px)}
+@keyframes toastIn{from{opacity:0;transform:translateY(12px)}}
+@media (max-width:900px){.aval-grid{grid-template-columns:1fr}.search-sm{width:100%}}
+
 </style>
 </head>
 <body>
@@ -314,6 +408,7 @@ tbody tr:last-child td{border-bottom:none;}
       <div class="nav-item active" data-nav data-view="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/></svg>Dashboard</div>
       <div class="nav-item" data-nav data-view="clientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.7-3.4 3-5.2 5.5-5.2s4.8 1.8 5.5 5.2"/><circle cx="17.4" cy="9" r="2.6"/><path d="M16 14.4c2.2.3 3.8 1.9 4.3 4.4"/></svg>Clientes</div>
       <div class="nav-item" data-nav data-view="creditos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="2.4"/><path d="M2.5 10h19"/><path d="M6.2 15h4"/></svg>Créditos</div>
+      <div class="nav-item" data-nav data-view="pagos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Registro de pagos</div>
       <div class="nav-item" data-nav data-view="cartera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.3 22 20.5H2Z"/><path d="M12 10v4"/><path d="M12 17.1h.01"/></svg>Cartera vencida</div>
       <div class="nav-item" data-nav data-view="cobranza"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3.1l1.3 4.3-2 1.6a12 12 0 0 0 5.5 5.6l1.6-2 4.3 1.3V18a2 2 0 0 1-2.1 2A16.4 16.4 0 0 1 3 5.1 2 2 0 0 1 5 4Z"/></svg>Cobranza</div>
       <div class="nav-item" data-nav data-view="conciliacion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.2A8 8 0 0 0 6.3 6.3L4 8.6"/><path d="M4 4v4.6h4.6"/><path d="M4 12.8a8 8 0 0 0 13.7 4.7L20 15.2"/><path d="M20 20v-4.6h-4.6"/></svg>Conciliación</div>
@@ -375,53 +470,17 @@ tbody tr:last-child td{border-bottom:none;}
       </div>
     </div>
 
-    <!-- DASHBOARD -->
+        <!-- DASHBOARD -->
     <div class="view active" data-view="dashboard">
-      <section class="kpi-grid">
-        <div class="kpi-card dark">
-          <div class="kpi-label">Cartera total</div>
-          <div class="kpi-value disp"><span class="money" data-mxn="14382600">$14,382,600</span></div>
-          <div class="kpi-trend positive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 10 10l4 4 6-7"/><path d="M15 7h5v5"/></svg>4.2% <span class="muted">vs. mes anterior</span></div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Clientes activos</div>
-          <div class="kpi-value disp">1,284</div>
-          <div class="kpi-trend positive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 10 10l4 4 6-7"/><path d="M15 7h5v5"/></svg>1.7% <span class="muted">vs. mes anterior</span></div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Cartera vencida</div>
-          <div class="kpi-value disp"><span class="money" data-mxn="342750">$342,750</span></div>
-          <div class="kpi-trend negative"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 10 10l4 4 6-7"/><path d="M15 7h5v5"/></svg>12.4% <span class="muted">vs. mes anterior</span></div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Tasa de morosidad</div>
-          <div class="kpi-value disp">2.38%</div>
-          <div class="kpi-trend positive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8 10 14l4-4 6 7"/><path d="M15 17h5v-5"/></svg>0.3 pp <span class="muted">vs. mes anterior</span></div>
-        </div>
-      </section>
-
+      <section class="kpi-grid" id="kpiGrid"></section>
       <section class="charts-row">
         <div class="card">
-          <div class="card-header">
-            <div class="card-title">Cartera y cobranza mensual</div>
-            <button class="card-round-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></button>
-          </div>
+          <div class="card-header"><div class="card-title">Cartera y cobranza mensual</div></div>
           <div class="bar-chart-wrap">
-            <div class="bar-axis"><span>1.6M</span><span>1.2M</span><span>800K</span><span>400K</span><span>0</span></div>
-            <div class="bar-plot-col">
-              <div class="bar-plot">
-                <div class="bar-col"><div class="bar" style="height:74%"><div class="bar-tooltip"><b>Marzo</b><span class="money" data-mxn="1180000">$1,180,000</span></div></div></div>
-                <div class="bar-col"><div class="bar" style="height:84%"><div class="bar-tooltip"><b>Abril</b><span class="money" data-mxn="1340000">$1,340,000</span></div></div></div>
-                <div class="bar-col"><div class="bar" style="height:61%"><div class="bar-tooltip"><b>Mayo</b><span class="money" data-mxn="980000">$980,000</span></div></div></div>
-                <div class="bar-col"><div class="bar" style="height:89%"><div class="bar-tooltip"><b>Junio</b><span class="money" data-mxn="1420000">$1,420,000</span></div></div></div>
-                <div class="bar-col"><div class="bar" style="height:79%"><div class="bar-tooltip"><b>Julio</b><span class="money" data-mxn="1260000">$1,260,000</span></div></div></div>
-                <div class="bar-col"><div class="bar current" style="height:94%"><div class="bar-tooltip"><b>Agosto</b><span class="money" data-mxn="1510000">$1,510,000</span></div></div></div>
-              </div>
-              <div class="bar-labels"><span>Mar</span><span>Abr</span><span>May</span><span>Jun</span><span>Jul</span><span class="current">Ago</span></div>
-            </div>
+            <div class="bar-axis"><span>160K</span><span>120K</span><span>80K</span><span>40K</span><span>0</span></div>
+            <div class="bar-plot-col"><div class="bar-plot" id="barPlot"></div><div class="bar-labels" id="barLabels"></div></div>
           </div>
         </div>
-
         <div class="side-col">
           <div class="card">
             <div class="cal-head">
@@ -437,165 +496,91 @@ tbody tr:last-child td{border-bottom:none;}
               <div class="cal-day"><span class="dow">Dom</span><span class="num">23</span></div>
             </div>
           </div>
-          <div class="card gauge-card">
-            <div class="gauge-ring">
-              <svg viewBox="0 0 80 80">
-                <circle cx="40" cy="40" r="34" fill="none" stroke="#EFEFF2" stroke-width="7"/>
-                <circle cx="40" cy="40" r="34" fill="none" stroke="#17181C" stroke-width="7" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="38.5"/>
-              </svg>
-              <div class="gauge-num disp">82%</div>
-            </div>
-            <div class="gauge-info">
-              <h4>Cartera al corriente</h4>
-              <div class="kpi-trend positive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 10 10l4 4 6-7"/><path d="M15 7h5v5"/></svg>0.9% <span class="muted">vs. mes anterior</span></div>
-            </div>
-          </div>
+          <div class="card gauge-card" id="gaugeHost"></div>
         </div>
       </section>
-
-      <section class="analytics-row">
-        <div class="card">
-          <div class="card-header"><div class="card-title">Cartera por estado</div></div>
-          <div class="donut-wrap">
-            <div class="donut" style="background:conic-gradient(var(--green) 0% 55%, var(--red) 55% 76%, var(--blue) 76% 100%);"><div class="donut-hole"><span class="disp">55%</span><small>Al día</small></div></div>
-            <div class="donut-legend">
-              <div class="legend-row"><span class="ldot" style="background:var(--green)"></span>Al día · 55%</div>
-              <div class="legend-row"><span class="ldot" style="background:var(--red)"></span>Vencida · 21%</div>
-              <div class="legend-row"><span class="ldot" style="background:var(--blue)"></span>Pagada · 24%</div>
-            </div>
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-header"><div class="card-title">Créditos por tipo</div></div>
-          <div class="donut-wrap">
-            <div class="donut" style="background:conic-gradient(var(--accent) 0% 68%, #E9E9EE 68% 100%);"><div class="donut-hole"><span class="disp">68%</span><small>Personal</small></div></div>
-            <div class="donut-legend">
-              <div class="legend-row"><span class="ldot" style="background:var(--accent)"></span>Personal · 68%</div>
-              <div class="legend-row"><span class="ldot" style="background:#E9E9EE"></span>Empresarial · 32%</div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <section class="analytics-row" id="dashDonuts"></section>
     </div>
 
     <!-- CLIENTES -->
     <div class="view" data-view="clientes">
       <section class="section-card">
-        <div class="section-head"><div><h3>Directorio de clientes</h3><p>9 clientes registrados</p></div><button class="ghost-btn">Nuevo cliente</button></div>
-        <div class="table-scroll">
-          <table>
-            <thead><tr><th>Cliente</th><th>Teléfono</th><th>Créditos activos</th><th>Saldo total</th><th>Estado</th><th>Cliente desde</th></tr></thead>
-            <tbody>
-              <tr><td><div class="client-cell"><div class="avatar-sm" style="background:#3F9C7B">AH</div>Alejandro Hernández</div></td><td>452 108 5521</td><td>1</td><td><span class="money" data-mxn="5000">$5,000</span></td><td><span class="badge green">Al día</span></td><td>Ene 2026</td></tr>
-              <tr><td><div class="client-cell"><div class="avatar-sm" style="background:#4C7EA8">RM</div>Roberto Martínez</div></td><td>443 220 9087</td><td>1</td><td><span class="money" data-mxn="35000">$35,000</span></td><td><span class="badge blue">Pagado</span></td><td>Oct 2025</td></tr>
-              <tr><td><div class="client-cell"><div class="avatar-sm" style="background:#C98A3E">AP</div>Adrián Paz</div></td><td>351 664 0219</td><td>1</td><td><span class="money" data-mxn="4200">$4,200</span></td><td><span class="badge amber">Pago parcial</span></td><td>Mar 2026</td></tr>
-              <tr><td><div class="client-cell"><div class="avatar-sm" style="background:#6A6FBF">AT</div>Andrew Telles</div></td><td>555 019 4432</td><td>1</td><td><span class="money" data-mxn="7000">$7,000</span></td><td><span class="badge blue">Pagado</span></td><td>Dic 2025</td></tr>
-              <tr><td><div class="client-cell"><div class="avatar-sm" style="background:#D0645F">JR</div>Jesús Rodríguez</div></td><td>443 587 2201</td><td>1</td><td><span class="money" data-mxn="23000">$23,000</span></td><td><span class="badge red">Atrasado</span></td><td>Feb 2026</td></tr>
-              <tr><td><div class="client-cell"><div class="avatar-sm" style="background:#8A6FBF">RS</div>Rodrigo Suárez</div></td><td>452 330 1187</td><td>1</td><td><span class="money" data-mxn="10000">$10,000</span></td><td><span class="badge red">Atrasado</span></td><td>Abr 2026</td></tr>
-              <tr><td><div class="client-cell"><div class="avatar-sm" style="background:#D0645F">MG</div>Marina Gómez Vidal</div></td><td>351 998 4420</td><td>1</td><td><span class="money" data-mxn="42000">$42,000</span></td><td><span class="badge red">Atrasado</span></td><td>Nov 2025</td></tr>
-              <tr><td><div class="client-cell"><div class="avatar-sm" style="background:#4C7EA8">CD</div>Carlos Delgado Ruiz</div></td><td>443 771 0093</td><td>1</td><td><span class="money" data-mxn="8200">$8,200</span></td><td><span class="badge red">Atrasado</span></td><td>May 2026</td></tr>
-              <tr><td><div class="client-cell"><div class="avatar-sm" style="background:#3F9C7B">ML</div>María Fernanda López</div></td><td>452 664 2298</td><td>1</td><td><span class="money" data-mxn="15500">$15,500</span></td><td><span class="badge amber">Atrasado</span></td><td>Jun 2026</td></tr>
-            </tbody>
-          </table>
+        <div class="section-head">
+          <div><h3>Directorio de clientes</h3><p id="cliCount"></p></div>
+          <div class="head-actions">
+            <div class="search-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input data-q="clientes" placeholder="Buscar cliente, ID o correo..."></div>
+            <button class="ghost-btn" id="btnNewClient">Nuevo cliente</button>
+          </div>
         </div>
+        <div id="tblClientes"></div>
       </section>
     </div>
+    <div class="view" data-view="cliente"><div id="clienteDetalle"></div></div>
 
     <!-- CREDITOS -->
     <div class="view" data-view="creditos">
       <section class="section-card">
-        <div class="section-head"><div><h3>Créditos otorgados</h3><p>Créditos activos y su progreso de pago</p></div><button class="ghost-btn">Nuevo crédito</button></div>
-        <div class="table-scroll">
-          <table>
-            <thead><tr><th>Cliente</th><th>Crédito</th><th>Tipo</th><th>Monto</th><th>Progreso</th><th>Tasa</th><th>Estado</th></tr></thead>
-            <tbody>
-              <tr><td><div class="client-cell"><div class="avatar-sm" style="background:#3F9C7B">AH</div>Alejandro Hernández</div></td><td>#1</td><td>Personal</td><td><span class="money" data-mxn="5000">$5,000</span></td><td><div class="progress-mini"><span class="p-label">1 / 12</span><div class="p-track"><div class="p-fill" style="width:8%"></div></div></div></td><td>24% anual</td><td><span class="badge green">Activo</span></td></tr>
-              <tr><td><div class="client-cell"><div class="avatar-sm" style="background:#4C7EA8">RM</div>Roberto Martínez</div></td><td>#40</td><td>Empresarial</td><td><span class="money" data-mxn="35000">$35,000</span></td><td><div class="progress-mini"><span class="p-label">7 / 40</span><div class="p-track"><div class="p-fill" style="width:18%"></div></div></div></td><td>19% anual</td><td><span class="badge green">Activo</span></td></tr>
-              <tr><td><div class="client-cell"><div class="avatar-sm" style="background:#C98A3E">AP</div>Adrián Paz</div></td><td>#70</td><td>Personal</td><td><span class="money" data-mxn="4200">$4,200</span></td><td><div class="progress-mini"><span class="p-label">5 / 70</span><div class="p-track"><div class="p-fill" style="width:7%"></div></div></div></td><td>26% anual</td><td><span class="badge green">Activo</span></td></tr>
-              <tr><td><div class="client-cell"><div class="avatar-sm" style="background:#6A6FBF">AT</div>Andrew Telles</div></td><td>#93</td><td>Empresarial</td><td><span class="money" data-mxn="7000">$7,000</span></td><td><div class="progress-mini"><span class="p-label">40 / 93</span><div class="p-track"><div class="p-fill" style="width:43%"></div></div></div></td><td>18% anual</td><td><span class="badge green">Activo</span></td></tr>
-              <tr><td><div class="client-cell"><div class="avatar-sm" style="background:#D0645F">JR</div>Jesús Rodríguez</div></td><td>#2</td><td>Personal</td><td><span class="money" data-mxn="23000">$23,000</span></td><td><div class="progress-mini"><span class="p-label">29 / 36</span><div class="p-track"><div class="p-fill" style="width:81%"></div></div></div></td><td>25% anual</td><td><span class="badge red">Vencido</span></td></tr>
-              <tr><td><div class="client-cell"><div class="avatar-sm" style="background:#8A6FBF">RS</div>Rodrigo Suárez</div></td><td>#4</td><td>Personal</td><td><span class="money" data-mxn="10000">$10,000</span></td><td><div class="progress-mini"><span class="p-label">13 / 18</span><div class="p-track"><div class="p-fill" style="width:72%"></div></div></div></td><td>25% anual</td><td><span class="badge red">Vencido</span></td></tr>
-              <tr><td><div class="client-cell"><div class="avatar-sm" style="background:#9B9F45">ST</div>Sofía Ramírez Torres</div></td><td>#12</td><td>Personal</td><td><span class="money" data-mxn="6000">$6,000</span></td><td><div class="progress-mini"><span class="p-label">12 / 12</span><div class="p-track"><div class="p-fill" style="width:100%"></div></div></div></td><td>22% anual</td><td><span class="badge blue">Liquidado</span></td></tr>
-            </tbody>
-          </table>
+        <div class="section-head">
+          <div><h3>Créditos otorgados</h3><p id="credCount"></p></div>
+          <div class="head-actions">
+            <div class="search-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input data-q="creditos" placeholder="Buscar folio o cliente..."></div>
+            <button class="ghost-btn">Nuevo crédito</button>
+          </div>
         </div>
+        <div id="tblCreditos"></div>
+      </section>
+    </div>
+    <div class="view" data-view="credito"><div id="creditoDetalle"></div></div>
+
+    <!-- PAGOS -->
+    <div class="view" data-view="pagos">
+      <section class="section-card">
+        <div class="section-head">
+          <div><h3>Registro de pagos</h3><p id="pagosCount"></p></div>
+          <div class="head-actions">
+            <div class="search-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input data-q="pagos" placeholder="Buscar folio o cliente..."></div>
+          </div>
+        </div>
+        <div id="tblPagos"></div>
       </section>
     </div>
 
     <!-- CARTERA VENCIDA -->
     <div class="view" data-view="cartera">
+      <div class="tabs" data-tabgroup="cartera"><button class="tab active" data-tab="vencidas">Vencidas</button><button class="tab" data-tab="proximos">Próximos 15 días</button></div>
       <section class="section-card">
-        <div class="section-head"><div><h3>Cartera vencida</h3><p><b>47 clientes</b> con pagos atrasados · $342,750 en total</p></div><button class="ghost-btn">Ver todos</button></div>
-        <div class="table-scroll">
-          <table>
-            <thead><tr><th>Cliente</th><th>Crédito</th><th>Cuota</th><th>Fecha esperada</th><th>Días de atraso</th><th>Monto vencido</th><th>Llamadas</th><th>Acciones</th></tr></thead>
-            <tbody>
-              <tr>
-                <td><div class="client-cell"><div class="avatar-sm" style="background:#D0645F">MG</div>Marina Gómez Vidal</div></td><td>#31</td><td>3 / 24</td><td>20/05/2026</td>
-                <td><div class="severity"><span class="sev-days">35 días</span><div class="sev-track"><div class="sev-fill red" style="width:88%"></div></div></div></td>
-                <td><span class="money" data-mxn="42000">$42,000</span></td>
-                <td><div class="call-dots" aria-label="6 llamadas"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span></div></td>
-                <td><button class="link-danger">Detener cobranza</button></td>
-              </tr>
-              <tr>
-                <td><div class="client-cell"><div class="avatar-sm" style="background:#C98A3E">JR</div>Jesús Rodríguez</div></td><td>#2</td><td>29 / 36</td><td>31/05/2026</td>
-                <td><div class="severity"><span class="sev-days">24 días</span><div class="sev-track"><div class="sev-fill red" style="width:60%"></div></div></div></td>
-                <td><span class="money" data-mxn="23000">$23,000</span></td>
-                <td><div class="call-dots" aria-label="3 llamadas"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span><span></span></div></td>
-                <td><button class="link-danger">Detener cobranza</button></td>
-              </tr>
-              <tr>
-                <td><div class="client-cell"><div class="avatar-sm" style="background:#4C7EA8">CD</div>Carlos Delgado Ruiz</div></td><td>#55</td><td>22 / 30</td><td>02/06/2026</td>
-                <td><div class="severity"><span class="sev-days">21 días</span><div class="sev-track"><div class="sev-fill red" style="width:53%"></div></div></div></td>
-                <td><span class="money" data-mxn="8200">$8,200</span></td>
-                <td><div class="call-dots" aria-label="5 llamadas"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div></td>
-                <td><button class="link-danger">Detener cobranza</button></td>
-              </tr>
-              <tr>
-                <td><div class="client-cell"><div class="avatar-sm" style="background:#6A6FBF">RS</div>Rodrigo Suárez</div></td><td>#4</td><td>13 / 18</td><td>31/05/2026</td>
-                <td><div class="severity"><span class="sev-days">15 días</span><div class="sev-track"><div class="sev-fill red" style="width:38%"></div></div></div></td>
-                <td><span class="money" data-mxn="10000">$10,000</span></td>
-                <td><div class="call-dots" aria-label="4 llamadas"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></div></td>
-                <td><button class="link-danger">Detener cobranza</button></td>
-              </tr>
-              <tr>
-                <td><div class="client-cell"><div class="avatar-sm" style="background:#3F9C7B">ML</div>María Fernanda López</div></td><td>#18</td><td>7 / 12</td><td>15/06/2026</td>
-                <td><div class="severity"><span class="sev-days">8 días</span><div class="sev-track"><div class="sev-fill amber" style="width:20%"></div></div></div></td>
-                <td><span class="money" data-mxn="15500">$15,500</span></td>
-                <td><div class="call-dots" aria-label="1 llamada"><span class="on"></span><span></span><span></span><span></span><span></span><span></span></div></td>
-                <td><button class="link-danger">Detener cobranza</button></td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="section-head">
+          <div><h3 id="carTitle">Cartera vencida</h3><p id="carSub"></p></div>
+          <div class="head-actions">
+            <div class="search-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input data-q="cartera" placeholder="Buscar folio o cliente..."></div>
+          </div>
         </div>
+        <div id="tblCartera"></div>
       </section>
     </div>
 
     <!-- COBRANZA -->
     <div class="view" data-view="cobranza">
+      <div class="tabs" data-tabgroup="cobranza"><button class="tab active" data-tab="historial">Historial de llamadas</button><button class="tab" data-tab="activa">Cobranza activa</button></div>
       <section class="section-card">
-        <div class="section-head"><div><h3>Cola de llamadas</h3><p>Seguimiento de cobranza para clientes en atraso</p></div><button class="ghost-btn">Actualizar</button></div>
-        <div class="table-scroll">
-          <table>
-            <thead><tr><th>Cliente</th><th>Días atraso</th><th>Próxima llamada</th><th>Último resultado</th><th>Agente</th><th>Cobranza activa</th></tr></thead>
-            <tbody>
-              <tr><td><div class="client-cell"><div class="avatar-sm" style="background:#D0645F">MG</div>Marina Gómez Vidal</div></td><td><span class="badge red">35 días</span></td><td>Hoy · 4:00 PM</td><td>No contestó</td><td>Diego Ramos</td><td><label class="switch"><input type="checkbox" checked><span class="switch-track"><span class="switch-thumb"></span></span></label></td></tr>
-              <tr><td><div class="client-cell"><div class="avatar-sm" style="background:#C98A3E">JR</div>Jesús Rodríguez</div></td><td><span class="badge red">24 días</span></td><td>Mañana · 10:00 AM</td><td>Promesa de pago</td><td>Ana Cortés</td><td><label class="switch"><input type="checkbox"><span class="switch-track"><span class="switch-thumb"></span></span></label></td></tr>
-              <tr><td><div class="client-cell"><div class="avatar-sm" style="background:#4C7EA8">CD</div>Carlos Delgado Ruiz</div></td><td><span class="badge red">21 días</span></td><td>Hoy · 6:30 PM</td><td>No contestó</td><td>Diego Ramos</td><td><label class="switch"><input type="checkbox" checked><span class="switch-track"><span class="switch-thumb"></span></span></label></td></tr>
-              <tr><td><div class="client-cell"><div class="avatar-sm" style="background:#6A6FBF">RS</div>Rodrigo Suárez</div></td><td><span class="badge amber">15 días</span></td><td>25/08/2026</td><td>Promesa de pago</td><td>Ana Cortés</td><td><label class="switch"><input type="checkbox"><span class="switch-track"><span class="switch-thumb"></span></span></label></td></tr>
-              <tr><td><div class="client-cell"><div class="avatar-sm" style="background:#3F9C7B">ML</div>María Fernanda López</div></td><td><span class="badge amber">8 días</span></td><td>26/08/2026</td><td>Sin contactar</td><td>Diego Ramos</td><td><label class="switch"><input type="checkbox" checked><span class="switch-track"><span class="switch-thumb"></span></span></label></td></tr>
-            </tbody>
-          </table>
+        <div class="section-head">
+          <div><h3 id="cobTitle">Historial de llamadas</h3><p id="cobSub"></p></div>
+          <div class="head-actions">
+            <div class="search-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input data-q="cobranza" placeholder="Buscar folio, cliente o llamada..."></div>
+            <button class="ghost-btn" id="btnRefresh">Actualizar</button>
+          </div>
         </div>
+        <div id="tblCobranza"></div>
       </section>
     </div>
+    <div class="view" data-view="seguimiento"><div id="seguimientoHost"></div></div>
 
-    <!-- CONCILIACION -->
+<!-- CONCILIACION -->
     <div class="view" data-view="conciliacion">
       <section class="section-card">
-        <div class="section-head"><div><h3>Conciliación bancaria</h3><p>Movimientos detectados desde la cuenta bancaria · 3 de 4 conciliados</p></div><button class="ghost-btn">Sincronizar</button></div>
+        <div class="section-head"><div><h3>Conciliación bancaria</h3><p>Movimientos detectados desde la cuenta bancaria · 3 de 4 conciliados</p></div><div class="head-actions"><div class="search-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input data-qdom="#tblConc" placeholder="Buscar movimiento..."></div><button class="ghost-btn">Sincronizar</button></div></div>
         <div class="table-scroll">
-          <table>
+          <table id="tblConc">
             <thead><tr><th>Cuenta</th><th>Referencia</th><th>Concepto</th><th>Fecha</th><th>Monto</th><th>Estado</th></tr></thead>
             <tbody>
               <tr><td>324884</td><td>Ref. 1</td><td>Abono</td><td>02/06/2026</td><td><span class="money" data-mxn="5000">$5,000</span></td><td><span class="badge green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9 17.5 20 6"/></svg>Conciliado</span></td></tr>
@@ -608,62 +593,14 @@ tbody tr:last-child td{border-bottom:none;}
       </section>
     </div>
 
-    <!-- ANALITICA -->
+        <!-- ANALITICA -->
     <div class="view" data-view="analitica">
-      <section class="analytics-row">
-        <div class="card">
-          <div class="card-header"><div class="card-title">Cartera por tipo de crédito</div></div>
-          <div class="donut-wrap">
-            <div class="donut" style="background:conic-gradient(var(--accent) 0% 68%, #E9E9EE 68% 100%);"><div class="donut-hole"><span class="disp">68%</span><small>Personal</small></div></div>
-            <div class="donut-legend">
-              <div class="legend-row"><span class="ldot" style="background:var(--accent)"></span>Personal · 68%</div>
-              <div class="legend-row"><span class="ldot" style="background:#E9E9EE"></span>Empresarial · 32%</div>
-            </div>
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-header"><div class="card-title">Tendencia de morosidad</div></div>
-          <svg viewBox="0 0 300 130" class="line-chart">
-            <polygon points="20,37 72,50 124,70 176,77 228,83 280,85 280,110 20,110" fill="var(--accent)" opacity="0.08"></polygon>
-            <polyline points="20,37 72,50 124,70 176,77 228,83 280,85" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></polyline>
-            <circle cx="20" cy="37" r="3" fill="var(--accent)"><title>Marzo: 3.1%</title></circle>
-            <circle cx="72" cy="50" r="3" fill="var(--accent)"><title>Abril: 2.9%</title></circle>
-            <circle cx="124" cy="70" r="3" fill="var(--accent)"><title>Mayo: 2.6%</title></circle>
-            <circle cx="176" cy="77" r="3" fill="var(--accent)"><title>Junio: 2.5%</title></circle>
-            <circle cx="228" cy="83" r="3" fill="var(--accent)"><title>Julio: 2.4%</title></circle>
-            <circle cx="280" cy="85" r="4" fill="#17181C"><title>Agosto: 2.38%</title></circle>
-          </svg>
-          <div class="line-chart-labels"><span>Mar</span><span>Abr</span><span>May</span><span>Jun</span><span>Jul</span><span>Ago</span></div>
-        </div>
-      </section>
-
-      <section class="analytics-row">
-        <div class="section-card">
-          <div class="section-head"><div><h3>Mayores saldos vencidos</h3><p>Ranking por monto adeudado · haz clic para resaltar</p></div></div>
-          <div class="rank-list">
-            <div class="rank-row"><span class="rank-name">Marina Gómez Vidal</span><div class="rank-track"><div class="rank-fill" style="width:100%"></div></div><span class="rank-amt money" data-mxn="42000">$42,000</span></div>
-            <div class="rank-row"><span class="rank-name">Jesús Rodríguez</span><div class="rank-track"><div class="rank-fill" style="width:55%"></div></div><span class="rank-amt money" data-mxn="23000">$23,000</span></div>
-            <div class="rank-row"><span class="rank-name">María Fernanda López</span><div class="rank-track"><div class="rank-fill" style="width:37%"></div></div><span class="rank-amt money" data-mxn="15500">$15,500</span></div>
-            <div class="rank-row"><span class="rank-name">Rodrigo Suárez</span><div class="rank-track"><div class="rank-fill" style="width:24%"></div></div><span class="rank-amt money" data-mxn="10000">$10,000</span></div>
-            <div class="rank-row"><span class="rank-name">Carlos Delgado Ruiz</span><div class="rank-track"><div class="rank-fill" style="width:20%"></div></div><span class="rank-amt money" data-mxn="8200">$8,200</span></div>
-          </div>
-        </div>
-        <div class="section-card">
-          <div class="section-head"><div><h3>Antigüedad de cartera vencida</h3><p>Clientes agrupados por días de atraso</p></div></div>
-          <table>
-            <thead><tr><th>Rango</th><th>Clientes</th><th>Monto</th></tr></thead>
-            <tbody>
-              <tr><td>0 – 15 días</td><td>2</td><td><span class="money" data-mxn="25500">$25,500</span></td></tr>
-              <tr><td>16 – 30 días</td><td>2</td><td><span class="money" data-mxn="31200">$31,200</span></td></tr>
-              <tr><td>31 – 60 días</td><td>1</td><td><span class="money" data-mxn="42000">$42,000</span></td></tr>
-              <tr><td>60+ días</td><td>0</td><td><span class="money" data-mxn="0">$0</span></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
+      <section class="analytics-row" id="anRow1"></section>
+      <section class="analytics-row" id="anRow2"></section>
+      <section class="analytics-row" id="anRow3"></section>
     </div>
 
-    <!-- ASISTENTE IA -->
+<!-- ASISTENTE IA -->
     <div class="view" data-view="asistente">
       <div class="assistant-shell">
         <div class="assistant-header">
@@ -680,6 +617,7 @@ tbody tr:last-child td{border-bottom:none;}
           <div class="chip" data-chip>Clientes en cartera vencida</div>
           <div class="chip" data-chip>Créditos activos</div>
           <div class="chip" data-chip>Todos los clientes</div>
+          <div class="chip" data-chip>Registro de pagos</div>
           <div class="chip" data-chip>Resumen del mes</div>
         </div>
         <div class="assistant-input-row">
@@ -689,345 +627,719 @@ tbody tr:last-child td{border-bottom:none;}
       </div>
     </div>
 
-    <div class="page-footer">Finexa © 2026 · Panel interno de administración</div>
+        <div class="page-footer">Finexa © 2026 · Panel interno de administración</div>
   </main>
 </div>
 
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modal">
+    <div class="modal-head"><h3 id="modalTitle"></h3><button class="card-round-btn" id="modalClose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot"><button class="ghost-btn" id="modalCancel">Cancelar</button><button class="btn-dark" id="modalSave">Guardar</button></div>
+  </div>
+</div>
+<div class="toast-wrap" id="toastWrap"></div>
+
 <script>
 (function(){
+'use strict';
 
-  /* ---------- View switching ---------- */
-  var VIEW_META = {
-    dashboard:{title:'Dashboard', sub:'Resumen general de la cartera · Finexa Financiera'},
-    clientes:{title:'Clientes', sub:'Directorio general de clientes'},
-    creditos:{title:'Créditos', sub:'Créditos otorgados y su progreso'},
-    cartera:{title:'Cartera vencida', sub:'Clientes con pagos atrasados'},
-    cobranza:{title:'Cobranza', sub:'Gestión de llamadas y seguimiento'},
-    conciliacion:{title:'Conciliación bancaria', sub:'Movimientos detectados desde la cuenta bancaria'},
-    analitica:{title:'Analítica', sub:'Métricas detalladas de la cartera'},
-    asistente:{title:'Asistente IA', sub:'Consulta datos con lenguaje natural'}
-  };
+/* ================= Helpers ================= */
+var TODAY = new Date(2026,7,22);
+var cur = 'MXN', USD_RATE = 18.5;
+function $(id){ return document.getElementById(id); }
+function pad(n){ return n<10 ? '0'+n : ''+n; }
+function iso(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function parseISO(s){ var p=s.split('-'); return new Date(+p[0],+p[1]-1,+p[2]); }
+function fmtDate(s){ if(!s){ return '—'; } var p=s.split('-'); return p[2]+'/'+p[1]+'/'+p[0]; }
+function fmtDT(s){ var a=s.split(' '); return fmtDate(a[0])+' · '+a[1]; }
+function nowStr(){ var d=new Date(); return '2026-08-22 '+pad(d.getHours())+':'+pad(d.getMinutes()); }
+function daysBetween(a,b){ return Math.round((b-a)/86400000); }
+function addPeriod(d,per,n){
+  var r=new Date(d.getTime());
+  if(per==='Mensual'){ var day=r.getDate(); r.setDate(1); r.setMonth(r.getMonth()+n); var last=new Date(r.getFullYear(),r.getMonth()+1,0).getDate(); r.setDate(Math.min(day,last)); }
+  else { r.setDate(r.getDate()+n*(per==='Quincenal'?15:7)); }
+  return r;
+}
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function norm(s){ return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(); }
+function match(q,str){ return !q || norm(str).indexOf(norm(q))!==-1; }
+function sum(arr,fn){ return arr.reduce(function(a,x){ return a+fn(x); },0); }
+function formatMoney(v,dec){
+  v=Number(v)||0;
+  if(cur==='MXN'){ dec=dec||0; return '$'+v.toLocaleString('es-MX',{minimumFractionDigits:dec,maximumFractionDigits:dec}); }
+  var u=v/USD_RATE; dec=dec||(u>=1000?0:2);
+  return 'US$'+u.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+}
+function money(v,dec){ return '<span class="money" data-mxn="'+v+'" data-dec="'+(dec||0)+'">'+formatMoney(v,dec)+'</span>'; }
+function badge(t,c){ return '<span class="badge '+c+'">'+t+'</span>'; }
+function avatar(name,cls){
+  var h=0; for(var i=0;i<name.length;i++){ h=(h*31+name.charCodeAt(i))%360; }
+  var ini=name.split(' ').filter(Boolean).slice(0,2).map(function(w){ return w[0]; }).join('').toUpperCase();
+  return '<div class="'+(cls||'avatar-sm')+'" style="background:hsl('+h+',38%,48%)">'+ini+'</div>';
+}
+var DL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>';
+function tbl(heads,rows,cls){ return '<div class="table-scroll"><table class="'+(cls||'')+'"><thead><tr>'+heads.map(function(h){ return '<th>'+h+'</th>'; }).join('')+'</tr></thead><tbody>'+rows+'</tbody></table></div>'; }
+function empty(n,msg){ return '<tr><td colspan="'+n+'" class="empty">'+msg+'</td></tr>'; }
+function prog(c){ return '<div class="progress-mini"><span class="p-label">'+c.pag+' / '+c.plazo+'</span><div class="p-track"><div class="p-fill" style="width:'+Math.round(c.pag/c.plazo*100)+'%"></div></div></div>'; }
+function sev(d){ return '<div class="severity"><span class="sev-days">'+d+' días</span><div class="sev-track"><div class="sev-fill '+(d>=15?'red':'amber')+'" style="width:'+Math.min(100,Math.round(d/40*100))+'%"></div></div></div>'; }
 
-  function switchView(key){
-    document.querySelectorAll('.view').forEach(function(v){ v.classList.remove('active'); });
-    var target = document.querySelector('.view[data-view="'+key+'"]');
-    if(target){ target.classList.add('active'); }
-    document.querySelectorAll('[data-nav]').forEach(function(n){ n.classList.remove('active'); });
-    var navItem = document.querySelector('[data-nav][data-view="'+key+'"]');
-    if(navItem){ navItem.classList.add('active'); }
-    var meta = VIEW_META[key];
-    if(meta){
-      document.getElementById('pageTitle').textContent = meta.title;
-      document.getElementById('pageSub').textContent = meta.sub;
-    }
-    var filtersRow = document.getElementById('filtersRow');
-    if(filtersRow){ filtersRow.style.display = (key === 'dashboard') ? 'flex' : 'none'; }
-    document.querySelector('.main').scrollTop = 0;
+/* ================= Data ================= */
+var NOMBRES_AV=['Luis Ángel Torres','Patricia Mendoza','Héctor Valdés','Gabriela Ortiz','Ernesto Salazar','Lucía Navarro','Mauricio Ibarra','Verónica Cruz','Fernando Aguilar','Daniela Cortés','Raúl Esquivel','Mónica Barrera','Javier Colín','Alma Rosales','Sergio Pineda','Teresa Lara','Iván Maldonado','Paola Segura','Octavio Reyes','Karla Fuentes'];
+var PARENT=['Hermano/a','Amigo/a','Padre/Madre','Cónyuge','Compadre','Colega'];
+var CALLES=['Av. Lázaro Cárdenas','Calle Morelos','Blvd. García de León','Calle Independencia','Av. Revolución','Calle Hidalgo','Calle Allende','Av. Juárez','Calle Zaragoza','Av. Latinoamericana'];
+var COLS=['Col. Centro','Col. La Quinta','Col. Jardines del Valle','Col. Lomas del Sur','Col. San Juan','Col. Ramos Millán','Col. Morelos','Col. Nueva España','Col. Los Ángeles','Col. Villa Jardín'];
+var CIUDADES=['Uruapan, Mich.','Morelia, Mich.','Zamora, Mich.'];
+var TIPOS=['Física','Física con act. empresarial','Moral'];
+var PRODS=['Crédito personal','Crédito empresarial','Crédito de nómina'];
+function slug(s){ return norm(s).replace(/[^a-z ]/g,'').split(' ').slice(0,2).join('.'); }
+function mkPerson(name,i,j,extra){
+  var o={nombre:name,
+    nac:(1962+(i*7+j*5)%34)+'-'+pad(1+(i*5+j*3)%12)+'-'+pad(1+(i*11+j*7)%28),
+    dom:CALLES[(i+j)%10]+' '+(100+(i*37+j*91)%800)+', '+COLS[(i*3+j)%10]+', '+CIUDADES[(i+j)%3],
+    tel:'452 5'+pad(10+(i*13+j*7)%80)+' '+pad(10+(i*29+j*11)%90)+pad(10+(i*17+j*3)%90),
+    cel:'452 1'+pad(10+(i*19+j*5)%80)+' '+pad(10+(i*7+j*23)%90)+pad(10+(i*31+j*13)%90),
+    mail:slug(name)+'@correo.mx'};
+  for(var k in extra){ o[k]=extra[k]; }
+  return o;
+}
+var CL_DEF=[['Alejandro Hernández','Física'],['Roberto Martínez','Física con act. empresarial'],['Adrián Paz','Física'],['Andrew Telles','Física con act. empresarial'],['Jesús Rodríguez','Física'],['Rodrigo Suárez','Física'],['Marina Gómez Vidal','Física'],['Carlos Delgado Ruiz','Física'],['María Fernanda López','Física'],['Sofía Ramírez Torres','Física']];
+var CLIENTS=CL_DEF.map(function(d,i){
+  var c=mkPerson(d[0],i,0,{id:'CL-'+('000'+(i+1)).slice(-4),tipo:d[1]});
+  c.avales=[0,1].map(function(j){ return mkPerson(NOMBRES_AV[(i*2+j)%20],i,j+1,{parentesco:PARENT[(i+j*2)%6]}); });
+  return c;
+});
+var CREDITS=[
+ {folio:'CR-0001',cid:'CL-0001',monto:60000,per:'Mensual',plazo:12,tasa:24,prod:'Crédito personal',esq:'fijo',pag:1,venc:0,anc:'2026-09-02'},
+ {folio:'CR-0040',cid:'CL-0002',monto:350000,per:'Quincenal',plazo:40,tasa:19,prod:'Crédito empresarial',esq:'fijo',pag:7,venc:0,anc:'2026-08-28'},
+ {folio:'CR-0070',cid:'CL-0003',monto:85000,per:'Quincenal',plazo:72,tasa:26,prod:'Crédito de nómina',esq:'fijo',pag:5,venc:0,anc:'2026-08-25'},
+ {folio:'CR-0093',cid:'CL-0004',monto:480000,per:'Semanal',plazo:96,tasa:18,prod:'Crédito empresarial',esq:'decreciente',pag:40,venc:0,anc:'2026-08-27'},
+ {folio:'CR-0002',cid:'CL-0005',monto:230000,per:'Mensual',plazo:36,tasa:25,prod:'Crédito personal',esq:'fijo',pag:28,venc:1,anc:'2026-07-29'},
+ {folio:'CR-0004',cid:'CL-0006',monto:120000,per:'Mensual',plazo:18,tasa:25,prod:'Crédito personal',esq:'fijo',pag:12,venc:1,anc:'2026-08-07'},
+ {folio:'CR-0031',cid:'CL-0007',monto:180000,per:'Mensual',plazo:24,tasa:27,prod:'Crédito de nómina',esq:'decreciente',pag:2,venc:2,anc:'2026-07-18'},
+ {folio:'CR-0055',cid:'CL-0008',monto:95000,per:'Mensual',plazo:30,tasa:24,prod:'Crédito personal',esq:'fijo',pag:21,venc:1,anc:'2026-08-01'},
+ {folio:'CR-0018',cid:'CL-0009',monto:75000,per:'Mensual',plazo:12,tasa:22,prod:'Crédito personal',esq:'fijo',pag:6,venc:1,anc:'2026-08-14'},
+ {folio:'CR-0012',cid:'CL-0010',monto:40000,per:'Mensual',plazo:12,tasa:22,prod:'Crédito personal',esq:'fijo',pag:12,venc:0,anc:'2026-04-10'}
+];
+function cl(id){ return CLIENTS.filter(function(c){ return c.id===id; })[0]; }
+function cr(f){ return CREDITS.filter(function(c){ return c.folio===f; })[0]; }
+function clientOf(c){ return cl(c.cid); }
+function perDiv(p){ return {Mensual:12,Quincenal:24,Semanal:52}[p]; }
+function plazoLbl(c){ return c.plazo+' '+({Mensual:'meses',Quincenal:'quincenas',Semanal:'semanas'}[c.per]); }
+function buildPlan(c){
+  var n=c.plazo, i=c.tasa/100/perDiv(c.per), P=c.monto, rows=[], saldo=P, cargos=c.esq==='fijo'?45:0;
+  var fija=i>0 ? P*i/(1-Math.pow(1+i,-n)) : P/n;
+  for(var k=1;k<=n;k++){
+    var interes=saldo*i, cap=c.esq==='fijo' ? fija-interes : P/n, iva=interes*0.16;
+    var d=addPeriod(parseISO(c.anc),c.per,k-(c.pag+1));
+    rows.push({k:k,saldo:saldo,cap:cap,int:interes,car:cargos,iva:iva,fecha:iso(d),total:cap+interes+cargos+iva});
+    saldo-=cap;
   }
+  return rows;
+}
+function getPlan(c){ if(!c._plan){ c._plan=buildPlan(c); } return c._plan; }
+function saldoIns(c){ return c.pag>=c.plazo ? 0 : getPlan(c)[c.pag].saldo; }
+function estadoCred(c){ return c.pag>=c.plazo ? 'Liquidado' : (c.venc>0 ? 'Vencido' : 'Al corriente'); }
+function estadoBadge(c){ var e=estadoCred(c); return badge(e, e==='Vencido'?'red':(e==='Liquidado'?'blue':'green')); }
+function vencidasList(){
+  return CREDITS.filter(function(c){ return c.venc>0 && !c.oculto; }).map(function(c){
+    var p=getPlan(c), first=p[c.pag], s=0;
+    for(var k=0;k<c.venc;k++){ s+=p[c.pag+k].total; }
+    var dias=Math.max(0,daysBetween(parseISO(first.fecha),TODAY));
+    return {c:c,folio:c.folio,cliente:clientOf(c).nombre,cuota:first.k,monto:first.total,saldoVenc:s,dias:dias,mor:s*0.36/365*dias,venc:c.venc,fecha:first.fecha};
+  }).sort(function(a,b){ return b.dias-a.dias; });
+}
+function proximosList(){
+  return CREDITS.filter(function(c){ return c.venc===0 && c.pag<c.plazo; }).map(function(c){
+    var r=getPlan(c)[c.pag], d=daysBetween(TODAY,parseISO(r.fecha));
+    return {c:c,folio:c.folio,cliente:clientOf(c).nombre,cuota:r.k,monto:r.total,fecha:r.fecha,rest:d};
+  }).filter(function(x){ return x.rest>0 && x.rest<=15; }).sort(function(a,b){ return a.rest-b.rest; });
+}
 
-  document.querySelectorAll('[data-nav]').forEach(function(item){
-    item.addEventListener('click', function(){ switchView(item.getAttribute('data-view')); });
+/* Cobranza */
+var COB={};
+[['CR-0031','Diego Ramos',4,'activa'],['CR-0002','Ana Cortés',2,'pausada'],['CR-0055','Diego Ramos',3,'activa'],['CR-0004','Ana Cortés',3,'activa'],['CR-0018','Luis Medina',1,'activa']].forEach(function(a){
+  COB[a[0]]={estado:a[3],ll:true,msg:true,av:true,agente:a[1],mensajes:a[2],eventos:[]};
+});
+var CALLS=[
+['CALL-1001','CR-0031',0,'2026-07-22 10:05','Rechazada'],['CALL-1002','CR-0031',0,'2026-07-25 17:40','Rechazada'],
+['CALL-1003','CR-0031',1,'2026-07-30 11:15','Contestada'],['CALL-1004','CR-0031',0,'2026-08-05 09:30','Contestada'],
+['CALL-1005','CR-0031',2,'2026-08-12 18:20','Número incorrecto'],['CALL-1006','CR-0031',0,'2026-08-19 12:00','Contestada'],
+['CALL-1007','CR-0002',0,'2026-08-03 10:10','Rechazada'],['CALL-1008','CR-0002',1,'2026-08-10 16:45','Contestada'],
+['CALL-1009','CR-0002',0,'2026-08-18 12:30','Contestada'],['CALL-1010','CR-0055',0,'2026-08-04 09:00','Rechazada'],
+['CALL-1011','CR-0055',0,'2026-08-08 13:25','Rechazada'],['CALL-1012','CR-0055',1,'2026-08-12 19:00','Contestada'],
+['CALL-1013','CR-0055',0,'2026-08-17 10:40','Contestada'],['CALL-1014','CR-0055',2,'2026-08-21 18:30','Rechazada'],
+['CALL-1015','CR-0004',0,'2026-08-10 11:00','Rechazada'],['CALL-1016','CR-0004',0,'2026-08-13 17:05','Contestada'],
+['CALL-1017','CR-0004',1,'2026-08-18 10:20','Contestada'],['CALL-1018','CR-0004',0,'2026-08-21 09:45','Contestada'],
+['CALL-1019','CR-0018',0,'2026-08-20 16:10','Rechazada']
+].map(function(a){ return {id:a[0],folio:a[1],who:a[2],fecha:a[3],estado:a[4]}; });
+var PROMESAS=[
+ {id:'CALL-1006',folio:'CR-0031',who:0,fecha:'2026-08-19 12:00',estado:'Vigente',obs:'Prometió depositar el 25/08/2026'},
+ {id:'CALL-1009',folio:'CR-0002',who:0,fecha:'2026-08-18 12:30',estado:'Incumplida',obs:'Mencionó que podría dar un pago parcial'},
+ {id:'CALL-1013',folio:'CR-0055',who:0,fecha:'2026-08-17 10:40',estado:'Incumplida',obs:'Indicó que pagaría el viernes por transferencia'},
+ {id:'CALL-1018',folio:'CR-0004',who:0,fecha:'2026-08-21 09:45',estado:'Vigente',obs:'Acordó pago completo el 25/08/2026'}
+];
+function person(call){
+  var c=clientOf(cr(call.folio));
+  if(call.who===0){ return {nombre:c.nombre,tel:c.cel,rel:'Titular',ref:c,key:'cel'}; }
+  var a=c.avales[call.who-1]; return {nombre:a.nombre,tel:a.cel,rel:'Aval',ref:a,key:'cel'};
+}
+function origen(call){ return '+52 55 4161 09'+(parseInt(call.id.slice(-2),10)%2?'01':'00'); }
+function callBadge(e){ return badge(e, e==='Contestada'?'green':(e==='Rechazada'?'red':'amber')); }
+function dlLink(id,ext,call){
+  if(call.estado!=='Contestada'){ return '<span style="color:var(--text-faint)">—</span>'; }
+  return '<a href="#" class="dl-btn" data-dl="'+id+'.'+ext+'">'+DL+'.'+ext+'</a>';
+}
+function hasCommit(folio){ return PROMESAS.some(function(p){ return p.folio===folio && p.estado==='Vigente'; }); }
+function ev(folio,txt){ COB[folio].eventos.unshift({t:nowStr(),txt:txt}); }
+
+/* Pagos */
+var PAGOS_SEED=[
+['CR-0001',1,1,0,''],['CR-0040',6,1,0,''],['CR-0040',7,1,-1,'Pago adelantado por transferencia'],
+['CR-0070',5,0.93,2,'Pago parcial, completará la próxima quincena'],['CR-0093',39,1,0,''],['CR-0093',40,1,0,''],
+['CR-0002',27,1,0,''],['CR-0002',28,1,4,'Pago con retraso, cubrió moratorios'],['CR-0004',11,1,0,''],['CR-0004',12,1,3,'Depósito en ventanilla'],
+['CR-0031',2,1,5,'Pagó tarde, ofreció regularizar'],['CR-0055',21,1,0,''],['CR-0018',6,1,1,''],['CR-0012',12,1,0,'Crédito liquidado'],
+['CR-0002',29,0,null,'Sin pago, promesa incumplida'],['CR-0031',3,0,null,'Se envió recordatorio por WhatsApp'],['CR-0004',13,0,null,'Promete pagar el 25/08/2026']
+];
+var PAGOS=PAGOS_SEED.map(function(a){
+  var c=cr(a[0]), row=getPlan(c)[a[1]-1], real=null;
+  if(a[3]!==null){ real=iso(addPeriod(parseISO(row.fecha),'Semanal',0)); var d=parseISO(row.fecha); d.setDate(d.getDate()+a[3]); real=iso(d); }
+  return {folio:a[0],cuota:a[1],monto:row.total,importe:row.total*a[2],prog:row.fecha,real:real,obs:a[4]};
+}).sort(function(a,b){ return a.prog<b.prog?1:-1; });
+
+/* UI state */
+var S={cliente:null,credito:null,seg:null,editCli:false,editCred:false,tabCart:'vencidas',tabCob:'historial',q:{clientes:'',creditos:'',pagos:'',cartera:'',cobranza:''}};
+
+/* ================= Modal & toast ================= */
+var modalSave=null;
+function openModal(o){
+  $('modalTitle').textContent=o.title; $('modalBody').innerHTML=o.body;
+  var b=$('modalSave'); b.textContent=o.save||'Guardar'; b.className=o.danger?'btn-danger':'btn-dark'; b.style.display=o.onSave?'':'none';
+  $('modalCancel').textContent=o.onSave?'Cancelar':'Cerrar';
+  modalSave=o.onSave||null; $('modalOverlay').classList.add('open');
+}
+function closeModal(){ $('modalOverlay').classList.remove('open'); modalSave=null; }
+function toast(msg){
+  var t=document.createElement('div'); t.className='toast'; t.textContent=msg; $('toastWrap').appendChild(t);
+  setTimeout(function(){ t.classList.add('out'); setTimeout(function(){ t.remove(); },260); },2600);
+}
+
+/* ================= Clientes ================= */
+var CF=[['nombre','Nombre de cliente','text'],['nac','Fecha de nacimiento','date'],['tipo','Tipo de persona','select',TIPOS],['dom','Domicilio','text',null,1],['tel','Teléfono','tel'],['cel','Celular','tel'],['mail','Correo electrónico','email']];
+var AF=[['nombre','Nombre completo','text'],['parentesco','Parentesco','text'],['nac','Fecha de nacimiento','date'],['dom','Domicilio','text',null,1],['tel','Teléfono','tel'],['cel','Celular','tel'],['mail','Correo electrónico','email']];
+
+function renderClientes(){
+  var rows=CLIENTS.filter(function(c){ return match(S.q.clientes,c.id+' '+c.nombre+' '+c.mail+' '+c.cel+' '+c.dom); }).map(function(c){
+    return '<tr data-go="cliente:'+c.id+'"><td class="mono">'+c.id+'</td><td><div class="client-cell">'+avatar(c.nombre)+esc(c.nombre)+'</div></td><td>'+fmtDate(c.nac)+'</td><td>'+esc(c.tipo)+'</td><td class="cell-trunc" title="'+esc(c.dom)+'">'+esc(c.dom)+'</td><td>'+esc(c.tel)+'</td><td>'+esc(c.cel)+'</td><td>'+esc(c.mail)+'</td></tr>';
+  }).join('');
+  $('tblClientes').innerHTML=tbl(['ID','Nombre de cliente','Fecha de nacimiento','Tipo de persona','Domicilio','Teléfono','Celular','Correo electrónico'],rows||empty(8,'Sin resultados'),'wide');
+  $('cliCount').textContent=CLIENTS.length+' clientes registrados · selecciona uno para ver su detalle';
+}
+function fieldHtml(obj,def,pre,ed){
+  var k=def[0], type=def[2]||'text', v=obj[k]||'', inner;
+  if(ed){
+    if(type==='select'){ inner='<select class="f-input" data-f="'+pre+'.'+k+'">'+def[3].map(function(o){ return '<option'+(o===v?' selected':'')+'>'+o+'</option>'; }).join('')+'</select>'; }
+    else { inner='<input class="f-input" type="'+type+'" data-f="'+pre+'.'+k+'" value="'+esc(v)+'">'; }
+  } else { inner='<div class="val">'+(type==='date'?fmtDate(v):(esc(v)||'—'))+'</div>'; }
+  return '<div class="field'+(def[4]?' wide':'')+'"><label>'+def[1]+'</label>'+inner+'</div>';
+}
+function fieldsHtml(obj,defs,pre,ed){ return '<div class="field-grid">'+defs.map(function(d){ return fieldHtml(obj,d,pre,ed); }).join('')+'</div>'; }
+
+function renderCliente(){
+  var c=cl(S.cliente), ed=S.editCli; if(!c){ return; }
+  var h='<div class="detail-head"><div class="detail-head-left"><button class="back-btn" data-back="clientes">← Clientes</button>'+avatar(c.nombre,'avatar-lg')+'<div><div class="detail-title disp">'+esc(c.nombre)+'</div><div class="detail-sub">'+c.id+' · '+esc(c.tipo)+'</div></div></div>'
+   +'<div class="head-actions">'+(ed?'<button class="ghost-btn" id="btnCancelCli">Cancelar</button><button class="btn-dark" id="btnSaveCli">Guardar cambios</button>':'<button class="btn-dark" id="btnEditCli">Editar información</button>')+'</div></div>';
+  h+='<section class="section-card"><div class="section-head"><div><h3>Datos personales</h3><p>'+(ed?'Modo edición: modifica los campos y guarda los cambios':'Información registrada del cliente')+'</p></div></div>'+fieldsHtml(c,CF,'c',ed)+'</section>';
+  h+='<section class="section-card"><div class="section-head"><div><h3>Avales registrados</h3><p>2 avales vinculados a este cliente</p></div></div><div class="aval-grid" style="margin-bottom:0">'
+   +c.avales.map(function(a,i){ return '<div class="aval-card"><h4>Aval '+(i+1)+'</h4>'+fieldsHtml(a,AF,'a'+i,ed)+'</div>'; }).join('')+'</div></section>';
+  var cs=CREDITS.filter(function(x){ return x.cid===c.id; });
+  var rows=cs.map(function(x){ return '<tr data-go="credito:'+x.folio+'"><td class="mono">'+x.folio+'</td><td>'+money(x.monto)+'</td><td>'+x.prod+'</td><td>'+prog(x)+'</td><td>'+estadoBadge(x)+'</td></tr>'; }).join('');
+  h+='<section class="section-card"><div class="section-head"><div><h3>Créditos del cliente</h3><p>Selecciona un crédito para ver su plan de pagos</p></div></div>'+tbl(['Folio de crédito','Monto','Tipo de producto','Progreso','Estado'],rows||empty(5,'Este cliente aún no tiene créditos'))+'</section>';
+  $('clienteDetalle').innerHTML=h;
+}
+function saveCliente(){
+  var c=cl(S.cliente), ok=true;
+  document.querySelectorAll('#clienteDetalle [data-f]').forEach(function(el){
+    var p=el.getAttribute('data-f').split('.'), tgt=p[0]==='c'?c:c.avales[+p[0].slice(1)];
+    if(p[0]==='c' && p[1]==='nombre' && !el.value.trim()){ ok=false; }
+    tgt[p[1]]=el.value;
   });
-  var promoBtn = document.getElementById('promoOpenChat');
-  if(promoBtn){ promoBtn.addEventListener('click', function(){ switchView('asistente'); }); }
-  switchView('dashboard');
+  if(!ok){ toast('El nombre del cliente es obligatorio'); return; }
+  S.editCli=false; renderCliente(); renderClientes(); toast('Cambios guardados correctamente');
+}
+function newClientModal(){
+  var body='<div class="field-grid" style="padding:4px 0 10px">'+CF.map(function(d){
+    var type=d[2], inner=type==='select'?'<select class="f-input" id="nf-'+d[0]+'">'+d[3].map(function(o){ return '<option>'+o+'</option>'; }).join('')+'</select>':'<input class="f-input" id="nf-'+d[0]+'" type="'+type+'">';
+    return '<div class="field'+(d[4]?' wide':'')+'"><label>'+d[1]+'</label>'+inner+'</div>';
+  }).join('')+'</div>';
+  openModal({title:'Nuevo cliente',body:body,save:'Guardar cliente',onSave:function(){
+    var nombre=$('nf-nombre').value.trim(); if(!nombre){ toast('Escribe el nombre del cliente'); return false; }
+    var c={id:'CL-'+('000'+(CLIENTS.length+1)).slice(-4),avales:[{},{}]};
+    CF.forEach(function(d){ c[d[0]]=$('nf-'+d[0]).value; });
+    CLIENTS.push(c); renderClientes(); toast('Cliente '+c.id+' registrado');
+  }});
+}
 
-  /* ---------- Dropdown helpers ---------- */
-  var pillDropdown = document.getElementById('pillDropdown');
-  var footerDropdown = document.getElementById('footerDropdown');
-  var notifDropdown = document.getElementById('notifDropdown');
-  var openPill = null, openFooter = null;
+/* ================= Créditos ================= */
+function renderCreditos(){
+  var L=CREDITS.filter(function(c){ return match(S.q.creditos,c.folio+' '+clientOf(c).nombre+' '+c.prod); });
+  var rows=L.map(function(c){
+    return '<tr data-go="credito:'+c.folio+'"><td class="mono">'+c.folio+'</td><td><div class="client-cell">'+avatar(clientOf(c).nombre)+esc(clientOf(c).nombre)+'</div></td><td>'+money(c.monto)+'</td><td>'+c.per+'</td><td>'+plazoLbl(c)+'</td><td>'+c.tasa+'% anual</td><td>'+c.prod+'</td><td>'+prog(c)+'</td></tr>';
+  }).join('');
+  $('tblCreditos').innerHTML=tbl(['Folio de crédito','Cliente','Monto','Periodo','Plazo','Tasa','Tipo de producto','Progreso'],rows||empty(8,'Sin resultados'),'wide');
+  $('credCount').textContent=CREDITS.length+' créditos · selecciona uno para ver su plan de pagos';
+}
+function opt(list,v){ return list.map(function(o){ return '<option'+(o===v?' selected':'')+'>'+o+'</option>'; }).join(''); }
+function renderCredito(){
+  var c=cr(S.credito), ed=S.editCred; if(!c){ return; }
+  var cli=clientOf(c), plan=getPlan(c);
+  var h='<div class="detail-head"><div class="detail-head-left"><button class="back-btn" data-back="creditos">← Créditos</button><div><div class="detail-title disp">'+c.folio+'</div><div class="detail-sub">'+esc(cli.nombre)+' · '+c.prod+'</div></div>'+estadoBadge(c)+'</div>'
+   +'<div class="head-actions">'+(ed?'<button class="ghost-btn" id="btnCancelCred">Cancelar</button><button class="btn-dark" id="btnSaveCred">Guardar cambios</button>':'<button class="btn-dark" id="btnEditCred">Editar crédito</button>')+'</div></div>';
+  function fld(l,v,wide){ return '<div class="field'+(wide?' wide':'')+'"><label>'+l+'</label>'+v+'</div>'; }
+  function val(x){ return '<div class="val">'+x+'</div>'; }
+  var f='';
+  f+=fld('Cliente','<div class="val"><a href="#" data-go-cli="'+cli.id+'" style="color:var(--accent);text-decoration:none">'+esc(cli.nombre)+'</a></div>');
+  f+=fld('Monto',ed?'<input class="f-input" type="number" min="1" data-f="monto" value="'+c.monto+'">':val(money(c.monto)));
+  f+=fld('Periodo',ed?'<select class="f-input" data-f="per">'+opt(['Mensual','Quincenal','Semanal'],c.per)+'</select>':val(c.per));
+  f+=fld('Plazo',ed?'<input class="f-input" type="number" min="1" data-f="plazo" value="'+c.plazo+'">':val(plazoLbl(c)));
+  f+=fld('Tasa anual',ed?'<input class="f-input" type="number" step="0.1" min="0" data-f="tasa" value="'+c.tasa+'">':val(c.tasa+'%'));
+  f+=fld('Tipo de producto',ed?'<select class="f-input" data-f="prod">'+opt(PRODS,c.prod)+'</select>':val(c.prod));
+  f+=fld('Esquema de pago',ed?'<select class="f-input" data-f="esq"><option value="fijo"'+(c.esq==='fijo'?' selected':'')+'>Pagos fijos</option><option value="decreciente"'+(c.esq==='decreciente'?' selected':'')+'>Pagos decrecientes</option></select>':val(c.esq==='fijo'?'Pagos fijos':'Pagos decrecientes'));
+  f+=fld('Fecha de otorgamiento',val(fmtDate(plan[0].fecha)));
+  f+=fld('Progreso',val(prog(c)));
+  h+='<div class="mini-stats"><div class="stat"><small>Saldo insoluto</small><b>'+money(saldoIns(c))+'</b></div><div class="stat"><small>Cuotas pagadas</small><b>'+c.pag+' / '+c.plazo+'</b></div><div class="stat"><small>Cuotas vencidas</small><b>'+c.venc+'</b></div><div class="stat"><small>Próximo pago</small><b style="font-size:17px">'+(c.pag>=c.plazo?'—':fmtDate(plan[c.pag].fecha))+'</b></div></div>';
+  h+='<section class="section-card"><div class="section-head"><div><h3>Información del crédito</h3><p>'+(ed?'Modo edición: al guardar se recalcula el plan de pagos':'Condiciones contratadas')+'</p></div></div><div class="field-grid">'+f+'</div></section>';
+  var T={cap:0,int:0,car:0,iva:0,total:0};
+  var rows=plan.map(function(r){
+    var st=r.k<=c.pag?'p-paid':(r.k<=c.pag+c.venc?'p-over':(r.k===c.pag+c.venc+1?'p-next':''));
+    var dot=st==='p-paid'?'var(--green)':(st==='p-over'?'var(--red)':(st==='p-next'?'var(--accent)':'var(--text-faint)'));
+    T.cap+=r.cap; T.int+=r.int; T.car+=r.car; T.iva+=r.iva; T.total+=r.total;
+    return '<tr class="'+st+'"><td class="mono"><i style="display:inline-block;width:7px;height:7px;border-radius:9px;background:'+dot+';margin-right:8px"></i>'+r.k+'</td><td>'+money(r.saldo,2)+'</td><td>'+money(r.cap,2)+'</td><td>'+money(r.int,2)+'</td><td>'+money(r.car,2)+'</td><td>'+money(r.iva,2)+'</td><td>'+fmtDate(r.fecha)+'</td><td><b>'+money(r.total,2)+'</b></td></tr>';
+  }).join('');
+  var foot='<tfoot><tr><td>Totales</td><td></td><td>'+money(T.cap,2)+'</td><td>'+money(T.int,2)+'</td><td>'+money(T.car,2)+'</td><td>'+money(T.iva,2)+'</td><td></td><td>'+money(T.total,2)+'</td></tr></tfoot>';
+  h+='<section class="section-card"><div class="section-head"><div><h3>Plan de pagos</h3><p>'+(c.esq==='fijo'?'Crédito con pagos fijos (cuota constante, interés sobre saldo insoluto)':'Crédito con pagos decrecientes (capital constante e interés sobre saldo insoluto)')+'</p></div></div>'
+   +'<div class="legend"><span><i style="background:var(--green)"></i>Pagada</span><span><i style="background:var(--red)"></i>Vencida</span><span><i style="background:var(--accent)"></i>Próxima</span><span><i style="background:var(--text-faint)"></i>Pendiente</span></div>'
+   +'<div class="plan-scroll"><table><thead><tr><th>Cuota</th><th>Saldo insoluto</th><th>Capital</th><th>Interés</th><th>Cargos</th><th>Impuesto</th><th>Fecha de pago</th><th>Total</th></tr></thead><tbody>'+rows+'</tbody>'+foot+'</table></div></section>';
+  $('creditoDetalle').innerHTML=h;
+}
+function saveCredito(){
+  var c=cr(S.credito), v={};
+  document.querySelectorAll('#creditoDetalle [data-f]').forEach(function(el){ v[el.getAttribute('data-f')]=el.value; });
+  var monto=+v.monto, plazo=Math.round(+v.plazo), tasa=+v.tasa;
+  if(!(monto>0) || !(plazo>=1) || plazo<c.pag || !(tasa>=0)){ toast('Revisa los datos: monto, plazo (mayor a las cuotas pagadas) y tasa'); return; }
+  c.monto=monto; c.plazo=plazo; c.tasa=tasa; c.per=v.per; c.prod=v.prod; c.esq=v.esq; c._plan=null;
+  S.editCred=false; renderCredito(); renderCreditos(); toast('Crédito '+c.folio+' actualizado');
+}
 
-  function closePillDropdown(){ pillDropdown.classList.remove('open'); openPill = null; }
-  function closeFooterDropdown(){ footerDropdown.classList.remove('open'); openFooter = null; }
-  function closeNotifDropdown(){ notifDropdown.classList.remove('open'); }
-  function closeAllDropdowns(){ closePillDropdown(); closeFooterDropdown(); closeNotifDropdown(); }
-  document.addEventListener('click', closeAllDropdowns);
+/* ================= Registro de pagos ================= */
+function renderPagos(){
+  var L=PAGOS.map(function(p,i){ p.i=i; return p; }).filter(function(p){ return match(S.q.pagos,p.folio+' '+clientOf(cr(p.folio)).nombre+' '+p.obs); });
+  var rows=L.map(function(p){
+    var cli=clientOf(cr(p.folio)).nombre;
+    var imp=p.importe>0 ? (p.importe<p.monto-0.5 ? '<span style="color:var(--amber);font-weight:700">'+money(p.importe,2)+'</span>' : money(p.importe,2)) : '<span style="color:var(--text-faint)">$0.00</span>';
+    var real=p.real ? fmtDate(p.real) : badge('Pendiente','amber');
+    return '<tr><td class="mono">'+p.folio+'</td><td>'+p.cuota+'</td><td><div class="client-cell">'+avatar(cli)+esc(cli)+'</div></td><td>'+money(p.monto,2)+'</td><td>'+imp+'</td><td>'+fmtDate(p.prog)+'</td><td>'+real+'</td><td><input class="obs-input" data-obs="'+p.i+'" value="'+esc(p.obs)+'" placeholder="Agregar observación..."></td></tr>';
+  }).join('');
+  $('tblPagos').innerHTML=tbl(['Folio de crédito','Cuota','Cliente','Monto','Importe','Fecha de pago programada','Fecha de pago realizado','Observaciones'],rows||empty(8,'Sin resultados'),'wide');
+  $('pagosCount').innerHTML='Programado '+money(sum(L,function(p){ return p.monto; }))+' · Recibido '+money(sum(L,function(p){ return p.importe; }));
+}
 
-  /* ---------- Filter pills ---------- */
-  var PILL_OPTIONS = {
-    dia:['22 Ago 2026','21 Ago 2026','20 Ago 2026','19 Ago 2026','18 Ago 2026'],
-    semana:['18 – 24 Ago 2026','11 – 17 Ago 2026','4 – 10 Ago 2026','28 Jul – 3 Ago 2026'],
-    mes:['Agosto 2026','Julio 2026','Junio 2026','Mayo 2026','Abril 2026','Marzo 2026'],
-    anio:['2026','2025','2024']
-  };
-  var PILL_DEFAULT = {dia:'22 Ago 2026', semana:'18 – 24 Ago 2026', mes:'1 – 31 Ago 2026', anio:'Ene – Dic 2026'};
+/* ================= Cartera vencida ================= */
+function renderCartera(){
+  var q=S.q.cartera, h, rows, L;
+  if(S.tabCart==='vencidas'){
+    L=vencidasList().filter(function(v){ return match(q,v.folio+' '+v.cliente); });
+    $('carTitle').textContent='Cartera vencida';
+    $('carSub').innerHTML='<b style="color:var(--red)">'+L.length+' créditos</b> con pagos atrasados · '+money(sum(L,function(v){ return v.saldoVenc; }))+' de saldo vencido';
+    rows=L.map(function(v){
+      var on=COB[v.folio] && COB[v.folio].estado==='activa';
+      return '<tr data-folio="'+v.folio+'"><td class="mono">'+v.folio+'</td><td>'+v.cuota+'</td><td><div class="client-cell">'+avatar(v.cliente)+esc(v.cliente)+'</div></td><td>'+money(v.monto,2)+'</td><td><b>'+money(v.saldoVenc,2)+'</b></td><td>'+money(v.mor,2)+'</td><td>'+v.venc+'</td><td>'+sev(v.dias)+'</td><td>'+fmtDate(v.fecha)+'</td>'
+       +'<td><div class="sw-cell"><label class="switch"><input type="checkbox" data-cob="'+v.folio+'"'+(on?' checked':'')+'><span class="switch-track"><span class="switch-thumb"></span></span></label>Cobranza activa</div></td>'
+       +'<td><button class="btn-soft-danger" data-del="'+v.folio+'">Eliminar</button></td></tr>';
+    }).join('');
+    h=tbl(['Folio de crédito','Cuota','Cliente','Monto','Saldo vencido','Interés moratorio','Cuotas vencidas','Días vencidos','Fecha de vencimiento','Cobranza activa','Eliminar'],rows||empty(11,'No hay créditos vencidos'),'xwide');
+  } else {
+    L=proximosList().filter(function(v){ return match(q,v.folio+' '+v.cliente); });
+    $('carTitle').textContent='Próximos 15 días';
+    $('carSub').innerHTML=L.length+' pagos por vencer · '+money(sum(L,function(v){ return v.monto; }))+' por cobrar';
+    rows=L.map(function(v){
+      return '<tr><td class="mono">'+v.folio+'</td><td>'+v.cuota+'</td><td><div class="client-cell">'+avatar(v.cliente)+esc(v.cliente)+'</div></td><td>'+money(v.monto,2)+'</td><td>'+v.c.prod+'</td><td>'+fmtDate(v.fecha)+'</td><td>'+badge(v.rest+(v.rest===1?' día':' días'),v.rest<=3?'amber':'blue')+'</td></tr>';
+    }).join('');
+    h=tbl(['Folio de crédito','Cuota','Cliente','Monto','Tipo de producto','Fecha de pago','Días restantes'],rows||empty(7,'No hay pagos próximos a vencer'),'wide');
+  }
+  $('tblCartera').innerHTML=h;
+}
 
-  document.querySelectorAll('[data-pill]').forEach(function(pill){
-    pill.addEventListener('click', function(e){
-      e.stopPropagation();
-      closeFooterDropdown(); closeNotifDropdown();
-      var key = pill.getAttribute('data-pill');
-      document.querySelectorAll('[data-pill]').forEach(function(p){ p.classList.remove('active'); });
-      pill.classList.add('active');
-      document.getElementById('dateBadgeText').textContent = PILL_DEFAULT[key];
-      if(openPill === key){ closePillDropdown(); return; }
-      openPill = key;
-      pillDropdown.innerHTML = PILL_OPTIONS[key].map(function(opt){
-        return '<div class="pill-dropdown-item" data-opt="'+opt+'">'+opt+'</div>';
-      }).join('');
-      pillDropdown.classList.add('open');
-    });
+/* ================= Cobranza ================= */
+function renderCobranza(){
+  var q=S.q.cobranza, h, rows, L;
+  if(S.tabCob==='historial'){
+    L=CALLS.slice().sort(function(a,b){ return a.fecha<b.fecha?1:-1; }).filter(function(c){ var p=person(c); return match(q,c.id+' '+c.folio+' '+p.nombre); });
+    $('cobTitle').textContent='Historial de llamadas';
+    $('cobSub').textContent=L.length+' llamadas registradas';
+    rows=L.map(function(c){
+      var p=person(c), v=vencidasList().filter(function(x){ return x.folio===c.folio; })[0];
+      return '<tr><td class="mono">'+c.id+'</td><td class="mono">'+c.folio+'</td><td>'+esc(p.nombre)+'</td><td>'+badge(p.rel,p.rel==='Titular'?'blue':'amber')+'</td><td>'+(v?money(v.saldoVenc,2):'—')+'</td><td>'+fmtDT(c.fecha)+'</td><td>'+callBadge(c.estado)+'</td><td>'+dlLink(c.id,'txt',c)+'</td><td>'+dlLink(c.id,'mp3',c)+'</td><td>'+esc(p.tel)+'</td><td>'+origen(c)+'</td></tr>';
+    }).join('');
+    h=tbl(['ID llamada','Número de crédito','Nombre destinatario','Tipo relación','Monto vencido','Fecha y hora','Estado de la llamada','Transcripción','Grabación','Teléfono destinatario','Teléfono origen'],rows||empty(11,'Sin resultados'),'xwide');
+  } else {
+    L=vencidasList().filter(function(v){ return COB[v.folio] && (COB[v.folio].estado==='activa'||COB[v.folio].estado==='pausada') && match(q,v.folio+' '+v.cliente); });
+    $('cobTitle').textContent='Cobranza activa';
+    $('cobSub').textContent=L.length+' créditos en gestión de cobranza';
+    rows=L.map(function(v){
+      var k=COB[v.folio], ok=hasCommit(v.folio);
+      return '<tr><td><div class="client-cell">'+avatar(v.cliente)+esc(v.cliente)+'</div></td><td class="mono">'+v.folio+'</td><td>'+sev(v.dias)+'</td><td><b>'+money(v.saldoVenc,2)+'</b></td><td>'+esc(k.agente)+(k.estado==='pausada'?' '+badge('Pausada','amber'):'')+'</td><td><span class="'+(ok?'txt-green':'txt-red')+'">'+(ok?'Con compromiso':'Sin compromiso')+'</span></td><td><button class="btn-dark" data-seg="'+v.folio+'">Ver gestión</button></td></tr>';
+    }).join('');
+    h=tbl(['Cliente','Folio crédito','Días de atraso','Saldo vencido','Agente','Estado','Gestión'],rows||empty(7,'No hay créditos en cobranza activa'),'wide');
+  }
+  $('tblCobranza').innerHTML=h;
+}
+
+/* ================= Seguimiento ================= */
+function renderSeguimiento(){
+  var f=S.seg, c=cr(f); if(!c){ return; }
+  var cli=clientOf(c), k=COB[f], v=vencidasList().filter(function(x){ return x.folio===f; })[0];
+  var calls=CALLS.filter(function(x){ return x.folio===f; }).sort(function(a,b){ return a.fecha<b.fecha?1:-1; });
+  var est=k.estado==='activa'?badge('Cobranza activa','green'):(k.estado==='pausada'?badge('Pausada','amber'):badge('Detenida','red'));
+  var h='<div class="detail-head"><div class="detail-head-left"><button class="back-btn" data-back="cobranza">← Cobranza</button>'+avatar(cli.nombre,'avatar-lg')+'<div><div class="detail-title disp">'+esc(cli.nombre)+'</div><div class="detail-sub">Folio '+f+(v?' · '+v.dias+' días de atraso · saldo vencido '+money(v.saldoVenc,2):'')+(k.motivo?' · '+k.motivo:'')+'</div></div>'+est+'</div>'
+   +(k.estado==='detenida'?'<div class="head-actions"><button class="btn-dark" data-act="resume:'+f+'">Reactivar cobranza</button></div>':'')+'</div>';
+  function sw(key,lbl){ return '<div class="toggle-item"><label class="switch"><input type="checkbox" data-segsw="'+key+'"'+(k[key]?' checked':'')+'><span class="switch-track"><span class="switch-thumb"></span></span></label>'+lbl+'</div>'; }
+  h+='<section class="section-card"><div class="section-head"><div><h3>Seguimiento de cobranza</h3><p>Activa o desactiva los canales de contacto para este crédito</p></div></div><div class="toggle-list">'+sw('ll','Llamadas')+sw('msg','Mensajes')+sw('av','Contactar avales')+'</div></section>';
+  h+='<div class="mini-stats"><div class="stat"><small>Llamadas realizadas</small><b>'+calls.length+'</b></div><div class="stat"><small>Mensajes enviados</small><b>'+k.mensajes+'</b></div><div class="stat"><small>Llamadas contestadas</small><b>'+calls.filter(function(x){ return x.estado==='Contestada'; }).length+'</b></div><div class="stat"><small>Agente asignado</small><b style="font-size:17px">'+esc(k.agente)+'</b></div></div>';
+  var rows=calls.map(function(x){
+    var p=person(x);
+    var act=x.estado==='Número incorrecto' ? (x.corr?badge('Corregido','green'):'<button class="btn-soft" data-fix="'+x.id+'">Corregir información</button>') : '<span style="color:var(--text-faint)">—</span>';
+    return '<tr><td class="mono">'+x.id+'</td><td>'+badge(p.rel,p.rel==='Titular'?'blue':'amber')+'</td><td>'+esc(p.nombre)+'</td><td>'+fmtDT(x.fecha)+'</td><td>'+callBadge(x.estado)+'</td><td>'+dlLink(x.id,'txt',x)+'</td><td>'+dlLink(x.id,'mp3',x)+'</td><td>'+esc(p.tel)+'</td><td>'+origen(x)+'</td><td>'+act+'</td></tr>';
+  }).join('');
+  h+='<section class="section-card"><div class="section-head"><div><h3>Detalle de llamadas</h3><p>'+calls.length+' llamadas registradas para este crédito</p></div></div>'+tbl(['Call ID','Tipo de persona','Nombre completo','Fecha y hora','Estado','Transcripción','Grabación','Número destinatario','Número origen','Acciones'],rows||empty(10,'Sin llamadas'),'xwide')+'</section>';
+  var pr=PROMESAS.filter(function(x){ return x.folio===f; });
+  var prow=pr.map(function(x){
+    var p=person(x), col=x.estado==='Cumplida'?'green':(x.estado==='Vigente'?'blue':'red');
+    var done=x.estado==='Cumplida';
+    return '<tr><td class="mono">'+x.id+'</td><td>'+badge(p.rel,p.rel==='Titular'?'blue':'amber')+'</td><td>'+esc(p.nombre)+'</td><td>'+fmtDT(x.fecha)+'</td><td>'+badge(x.estado,col)+'</td><td style="white-space:normal;min-width:220px">'+esc(x.obs)+'</td>'
+     +'<td>'+(done?'<span style="color:var(--text-faint)">—</span>':'<button class="btn-soft-green" data-act="cumplida:'+x.id+'">Marcar como cumplida</button>')+'</td>'
+     +'<td>'+(k.estado==='detenida'?'<span style="color:var(--text-faint)">—</span>':'<button class="btn-soft" data-act="pausa:'+f+'">'+(k.estado==='pausada'?'Reanudar':'Pausar')+'</button>')+'</td>'
+     +'<td>'+(k.estado==='detenida'?'<span style="color:var(--text-faint)">—</span>':'<button class="btn-soft-danger" data-act="stop:'+f+'">Detener</button>')+'</td></tr>';
+  }).join('');
+  h+='<section class="section-card"><div class="section-head"><div><h3>Promesas</h3><p>Compromisos de pago obtenidos durante la gestión</p></div></div>'+tbl(['Call ID','Tipo de persona','Nombre completo','Fecha y hora','Estado de promesa','Observaciones','Acciones','Cobranza','Detener'],prow||empty(9,'Sin promesas registradas'),'wide')+'</section>';
+  var evs=calls.map(function(x){ return {t:x.fecha,txt:'Llamada a '+person(x).nombre+' — '+x.estado}; }).concat(k.eventos).sort(function(a,b){ return a.t<b.t?1:-1; }).slice(0,8);
+  h+='<section class="section-card"><div class="section-head"><div><h3>Historial de gestión</h3><p>Últimos eventos del crédito</p></div></div><div class="log-list">'+evs.map(function(e){ return '<div class="log-item"><time>'+fmtDT(e.t)+'</time><span>'+esc(e.txt)+'</span></div>'; }).join('')+'</div></section>';
+  $('seguimientoHost').innerHTML=h;
+}
+function doAct(s){
+  var p=s.split(':'), a=p[0], id=p[1], k;
+  if(a==='cumplida'){
+    var pr=PROMESAS.filter(function(x){ return x.id===id; })[0]; pr.estado='Cumplida'; k=COB[pr.folio]; k.estado='detenida'; k.motivo='Promesa cumplida';
+    ev(pr.folio,'Promesa '+id+' marcada como cumplida; cobranza detenida'); toast('Promesa cumplida: la cobranza se detuvo y quedó en el historial'); renderSeguimiento();
+  } else if(a==='pausa'){
+    k=COB[id]; k.estado=k.estado==='pausada'?'activa':'pausada'; ev(id,k.estado==='pausada'?'Cobranza pausada':'Cobranza reanudada'); toast(k.estado==='pausada'?'Cobranza pausada':'Cobranza reanudada'); renderSeguimiento();
+  } else if(a==='resume'){
+    k=COB[id]; k.estado='activa'; k.motivo=''; ev(id,'Cobranza reactivada'); toast('Cobranza reactivada'); renderSeguimiento();
+  } else if(a==='stop'){
+    openModal({title:'Detener cobranza',body:'<p>Se detendrán por completo las llamadas y mensajes del crédito <b>'+id+'</b>. Podrás reactivarla manualmente cuando lo necesites.</p>',save:'Detener cobranza',danger:true,onSave:function(){
+      COB[id].estado='detenida'; COB[id].motivo='Detenida manualmente'; ev(id,'Cobranza detenida manualmente'); toast('Cobranza detenida'); renderSeguimiento();
+    }});
+  }
+}
+function fixPhone(id){
+  var call=CALLS.filter(function(x){ return x.id===id; })[0], p=person(call);
+  openModal({title:'Corregir información',body:'<p style="margin-bottom:12px">Actualiza el número de <b>'+esc(p.nombre)+'</b> ('+p.rel+').</p><div class="field"><label>Nuevo celular</label><input class="f-input" id="fixTel" value="'+esc(p.tel)+'"></div>',save:'Guardar número',onSave:function(){
+    var v=$('fixTel').value.trim(); if(!v){ toast('Escribe un número válido'); return false; }
+    p.ref.cel=v; call.corr=true; ev(call.folio,'Número corregido para '+p.nombre); toast('Información actualizada'); renderSeguimiento();
+  }});
+}
+
+/* ================= Dashboard & Analítica ================= */
+var ARROW_UP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 10 10l4 4 6-7"/><path d="M15 7h5v5"/></svg>';
+var ARROW_DN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8 10 14l4-4 6 7"/><path d="M15 17h5v-5"/></svg>';
+function donutBg(segs){
+  var tot=sum(segs,function(s){ return s.v; })||1, acc=0, parts=[];
+  segs.forEach(function(s){ var a=acc/tot*100; acc+=s.v; parts.push(s.c+' '+a+'% '+(acc/tot*100)+'%'); });
+  return 'conic-gradient('+parts.join(',')+')';
+}
+function donutCard(title,segs,big,small){
+  var tot=sum(segs,function(s){ return s.v; })||1;
+  return '<div class="card"><div class="card-header"><div class="card-title">'+title+'</div></div><div class="donut-wrap"><div class="donut" style="background:'+donutBg(segs)+'"><div class="donut-hole"><span class="disp">'+big+'</span><small>'+small+'</small></div></div><div class="donut-legend">'
+   +segs.map(function(s){ return '<div class="legend-row"><span class="ldot" style="background:'+s.c+'"></span>'+s.l+' · '+Math.round(s.v/tot*100)+'%</div>'; }).join('')+'</div></div></div>';
+}
+function kpi(label,val,cls,arrow,txt,dark){
+  return '<div class="kpi-card'+(dark?' dark':'')+'"><div class="kpi-label">'+label+'</div><div class="kpi-value disp">'+val+'</div><div class="kpi-trend '+cls+'">'+arrow+txt+' <span class="muted">vs. mes anterior</span></div></div>';
+}
+function stats(){
+  var act=CREDITS.filter(function(c){ return c.pag<c.plazo; });
+  var cartera=sum(act,saldoIns), vl=vencidasList(), venc=sum(vl,function(v){ return v.saldoVenc; });
+  var enRiesgo=sum(act.filter(function(c){ return c.venc>0; }),saldoIns);
+  var clientes={}; act.forEach(function(c){ clientes[c.cid]=1; });
+  return {act:act,cartera:cartera,vl:vl,venc:venc,mora:cartera?venc/cartera*100:0,corriente:cartera?Math.round((1-enRiesgo/cartera)*100):100,clientes:Object.keys(clientes).length};
+}
+function renderDashboard(){
+  var s=stats();
+  $('kpiGrid').innerHTML=kpi('Cartera total',money(s.cartera),'positive',ARROW_UP,'4.2%',true)
+   +kpi('Clientes activos',s.clientes,'positive',ARROW_UP,'1.7%')
+   +kpi('Cartera vencida',money(s.venc),'negative',ARROW_UP,'12.4%')
+   +kpi('Tasa de morosidad',s.mora.toFixed(2)+'%','positive',ARROW_DN,'0.3 pp');
+  var M=[['Mar','Marzo',98],['Abr','Abril',112],['May','Mayo',91],['Jun','Junio',126],['Jul','Julio',117],['Ago','Agosto',134]];
+  $('barPlot').innerHTML=M.map(function(m,i){ return '<div class="bar-col"><div class="bar'+(i===5?' current':'')+'" style="height:'+Math.round(m[2]/160*100)+'%"><div class="bar-tooltip"><b>'+m[1]+'</b><span>'+money(m[2]*1000)+'</span></div></div></div>'; }).join('');
+  $('barLabels').innerHTML=M.map(function(m,i){ return '<span'+(i===5?' class="current"':'')+'>'+m[0]+'</span>'; }).join('');
+  var off=(213.6*(1-s.corriente/100)).toFixed(1);
+  $('gaugeHost').innerHTML='<div class="gauge-ring"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="none" stroke="#EFEFF2" stroke-width="7"/><circle cx="40" cy="40" r="34" fill="none" stroke="#17181C" stroke-width="7" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="'+off+'" style="transition:stroke-dashoffset .9s ease"/></svg><div class="gauge-num disp">'+s.corriente+'%</div></div><div class="gauge-info"><h4>Cartera al corriente</h4><div class="kpi-trend positive">'+ARROW_UP+'0.9% <span class="muted">vs. mes anterior</span></div></div>';
+  var cnt={'Al corriente':0,'Vencido':0,'Liquidado':0}; CREDITS.forEach(function(c){ cnt[estadoCred(c)]++; });
+  var byProd={}; CREDITS.forEach(function(c){ byProd[c.prod]=(byProd[c.prod]||0)+c.monto; });
+  var pc=['var(--accent)','var(--ink)','#9AA3F5'], pi=0, pseg=Object.keys(byProd).map(function(k){ return {l:k.replace('Crédito ',''),v:byProd[k],c:pc[pi++%3]}; });
+  var top=pseg.slice().sort(function(a,b){ return b.v-a.v; })[0], tot=sum(pseg,function(x){ return x.v; });
+  $('dashDonuts').innerHTML=donutCard('Cartera por estado',[{l:'Al corriente',v:cnt['Al corriente'],c:'var(--green)'},{l:'Vencida',v:cnt['Vencido'],c:'var(--red)'},{l:'Liquidada',v:cnt['Liquidado'],c:'var(--blue)'}],cnt['Vencido'],'vencidos')
+   +donutCard('Créditos por producto',pseg,Math.round(top.v/tot*100)+'%',top.l);
+}
+function lineChart(vals,labels){
+  var mn=Math.min.apply(null,vals), mx=Math.max.apply(null,vals), rg=(mx-mn)||1;
+  var pts=vals.map(function(v,i){ return [20+i*52,110-((v-mn)/rg)*70-12]; });
+  var path=pts.map(function(p){ return p[0]+','+p[1].toFixed(1); }).join(' ');
+  return '<svg viewBox="0 0 300 130" class="line-chart"><polygon points="'+path+' 280,110 20,110" fill="var(--accent)" opacity="0.08"></polygon><polyline points="'+path+'" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></polyline>'
+   +pts.map(function(p,i){ return '<circle cx="'+p[0]+'" cy="'+p[1].toFixed(1)+'" r="'+(i===5?4:3)+'" fill="'+(i===5?'#17181C':'var(--accent)')+'"><title>'+labels[i]+': '+vals[i].toFixed(2)+'%</title></circle>'; }).join('')+'</svg>'
+   +'<div class="line-chart-labels">'+labels.map(function(l){ return '<span>'+l.slice(0,3)+'</span>'; }).join('')+'</div>';
+}
+function renderAnalitica(){
+  var s=stats(), m=s.mora;
+  var byProd={}; CREDITS.forEach(function(c){ byProd[c.prod]=(byProd[c.prod]||0)+c.monto; });
+  var pc=['var(--accent)','var(--ink)','#9AA3F5'], pi=0, pseg=Object.keys(byProd).map(function(k){ return {l:k.replace('Crédito ',''),v:byProd[k],c:pc[pi++%3]}; });
+  var top=pseg.slice().sort(function(a,b){ return b.v-a.v; })[0], tot=sum(pseg,function(x){ return x.v; });
+  var vals=[m*1.34,m*1.26,m*1.17,m*1.09,m*1.04,m];
+  $('anRow1').innerHTML=donutCard('Cartera por tipo de producto',pseg,Math.round(top.v/tot*100)+'%',top.l)
+   +'<div class="card"><div class="card-header"><div class="card-title">Tendencia de morosidad</div></div>'+lineChart(vals,['Marzo','Abril','Mayo','Junio','Julio','Agosto'])+'</div>';
+  var top5=s.vl.slice().sort(function(a,b){ return b.saldoVenc-a.saldoVenc; }).slice(0,5), mx=top5.length?top5[0].saldoVenc:1;
+  var rank='<div class="section-card"><div class="section-head"><div><h3>Mayores saldos vencidos</h3><p>Ranking por saldo vencido · haz clic para resaltar</p></div></div><div class="rank-list">'
+   +top5.map(function(v){ return '<div class="rank-row"><span class="rank-name">'+esc(v.cliente)+'</span><div class="rank-track"><div class="rank-fill" style="width:'+Math.round(v.saldoVenc/mx*100)+'%"></div></div><span class="rank-amt">'+money(v.saldoVenc)+'</span></div>'; }).join('')+'</div></div>';
+  var B=[['0 – 15 días',0,15],['16 – 30 días',16,30],['31 – 60 días',31,60],['60+ días',61,9999]];
+  var brow=B.map(function(b){ var L=s.vl.filter(function(v){ return v.dias>=b[1]&&v.dias<=b[2]; }); return '<tr><td>'+b[0]+'</td><td>'+L.length+'</td><td>'+money(sum(L,function(v){ return v.saldoVenc; }))+'</td><td>'+money(sum(L,function(v){ return v.mor; }))+'</td></tr>'; }).join('');
+  $('anRow2').innerHTML=rank+'<div class="section-card"><div class="section-head"><div><h3>Antigüedad de cartera vencida</h3><p>Créditos agrupados por días vencidos</p></div></div><div class="table-scroll"><table style="min-width:0"><thead><tr><th>Rango</th><th>Créditos</th><th>Saldo vencido</th><th>Moratorios</th></tr></thead><tbody>'+brow+'</tbody></table></div></div>';
+  var cc={Contestada:0,Rechazada:0,'Número incorrecto':0}; CALLS.forEach(function(c){ cc[c.estado]++; });
+  var pp={Vigente:0,Incumplida:0,Cumplida:0}; PROMESAS.forEach(function(p){ pp[p.estado]++; });
+  $('anRow3').innerHTML=donutCard('Llamadas por estado',[{l:'Contestadas',v:cc['Contestada'],c:'var(--green)'},{l:'Rechazadas',v:cc['Rechazada'],c:'var(--red)'},{l:'Número incorrecto',v:cc['Número incorrecto'],c:'var(--amber)'}],CALLS.length,'llamadas')
+   +donutCard('Promesas de pago',[{l:'Vigentes',v:pp.Vigente,c:'var(--blue)'},{l:'Incumplidas',v:pp.Incumplida,c:'var(--red)'},{l:'Cumplidas',v:pp.Cumplida,c:'var(--green)'}],PROMESAS.length,'promesas');
+}
+
+/* ================= Shell: navegación ================= */
+var VIEW_META={
+  dashboard:['Dashboard','Resumen general de la cartera · Finexa Financiera'],
+  clientes:['Clientes','Directorio general de clientes'],
+  cliente:['Detalle del cliente','Información personal y avales registrados'],
+  creditos:['Créditos','Créditos otorgados y su plan de pagos'],
+  credito:['Detalle del crédito','Condiciones y plan de pagos'],
+  pagos:['Registro de pagos','Pagos programados y realizados'],
+  cartera:['Cartera vencida','Créditos vencidos y próximos a vencer'],
+  cobranza:['Cobranza','Historial de llamadas y gestión activa'],
+  seguimiento:['Seguimiento','Gestión de cobranza por crédito'],
+  conciliacion:['Conciliación bancaria','Movimientos detectados desde la cuenta bancaria'],
+  analitica:['Analítica','Métricas detalladas de la cartera'],
+  asistente:['Asistente IA','Consulta datos con lenguaje natural']
+};
+var NAV_PARENT={cliente:'clientes',credito:'creditos',seguimiento:'cobranza'};
+var RENDER={dashboard:renderDashboard,clientes:renderClientes,cliente:renderCliente,creditos:renderCreditos,credito:renderCredito,pagos:renderPagos,cartera:renderCartera,cobranza:renderCobranza,seguimiento:renderSeguimiento,analitica:renderAnalitica};
+
+function switchView(key,param){
+  if(key==='cliente'){ S.cliente=param; S.editCli=false; }
+  if(key==='credito'){ S.credito=param; S.editCred=false; }
+  if(key==='seguimiento'){ S.seg=param; }
+  if(RENDER[key]){ RENDER[key](); }
+  document.querySelectorAll('.view').forEach(function(v){ v.classList.remove('active'); });
+  var t=document.querySelector('.view[data-view="'+key+'"]'); if(t){ t.classList.add('active'); }
+  var navKey=NAV_PARENT[key]||key;
+  document.querySelectorAll('[data-nav]').forEach(function(n){ n.classList.toggle('active',n.getAttribute('data-view')===navKey); });
+  var m=VIEW_META[key]; $('pageTitle').textContent=m[0]; $('pageSub').textContent=m[1];
+  $('filtersRow').style.display=(key==='dashboard')?'flex':'none';
+  document.querySelector('.main').scrollTop=0;
+}
+document.querySelectorAll('[data-nav]').forEach(function(i){ i.addEventListener('click',function(){ switchView(i.getAttribute('data-view')); }); });
+$('promoOpenChat').addEventListener('click',function(){ switchView('asistente'); });
+
+/* ================= Dropdowns ================= */
+var pillDropdown=$('pillDropdown'), footerDropdown=$('footerDropdown'), notifDropdown=$('notifDropdown'), openPill=null, openFooter=null;
+function closePill(){ pillDropdown.classList.remove('open'); openPill=null; }
+function closeFooter(){ footerDropdown.classList.remove('open'); openFooter=null; }
+function closeNotif(){ notifDropdown.classList.remove('open'); }
+function closeAll(){ closePill(); closeFooter(); closeNotif(); }
+var PILL_OPTIONS={dia:['22 Ago 2026','21 Ago 2026','20 Ago 2026','19 Ago 2026','18 Ago 2026'],semana:['18 – 24 Ago 2026','11 – 17 Ago 2026','4 – 10 Ago 2026','28 Jul – 3 Ago 2026'],mes:['Agosto 2026','Julio 2026','Junio 2026','Mayo 2026','Abril 2026','Marzo 2026'],anio:['2026','2025','2024']};
+var PILL_DEFAULT={dia:'22 Ago 2026',semana:'18 – 24 Ago 2026',mes:'1 – 31 Ago 2026',anio:'Ene – Dic 2026'};
+document.querySelectorAll('[data-pill]').forEach(function(p){
+  p.addEventListener('click',function(e){
+    e.stopPropagation(); closeFooter(); closeNotif();
+    var k=p.getAttribute('data-pill');
+    document.querySelectorAll('[data-pill]').forEach(function(x){ x.classList.remove('active'); }); p.classList.add('active');
+    $('dateBadgeText').textContent=PILL_DEFAULT[k];
+    if(openPill===k){ closePill(); return; }
+    openPill=k;
+    pillDropdown.innerHTML=PILL_OPTIONS[k].map(function(o){ return '<div class="pill-dropdown-item" data-opt="'+o+'">'+o+'</div>'; }).join('');
+    pillDropdown.classList.add('open');
   });
-  pillDropdown.addEventListener('click', function(e){
-    var item = e.target.closest('.pill-dropdown-item');
-    if(!item){ return; }
-    document.getElementById('dateBadgeText').textContent = item.getAttribute('data-opt');
-    closePillDropdown();
+});
+pillDropdown.addEventListener('click',function(e){ var i=e.target.closest('.pill-dropdown-item'); if(i){ $('dateBadgeText').textContent=i.getAttribute('data-opt'); closePill(); } });
+var FOOTER_OPTIONS={
+  config:{title:'Configuración',items:['Perfil de la cuenta','Usuarios y permisos','Notificaciones','Seguridad y accesos','Integraciones bancarias','Apariencia','Idioma y región','Facturación de la cuenta']},
+  help:{title:'Centro de ayuda',items:['Preguntas frecuentes','Documentación de Finexa','Contactar soporte','Historial de tickets','Novedades del producto','Enviar sugerencia']},
+  logout:{title:'¿Cerrar sesión?',items:['Cambiar de cuenta','Cerrar esta sesión'],danger:['Cerrar en todos los dispositivos']}
+};
+document.querySelectorAll('[data-footer]').forEach(function(item){
+  item.addEventListener('click',function(e){
+    e.stopPropagation(); closePill(); closeNotif();
+    var k=item.getAttribute('data-footer'); if(openFooter===k){ closeFooter(); return; }
+    openFooter=k; var d=FOOTER_OPTIONS[k], h='<div class="footer-dropdown-title">'+d.title+'</div>';
+    d.items.forEach(function(o){ h+='<div class="footer-dropdown-item"><span class="fi-dot"></span>'+o+'</div>'; });
+    if(d.danger){ h+='<div class="footer-dropdown-divider"></div>'; d.danger.forEach(function(o){ h+='<div class="footer-dropdown-item" style="color:var(--red)"><span class="fi-dot" style="background:var(--red)"></span>'+o+'</div>'; }); }
+    footerDropdown.innerHTML=h; footerDropdown.classList.add('open');
   });
+});
+var NOTIFS=[
+  {t:'Marina Gómez Vidal lleva 35 días de atraso',h:'Hace 2 h',c:'red'},
+  {t:'Se concilió un abono de $23,000 (Ref. 29)',h:'Hace 5 h',c:'green'},
+  {t:'Nuevo crédito otorgado a Sofía Ramírez Torres',h:'Hace 1 día',c:'blue'},
+  {t:'Carlos Delgado Ruiz no contestó la llamada de cobranza',h:'Hace 1 día',c:'amber'},
+  {t:'Rodrigo Suárez prometió pagar el 25/08/2026',h:'Hace 1 día',c:'amber'},
+  {t:'La cartera vencida subió 12.4% este mes',h:'Hace 2 días',c:'red'}
+];
+$('notifBtn').addEventListener('click',function(e){
+  e.stopPropagation(); closePill(); closeFooter();
+  if(notifDropdown.classList.contains('open')){ closeNotif(); return; }
+  var h='<div class="footer-dropdown-title">Notificaciones</div>';
+  NOTIFS.forEach(function(n){ h+='<div class="notif-item"><span class="notif-dot '+n.c+'"></span><div><b>'+n.t+'</b><span>'+n.h+'</span></div></div>'; });
+  h+='<div class="notif-footer"><button type="button" id="notifMarkRead">Marcar todas como leídas</button><button type="button" id="notifViewAll">Ver todas</button></div>';
+  notifDropdown.innerHTML=h; notifDropdown.classList.add('open');
+});
+notifDropdown.addEventListener('click',function(e){
+  if(e.target.id==='notifMarkRead'||e.target.id==='notifViewAll'){ var p=$('notifBtn').querySelector('.ping'); if(p){ p.style.display='none'; } closeNotif(); }
+});
 
-  /* ---------- Sidebar footer dropdowns ---------- */
-  var FOOTER_OPTIONS = {
-    config:{title:'Configuración', items:[
-      'Perfil de la cuenta','Usuarios y permisos','Notificaciones','Seguridad y accesos',
-      'Integraciones bancarias','Apariencia','Idioma y región','Facturación de la cuenta'
-    ]},
-    help:{title:'Centro de ayuda', items:[
-      'Preguntas frecuentes','Documentación de Finexa','Contactar soporte','Historial de tickets',
-      'Novedades del producto','Enviar sugerencia'
-    ]},
-    logout:{title:'¿Cerrar sesión?', items:['Cambiar de cuenta','Cerrar esta sesión'], danger:['Cerrar en todos los dispositivos']}
-  };
-  document.querySelectorAll('[data-footer]').forEach(function(item){
-    item.addEventListener('click', function(e){
-      e.stopPropagation();
-      closePillDropdown(); closeNotifDropdown();
-      var key = item.getAttribute('data-footer');
-      if(openFooter === key){ closeFooterDropdown(); return; }
-      openFooter = key;
-      var def = FOOTER_OPTIONS[key];
-      var html = '<div class="footer-dropdown-title">'+def.title+'</div>';
-      def.items.forEach(function(opt){ html += '<div class="footer-dropdown-item"><span class="fi-dot"></span>'+opt+'</div>'; });
-      if(def.danger){
-        html += '<div class="footer-dropdown-divider"></div>';
-        def.danger.forEach(function(opt){ html += '<div class="footer-dropdown-item" style="color:var(--red)"><span class="fi-dot" style="background:var(--red)"></span>'+opt+'</div>'; });
-      }
-      footerDropdown.innerHTML = html;
-      footerDropdown.classList.add('open');
-    });
-  });
+/* ================= Divisa ================= */
+function refreshMoney(){
+  document.querySelectorAll('.money[data-mxn]').forEach(function(el){ el.textContent=formatMoney(el.getAttribute('data-mxn'),+el.getAttribute('data-dec')||0); });
+  Object.keys(tableStore).forEach(function(id){ var w=$(id); if(w){ w.innerHTML=tableInner(id); } });
+}
+document.querySelectorAll('.cur-btn').forEach(function(b){
+  b.addEventListener('click',function(){ cur=b.getAttribute('data-cur'); document.querySelectorAll('.cur-btn').forEach(function(x){ x.classList.remove('active'); }); b.classList.add('active'); refreshMoney(); });
+});
 
-  /* ---------- Notifications ---------- */
-  var NOTIFS = [
-    {title:'Jesús Rodríguez lleva 24 días de atraso', time:'Hace 2 h', type:'red'},
-    {title:'Se concilió un abono de $23,000 (Ref. 29)', time:'Hace 5 h', type:'green'},
-    {title:'Nuevo crédito otorgado a Sofía Ramírez Torres', time:'Hace 1 día', type:'blue'},
-    {title:'Carlos Delgado Ruiz no contestó la llamada de cobranza', time:'Hace 1 día', type:'amber'},
-    {title:'Rodrigo Suárez prometió pagar el 25/08/2026', time:'Hace 1 día', type:'amber'},
-    {title:'La cartera vencida subió 12.4% este mes', time:'Hace 2 días', type:'red'}
-  ];
-  var notifBtn = document.getElementById('notifBtn');
-  notifBtn.addEventListener('click', function(e){
-    e.stopPropagation();
-    closePillDropdown(); closeFooterDropdown();
-    if(notifDropdown.classList.contains('open')){ closeNotifDropdown(); return; }
-    var html = '<div class="footer-dropdown-title">Notificaciones</div>';
-    NOTIFS.forEach(function(n){ html += '<div class="notif-item"><span class="notif-dot '+n.type+'"></span><div><b>'+n.title+'</b><span>'+n.time+'</span></div></div>'; });
-    html += '<div class="notif-footer"><button type="button" id="notifMarkRead">Marcar todas como leídas</button><button type="button" id="notifViewAll">Ver todas</button></div>';
-    notifDropdown.innerHTML = html;
-    notifDropdown.classList.add('open');
-  });
-  notifDropdown.addEventListener('click', function(e){
-    if(e.target.id === 'notifMarkRead' || e.target.id === 'notifViewAll'){
-      var ping = notifBtn.querySelector('.ping');
-      if(ping){ ping.style.display = 'none'; }
-      closeNotifDropdown();
-    }
-  });
-
-  /* ---------- Currency toggle ---------- */
-  var currentCurrency = 'MXN';
-  var USD_RATE = 18.5;
-
-  function formatMoney(mxn){
-    mxn = Number(mxn) || 0;
-    if(currentCurrency === 'MXN'){
-      return '$' + Math.round(mxn).toLocaleString('es-MX');
-    }
-    var usd = mxn / USD_RATE;
-    return 'US$' + usd.toLocaleString('en-US', {maximumFractionDigits: usd >= 1000 ? 0 : 2});
+/* ================= Eventos globales ================= */
+function interactive(t){ return t.closest('button,input,select,textarea,a,label,.switch'); }
+document.addEventListener('click',function(e){
+  var t=e.target, x;
+  closeAll();
+  if((x=t.closest('[data-back]'))){ switchView(x.getAttribute('data-back')); return; }
+  if((x=t.closest('[data-go-cli]'))){ e.preventDefault(); switchView('cliente',x.getAttribute('data-go-cli')); return; }
+  if((x=t.closest('a[data-dl]'))){ e.preventDefault(); toast('Descargando '+x.getAttribute('data-dl')); return; }
+  if((x=t.closest('[data-tab]'))){
+    var g=x.parentNode.getAttribute('data-tabgroup'); x.parentNode.querySelectorAll('.tab').forEach(function(b){ b.classList.remove('active'); }); x.classList.add('active');
+    if(g==='cartera'){ S.tabCart=x.getAttribute('data-tab'); renderCartera(); } else { S.tabCob=x.getAttribute('data-tab'); renderCobranza(); }
+    return;
   }
-
-  function refreshMoneyDisplays(){
-    document.querySelectorAll('.money[data-mxn]').forEach(function(el){
-      el.textContent = formatMoney(el.getAttribute('data-mxn'));
-    });
-    Object.keys(tableStore).forEach(function(id){
-      var wrap = document.getElementById(id);
-      if(wrap){ wrap.innerHTML = tableInnerHtml(id); }
-    });
+  if((x=t.closest('[data-del]'))){
+    var f=x.getAttribute('data-del');
+    openModal({title:'Eliminar de cartera vencida',body:'<p>Se quitará el crédito <b>'+f+'</b> de la tabla de vencidas y se detendrá su cobranza. Esta acción es manual.</p>',save:'Eliminar',danger:true,onSave:function(){
+      var tr=document.querySelector('tr[data-folio="'+f+'"]'); if(tr){ tr.classList.add('row-out'); }
+      cr(f).oculto=true; if(COB[f]){ COB[f].estado='detenida'; COB[f].motivo='Eliminado de cartera vencida'; }
+      setTimeout(function(){ renderCartera(); },280); toast('Crédito '+f+' eliminado de cartera vencida');
+    }});
+    return;
   }
-
-  document.querySelectorAll('.cur-btn').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      currentCurrency = btn.getAttribute('data-cur');
-      document.querySelectorAll('.cur-btn').forEach(function(b){ b.classList.remove('active'); });
-      btn.classList.add('active');
-      refreshMoneyDisplays();
-    });
-  });
-
-  /* ---------- Table row select + rank row select ---------- */
-  document.addEventListener('click', function(e){
-    var tr = e.target.closest('table tbody tr');
-    if(tr && !e.target.closest('button') && !e.target.closest('.switch') && !e.target.closest('label')){
-      tr.classList.toggle('row-selected');
-    }
-    var rank = e.target.closest('.rank-row');
-    if(rank){ rank.classList.toggle('selected'); }
-  });
-
-  /* ---------- Assistant: fictional data + interactive tables ---------- */
-  var OVERDUE_ROWS = [
-    {name:'Marina Gómez Vidal', credit:'#31', days:35, amount:42000, calls:6},
-    {name:'Jesús Rodríguez', credit:'#2', days:24, amount:23000, calls:3},
-    {name:'Carlos Delgado Ruiz', credit:'#55', days:21, amount:8200, calls:5},
-    {name:'Rodrigo Suárez', credit:'#4', days:15, amount:10000, calls:4},
-    {name:'María Fernanda López', credit:'#18', days:8, amount:15500, calls:1}
-  ];
-  var CREDITS_ROWS = [
-    {name:'Alejandro Hernández', credit:'#1', type:'Personal', amount:5000, installment:'1/12'},
-    {name:'Roberto Martínez', credit:'#40', type:'Empresarial', amount:35000, installment:'7/40'},
-    {name:'Adrián Paz', credit:'#70', type:'Personal', amount:4200, installment:'5/70'},
-    {name:'Andrew Telles', credit:'#93', type:'Empresarial', amount:7000, installment:'40/93'},
-    {name:'Jesús Rodríguez', credit:'#2', type:'Personal', amount:23000, installment:'29/36'},
-    {name:'Rodrigo Suárez', credit:'#4', type:'Personal', amount:10000, installment:'13/18'},
-    {name:'Sofía Ramírez Torres', credit:'#12', type:'Personal', amount:6000, installment:'12/12'}
-  ];
-  var CLIENTS_ROWS = [
-    {name:'Alejandro Hernández', credit:'#1', status:'Al día', amount:5000},
-    {name:'Roberto Martínez', credit:'#40', status:'Pagado', amount:35000},
-    {name:'Adrián Paz', credit:'#70', status:'Pago parcial', amount:4200},
-    {name:'Andrew Telles', credit:'#93', status:'Pagado', amount:7000},
-    {name:'Jesús Rodríguez', credit:'#2', status:'Atrasado', amount:23000},
-    {name:'Rodrigo Suárez', credit:'#4', status:'Atrasado', amount:10000},
-    {name:'Marina Gómez Vidal', credit:'#31', status:'Atrasado', amount:42000},
-    {name:'Carlos Delgado Ruiz', credit:'#55', status:'Atrasado', amount:8200},
-    {name:'María Fernanda López', credit:'#18', status:'Atrasado', amount:15500}
-  ];
-  var TABLE_DEFS = {
-    overdue:{columns:[{key:'name',label:'Cliente'},{key:'credit',label:'Crédito'},{key:'days',label:'Días atraso'},{key:'amount',label:'Monto',fmt:'money'},{key:'calls',label:'Llamadas'}]},
-    credits:{columns:[{key:'name',label:'Cliente'},{key:'credit',label:'Crédito'},{key:'type',label:'Tipo'},{key:'amount',label:'Monto',fmt:'money'},{key:'installment',label:'Cuota'}]},
-    clients:{columns:[{key:'name',label:'Cliente'},{key:'credit',label:'Crédito'},{key:'status',label:'Estado'},{key:'amount',label:'Monto',fmt:'money'}]}
-  };
-
-  var tableStore = {};
-  var tableCounter = 0;
-
-  function fmtVal(val, kind){
-    if(kind === 'money'){ return formatMoney(val); }
-    return val;
+  if((x=t.closest('[data-seg]'))){ switchView('seguimiento',x.getAttribute('data-seg')); return; }
+  if((x=t.closest('[data-act]'))){ doAct(x.getAttribute('data-act')); return; }
+  if((x=t.closest('[data-fix]'))){ fixPhone(x.getAttribute('data-fix')); return; }
+  if(t.closest('#btnNewClient')){ newClientModal(); return; }
+  if(t.closest('#btnEditCli')){ S.editCli=true; renderCliente(); return; }
+  if(t.closest('#btnCancelCli')){ S.editCli=false; renderCliente(); return; }
+  if(t.closest('#btnSaveCli')){ saveCliente(); return; }
+  if(t.closest('#btnEditCred')){ S.editCred=true; renderCredito(); return; }
+  if(t.closest('#btnCancelCred')){ S.editCred=false; renderCredito(); return; }
+  if(t.closest('#btnSaveCred')){ saveCredito(); return; }
+  if(t.closest('#btnRefresh')){ renderCobranza(); toast('Información actualizada'); return; }
+  if(t.closest('#modalClose')||t.closest('#modalCancel')||t.id==='modalOverlay'){ closeModal(); return; }
+  if(t.closest('#modalSave')){ if(modalSave && modalSave()===false){ return; } closeModal(); return; }
+  var tr=t.closest('table tbody tr');
+  if(tr && tr.getAttribute('data-go') && !interactive(t)){
+    var g2=tr.getAttribute('data-go').split(':'); switchView(g2[0],g2[1]); return;
   }
-
-  function tableInnerHtml(id){
-    var state = tableStore[id];
-    var def = TABLE_DEFS[state.type];
-    var thead = '<tr>';
-    def.columns.forEach(function(c){
-      var arrow = state.sortCol === c.key ? (state.sortDir === 1 ? ' ▲' : ' ▼') : '';
-      thead += '<th onclick="sortChatTable(\''+id+'\',\''+c.key+'\')">'+c.label+arrow+'</th>';
-    });
-    thead += '</tr>';
-    var tbody = '';
-    state.rows.forEach(function(r){
-      tbody += '<tr>';
-      def.columns.forEach(function(c){ tbody += '<td>'+fmtVal(r[c.key], c.fmt)+'</td>'; });
-      tbody += '</tr>';
-    });
-    return '<table class="chat-table"><thead>'+thead+'</thead><tbody>'+tbody+'</tbody></table>';
+  if(tr && !tr.getAttribute('data-go') && !interactive(t) && !tr.closest('.plan-scroll')){ tr.classList.toggle('row-selected'); }
+  var rk=t.closest('.rank-row'); if(rk){ rk.classList.toggle('selected'); }
+});
+document.addEventListener('change',function(e){
+  var t=e.target, f;
+  if(t.matches('[data-cob]')){
+    f=t.getAttribute('data-cob'); COB[f].estado=t.checked?'activa':'detenida'; COB[f].motivo=t.checked?'':'Cobranza desactivada';
+    ev(f,t.checked?'Cobranza activada':'Cobranza desactivada'); toast(t.checked?'Cobranza activada para '+f:'Cobranza desactivada para '+f);
   }
-
-  function buildTable(type, rows){
-    tableCounter++;
-    var id = 'chattbl' + tableCounter;
-    tableStore[id] = {rows: rows.map(function(r){ return Object.assign({}, r); }), sortCol:null, sortDir:1, type:type};
-    return '<div class="chat-table-wrap" id="'+id+'">' + tableInnerHtml(id) + '</div>';
+  if(t.matches('[data-segsw]')){
+    var k=t.getAttribute('data-segsw'); COB[S.seg][k]=t.checked;
+    var nm={ll:'Llamadas',msg:'Mensajes',av:'Contactar avales'}[k]; ev(S.seg,nm+(t.checked?' activados':' desactivados')); toast(nm+(t.checked?' activados':' desactivados'));
   }
-
-  window.sortChatTable = function(id, col){
-    var state = tableStore[id];
-    if(!state){ return; }
-    if(state.sortCol === col){ state.sortDir *= -1; } else { state.sortCol = col; state.sortDir = 1; }
-    state.rows.sort(function(a,b){
-      var av = a[col], bv = b[col];
-      if(typeof av === 'string'){ av = av.toLowerCase(); bv = bv.toLowerCase(); }
-      if(av < bv){ return -1 * state.sortDir; }
-      if(av > bv){ return 1 * state.sortDir; }
-      return 0;
-    });
-    var wrap = document.getElementById(id);
-    if(wrap){ wrap.innerHTML = tableInnerHtml(id); }
-  };
-
-  function normalize(s){ return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(); }
-
-  function respondAssistant(text){
-    var q = normalize(text);
-    var html, wide = false;
-    if(q.indexOf('venc') !== -1 || q.indexOf('atras') !== -1 || q.indexOf('riesgo') !== -1){
-      html = '<p>Estos son los clientes en cartera vencida. Haz clic en un encabezado para ordenar:</p>' + buildTable('overdue', OVERDUE_ROWS);
-      wide = true;
-    } else if(q.indexOf('credit') !== -1){
-      html = '<p>Créditos activos:</p>' + buildTable('credits', CREDITS_ROWS);
-      wide = true;
-    } else if(q.indexOf('cliente') !== -1){
-      html = '<p>Directorio de clientes:</p>' + buildTable('clients', CLIENTS_ROWS);
-      wide = true;
-    } else if(q.indexOf('resum') !== -1){
-      html = 'Resumen del mes: cartera total de ' + formatMoney(14382600) + ', 1,284 clientes activos y una tasa de morosidad de 2.38%. La cartera vencida subió 12.4% respecto al mes anterior.';
-    } else {
-      html = 'Aún no estoy conectado a la base de datos de Finexa. Cuando lo esté, podré responder esto con información real y en tiempo real 🚀';
-    }
-    return {html: html, wide: wide};
+});
+document.addEventListener('input',function(e){
+  var t=e.target;
+  if(t.matches('[data-q]')){
+    var k=t.getAttribute('data-q'); S.q[k]=t.value;
+    ({clientes:renderClientes,creditos:renderCreditos,pagos:renderPagos,cartera:renderCartera,cobranza:renderCobranza})[k]();
   }
-
-  var assistantBody = document.getElementById('assistantBody');
-  var assistantInput = document.getElementById('assistantInput');
-  var assistantSend = document.getElementById('assistantSend');
-
-  function escapeHtml(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-
-  function addAssistantMsg(html, who){
-    var div = document.createElement('div');
-    div.className = 'msg ' + who;
-    div.innerHTML = html;
-    assistantBody.appendChild(div);
-    assistantBody.scrollTop = assistantBody.scrollHeight;
+  if(t.matches('[data-obs]')){ PAGOS[+t.getAttribute('data-obs')].obs=t.value; }
+  if(t.matches('[data-qdom]')){
+    var q=t.value; document.querySelectorAll(t.getAttribute('data-qdom')+' tbody tr').forEach(function(r){ r.style.display=match(q,r.textContent)?'':'none'; });
   }
-  function showAssistantTyping(){
-    var t = document.createElement('div');
-    t.className = 'typing-ind';
-    t.id = 'assistantTyping';
-    t.innerHTML = '<span></span><span></span><span></span>';
-    assistantBody.appendChild(t);
-    assistantBody.scrollTop = assistantBody.scrollHeight;
-  }
-  function hideAssistantTyping(){
-    var t = document.getElementById('assistantTyping');
-    if(t){ t.remove(); }
-  }
-  function doAssistantSend(text){
-    var val = (typeof text === 'string' ? text : assistantInput.value).trim();
-    if(!val){ return; }
-    addAssistantMsg(escapeHtml(val), 'user');
-    assistantInput.value = '';
-    showAssistantTyping();
-    setTimeout(function(){
-      hideAssistantTyping();
-      var r = respondAssistant(val);
-      addAssistantMsg(r.html, r.wide ? 'bot wide' : 'bot');
-    }, 850 + Math.random()*450);
-  }
-  assistantSend.addEventListener('click', function(){ doAssistantSend(); });
-  assistantInput.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ doAssistantSend(); } });
-  document.querySelectorAll('#assistantChips [data-chip]').forEach(function(chip){
-    chip.addEventListener('click', function(){ doAssistantSend(chip.textContent.trim()); });
-  });
-  document.getElementById('newChatBtn').addEventListener('click', function(){
-    assistantBody.innerHTML = '<div class="msg bot">¡Hola! 👋 Soy el asistente de Finexa. Pregúntame por los clientes en cartera vencida, los créditos activos, el directorio completo, o pídeme un resumen del mes.</div>';
-  });
+});
+document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ closeModal(); } });
 
+/* ================= Asistente IA ================= */
+var TABLE_DEFS={
+  overdue:[['folio','Folio'],['name','Cliente'],['dias','Días vencidos'],['saldo','Saldo vencido','m'],['venc','Cuotas vencidas']],
+  credits:[['folio','Folio'],['name','Cliente'],['monto','Monto','m'],['plazo','Plazo'],['prod','Producto']],
+  clients:[['id','ID'],['name','Nombre'],['tipo','Tipo de persona'],['cel','Celular']],
+  pagos:[['folio','Folio'],['cuota','Cuota'],['name','Cliente'],['monto','Monto','m'],['importe','Importe','m'],['prog','Programada']]
+};
+var tableStore={}, tableCounter=0;
+function tableRows(type){
+  if(type==='overdue'){ return vencidasList().map(function(v){ return {folio:v.folio,name:v.cliente,dias:v.dias,saldo:v.saldoVenc,venc:v.venc}; }); }
+  if(type==='credits'){ return CREDITS.map(function(c){ return {folio:c.folio,name:clientOf(c).nombre,monto:c.monto,plazo:plazoLbl(c),prod:c.prod}; }); }
+  if(type==='clients'){ return CLIENTS.map(function(c){ return {id:c.id,name:c.nombre,tipo:c.tipo,cel:c.cel}; }); }
+  return PAGOS.slice(0,10).map(function(p){ return {folio:p.folio,cuota:p.cuota,name:clientOf(cr(p.folio)).nombre,monto:p.monto,importe:p.importe,prog:p.prog}; });
+}
+function tableInner(id){
+  var s=tableStore[id], def=TABLE_DEFS[s.type];
+  var th=def.map(function(c){ return '<th onclick="sortChatTable(\''+id+'\',\''+c[0]+'\')">'+c[1]+(s.col===c[0]?(s.dir===1?' ▲':' ▼'):'')+'</th>'; }).join('');
+  var tb=s.rows.map(function(r){ return '<tr>'+def.map(function(c){ return '<td>'+(c[2]==='m'?formatMoney(r[c[0]],0):esc(r[c[0]]))+'</td>'; }).join('')+'</tr>'; }).join('');
+  return '<table class="chat-table"><thead><tr>'+th+'</tr></thead><tbody>'+tb+'</tbody></table>';
+}
+function buildTable(type){
+  tableCounter++; var id='chattbl'+tableCounter;
+  tableStore[id]={rows:tableRows(type),col:null,dir:1,type:type};
+  return '<div class="chat-table-wrap" id="'+id+'">'+tableInner(id)+'</div>';
+}
+window.sortChatTable=function(id,col){
+  var s=tableStore[id]; if(!s){ return; }
+  if(s.col===col){ s.dir*=-1; } else { s.col=col; s.dir=1; }
+  s.rows.sort(function(a,b){ var x=a[col], y=b[col]; if(typeof x==='string'){ x=x.toLowerCase(); y=y.toLowerCase(); } return x<y?-s.dir:(x>y?s.dir:0); });
+  var w=$(id); if(w){ w.innerHTML=tableInner(id); }
+};
+function respond(text){
+  var q=norm(text), st=stats();
+  if(/venc|atras|riesgo/.test(q)){ return {h:'<p>Estos son los créditos en cartera vencida. Haz clic en un encabezado para ordenar:</p>'+buildTable('overdue'),w:1}; }
+  if(/pago/.test(q)){ return {h:'<p>Últimos movimientos del registro de pagos:</p>'+buildTable('pagos'),w:1}; }
+  if(/credit/.test(q)){ return {h:'<p>Créditos registrados:</p>'+buildTable('credits'),w:1}; }
+  if(/cliente/.test(q)){ return {h:'<p>Directorio de clientes:</p>'+buildTable('clients'),w:1}; }
+  if(/resum/.test(q)){ return {h:'Resumen del mes: cartera total de '+formatMoney(st.cartera)+', '+st.clientes+' clientes activos y una tasa de morosidad de '+st.mora.toFixed(2)+'%. La cartera vencida suma '+formatMoney(st.venc)+'.',w:0}; }
+  return {h:'Aún no tengo acceso a esa información. Prueba con cartera vencida, créditos, clientes, pagos o un resumen del mes.',w:0};
+}
+var aBody=$('assistantBody'), aInput=$('assistantInput');
+function addMsg(h,who){ var d=document.createElement('div'); d.className='msg '+who; d.innerHTML=h; aBody.appendChild(d); aBody.scrollTop=aBody.scrollHeight; }
+function aSend(text){
+  var v=(typeof text==='string'?text:aInput.value).trim(); if(!v){ return; }
+  addMsg(esc(v),'user'); aInput.value='';
+  var t=document.createElement('div'); t.className='typing-ind'; t.id='aTyping'; t.innerHTML='<span></span><span></span><span></span>'; aBody.appendChild(t); aBody.scrollTop=aBody.scrollHeight;
+  setTimeout(function(){ var x=$('aTyping'); if(x){ x.remove(); } var r=respond(v); addMsg(r.h,r.w?'bot wide':'bot'); },850+Math.random()*450);
+}
+$('assistantSend').addEventListener('click',function(){ aSend(); });
+aInput.addEventListener('keydown',function(e){ if(e.key==='Enter'){ aSend(); } });
+document.querySelectorAll('#assistantChips [data-chip]').forEach(function(c){ c.addEventListener('click',function(){ aSend(c.textContent.trim()); }); });
+$('newChatBtn').addEventListener('click',function(){ aBody.innerHTML='<div class="msg bot">¡Hola! 👋 Soy el asistente de Finexa. Pregúntame por la cartera vencida, créditos, clientes, pagos o pídeme un resumen del mes.</div>'; });
+
+/* ================= Init ================= */
+switchView('dashboard');
 })();
+
 </script>
 </body>
 </html>
