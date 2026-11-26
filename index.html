@@ -395,6 +395,10 @@ tr.p-next td{background:var(--blue-bg)}
 @keyframes toastIn{from{opacity:0;transform:translateY(12px)}}
 @media (max-width:900px){.aval-grid{grid-template-columns:1fr}.search-sm{width:100%}}
 
+.bar.proj{opacity:.35}
+.pill-dropdown-item.sel{background:#F2F2F5;font-weight:800}
+.bar-axis{min-width:34px}
+
 </style>
 </head>
 <body>
@@ -413,14 +417,14 @@ tr.p-next td{background:var(--blue-bg)}
       <div class="nav-item" data-nav data-view="cobranza"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3.1l1.3 4.3-2 1.6a12 12 0 0 0 5.5 5.6l1.6-2 4.3 1.3V18a2 2 0 0 1-2.1 2A16.4 16.4 0 0 1 3 5.1 2 2 0 0 1 5 4Z"/></svg>Cobranza</div>
       <div class="nav-item" data-nav data-view="conciliacion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.2A8 8 0 0 0 6.3 6.3L4 8.6"/><path d="M4 4v4.6h4.6"/><path d="M4 12.8a8 8 0 0 0 13.7 4.7L20 15.2"/><path d="M20 20v-4.6h-4.6"/></svg>Conciliación</div>
       <div class="nav-item" data-nav data-view="analitica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M12 20V4"/><path d="M20 20v-7"/></svg>Analítica</div>
-      <div class="nav-item" data-nav data-view="asistente"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l1.8 5.2 5.2 1.8-5.2 1.8L12 17.5l-1.8-5.2L5 10.5l5.2-1.8L12 2.5z"/></svg>Asistente IA</div>
+      <div class="nav-item" data-nav data-view="asistente"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l1.8 5.2 5.2 1.8-5.2 1.8L12 17.5l-1.8-5.2L5 10.5l5.2-1.8L12 2.5z"/></svg>Zuri · IA</div>
     </nav>
     <div class="sidebar-spacer"></div>
     <div class="promo">
       <div class="promo-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l1.8 5.2 5.2 1.8-5.2 1.8L12 17.5l-1.8-5.2L5 10.5l5.2-1.8L12 2.5z"/></svg></div>
-      <h4>Asistente IA</h4>
-      <p>Genera reportes de cartera y consulta datos con lenguaje natural.</p>
-      <button id="promoOpenChat">Probar el asistente</button>
+      <h4>Zuri</h4>
+      <p>Tu asistente de IA: pídele reportes y consulta tus datos con lenguaje natural.</p>
+      <button id="promoOpenChat">Hablar con Zuri</button>
     </div>
     <div class="sidebar-footer" id="sidebarFooter">
       <div class="nav-item" data-footer="config"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 13.5a7.7 7.7 0 0 0 0-3l2-1.6-2-3.4-2.4.8a7.6 7.6 0 0 0-2.6-1.5L16 2.2h-4l-.4 2.6a7.6 7.6 0 0 0-2.6 1.5l-2.4-.8-2 3.4 2 1.6a7.7 7.7 0 0 0 0 3l-2 1.6 2 3.4 2.4-.8a7.6 7.6 0 0 0 2.6 1.5l.4 2.6h4l.4-2.6a7.6 7.6 0 0 0 2.6-1.5l2.4.8 2-3.4Z"/></svg>Configuración</div>
@@ -475,9 +479,9 @@ tr.p-next td{background:var(--blue-bg)}
       <section class="kpi-grid" id="kpiGrid"></section>
       <section class="charts-row">
         <div class="card">
-          <div class="card-header"><div class="card-title">Cartera y cobranza mensual</div></div>
+          <div class="card-header"><div class="card-title" id="barTitle">Cobranza</div></div>
           <div class="bar-chart-wrap">
-            <div class="bar-axis"><span>160K</span><span>120K</span><span>80K</span><span>40K</span><span>0</span></div>
+            <div class="bar-axis" id="barAxis"></div>
             <div class="bar-plot-col"><div class="bar-plot" id="barPlot"></div><div class="bar-labels" id="barLabels"></div></div>
           </div>
         </div>
@@ -606,12 +610,12 @@ tr.p-next td{background:var(--blue-bg)}
         <div class="assistant-header">
           <div class="assistant-header-left">
             <div class="assistant-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l1.8 5.2 5.2 1.8-5.2 1.8L12 17.5l-1.8-5.2L5 10.5l5.2-1.8L12 2.5z"/></svg></div>
-            <div><h2 class="disp">Asistente Finexa</h2><span class="tag">Beta</span></div>
+            <div><h2 class="disp">Zuri</h2><span class="tag">Asistente IA · Beta</span></div>
           </div>
           <button class="ghost-btn" id="newChatBtn">Nueva conversación</button>
         </div>
         <div class="assistant-body" id="assistantBody">
-          <div class="msg bot">¡Hola! 👋 Soy el asistente de Finexa. Pregúntame por los clientes en cartera vencida, los créditos activos, el directorio completo, o pídeme un resumen del mes.</div>
+          <div class="msg bot">¡Hola! 👋 Soy Zuri, tu asistente de Finexa. Pregúntame por la cartera vencida, créditos, clientes, pagos o pídeme un resumen del mes.</div>
         </div>
         <div class="assistant-suggestions" id="assistantChips">
           <div class="chip" data-chip>Clientes en cartera vencida</div>
@@ -621,7 +625,7 @@ tr.p-next td{background:var(--blue-bg)}
           <div class="chip" data-chip>Resumen del mes</div>
         </div>
         <div class="assistant-input-row">
-          <input type="text" class="chat-input" id="assistantInput" placeholder="Pregunta algo sobre tus clientes, créditos o cartera...">
+          <input type="text" class="chat-input" id="assistantInput" placeholder="Pregúntale algo a Zuri...">
           <button class="chat-send" id="assistantSend"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 3 10.5l7.5 3L14 21l7-18Z"/><path d="M10.5 13.5 21 3"/></svg></button>
         </div>
       </div>
@@ -692,7 +696,7 @@ var COLS=['Col. Centro','Col. La Quinta','Col. Jardines del Valle','Col. Lomas d
 var CIUDADES=['Uruapan, Mich.','Morelia, Mich.','Zamora, Mich.'];
 var TIPOS=['Física','Física con act. empresarial','Moral'];
 var PRODS=['Crédito personal','Crédito empresarial','Crédito de nómina'];
-function slug(s){ return norm(s).replace(/[^a-z ]/g,'').split(' ').slice(0,2).join('.'); }
+function slug(s){ var w=norm(s).replace(/[^a-z ]/g,'').split(' ').filter(Boolean); return w[0]+'.'+w[w.length-1]; }
 function mkPerson(name,i,j,extra){
   var o={nombre:name,
     nac:(1962+(i*7+j*5)%34)+'-'+pad(1+(i*5+j*3)%12)+'-'+pad(1+(i*11+j*7)%28),
@@ -703,7 +707,7 @@ function mkPerson(name,i,j,extra){
   for(var k in extra){ o[k]=extra[k]; }
   return o;
 }
-var CL_DEF=[['Alejandro Hernández','Física'],['Roberto Martínez','Física con act. empresarial'],['Adrián Paz','Física'],['Andrew Telles','Física con act. empresarial'],['Jesús Rodríguez','Física'],['Rodrigo Suárez','Física'],['Marina Gómez Vidal','Física'],['Carlos Delgado Ruiz','Física'],['María Fernanda López','Física'],['Sofía Ramírez Torres','Física']];
+var CL_DEF=[['Alejandro Hernández','Física'],['José Martínez','Física con act. empresarial'],['Alan Gómez','Física'],['Andrew Telles','Física con act. empresarial'],['Jesús Rodríguez','Física'],['Rodrigo Suárez','Física'],['Jair de Roo Mendez','Física'],['Carlos Alberto Morales','Física'],['Laura Mendez','Física'],['Yuritzi Figueroa','Física']];
 var CLIENTS=CL_DEF.map(function(d,i){
   var c=mkPerson(d[0],i,0,{id:'CL-'+('000'+(i+1)).slice(-4),tipo:d[1]});
   c.avales=[0,1].map(function(j){ return mkPerson(NOMBRES_AV[(i*2+j)%20],i,j+1,{parentesco:PARENT[(i+j*2)%6]}); });
@@ -808,7 +812,7 @@ var PAGOS=PAGOS_SEED.map(function(a){
 }).sort(function(a,b){ return a.prog<b.prog?1:-1; });
 
 /* UI state */
-var S={cliente:null,credito:null,seg:null,editCli:false,editCred:false,tabCart:'vencidas',tabCob:'historial',q:{clientes:'',creditos:'',pagos:'',cartera:'',cobranza:''}};
+var S={period:{key:'mes',idx:0},cliente:null,credito:null,seg:null,editCli:false,editCred:false,tabCart:'vencidas',tabCob:'historial',q:{clientes:'',creditos:'',pagos:'',cartera:'',cobranza:''}};
 
 /* ================= Modal & toast ================= */
 var modalSave=null;
@@ -1062,8 +1066,10 @@ function donutCard(title,segs,big,small){
   return '<div class="card"><div class="card-header"><div class="card-title">'+title+'</div></div><div class="donut-wrap"><div class="donut" style="background:'+donutBg(segs)+'"><div class="donut-hole"><span class="disp">'+big+'</span><small>'+small+'</small></div></div><div class="donut-legend">'
    +segs.map(function(s){ return '<div class="legend-row"><span class="ldot" style="background:'+s.c+'"></span>'+s.l+' · '+Math.round(s.v/tot*100)+'%</div>'; }).join('')+'</div></div></div>';
 }
-function kpi(label,val,cls,arrow,txt,dark){
-  return '<div class="kpi-card'+(dark?' dark':'')+'"><div class="kpi-label">'+label+'</div><div class="kpi-value disp">'+val+'</div><div class="kpi-trend '+cls+'">'+arrow+txt+' <span class="muted">vs. mes anterior</span></div></div>';
+function pct(a,b){ return b ? (a-b)/b*100 : 0; }
+function kpi(label,val,delta,upGood,unit,cmp,dark){
+  var up=delta>=0, cls=(up===upGood)?'positive':'negative';
+  return '<div class="kpi-card'+(dark?' dark':'')+'"><div class="kpi-label">'+label+'</div><div class="kpi-value disp">'+val+'</div><div class="kpi-trend '+cls+'">'+(up?ARROW_UP:ARROW_DN)+Math.abs(delta).toFixed(1)+unit+' <span class="muted">'+cmp+'</span></div></div>';
 }
 function stats(){
   var act=CREDITS.filter(function(c){ return c.pag<c.plazo; });
@@ -1072,23 +1078,79 @@ function stats(){
   var clientes={}; act.forEach(function(c){ clientes[c.cid]=1; });
   return {act:act,cartera:cartera,vl:vl,venc:venc,mora:cartera?venc/cartera*100:0,corriente:cartera?Math.round((1-enRiesgo/cartera)*100):100,clientes:Object.keys(clientes).length};
 }
-function renderDashboard(){
-  var s=stats();
-  $('kpiGrid').innerHTML=kpi('Cartera total',money(s.cartera),'positive',ARROW_UP,'4.2%',true)
-   +kpi('Clientes activos',s.clientes,'positive',ARROW_UP,'1.7%')
-   +kpi('Cartera vencida',money(s.venc),'negative',ARROW_UP,'12.4%')
-   +kpi('Tasa de morosidad',s.mora.toFixed(2)+'%','positive',ARROW_DN,'0.3 pp');
-  var M=[['Mar','Marzo',98],['Abr','Abril',112],['May','Mayo',91],['Jun','Junio',126],['Jul','Julio',117],['Ago','Agosto',134]];
-  $('barPlot').innerHTML=M.map(function(m,i){ return '<div class="bar-col"><div class="bar'+(i===5?' current':'')+'" style="height:'+Math.round(m[2]/160*100)+'%"><div class="bar-tooltip"><b>'+m[1]+'</b><span>'+money(m[2]*1000)+'</span></div></div></div>'; }).join('');
-  $('barLabels').innerHTML=M.map(function(m,i){ return '<span'+(i===5?' class="current"':'')+'>'+m[0]+'</span>'; }).join('');
-  var off=(213.6*(1-s.corriente/100)).toFixed(1);
-  $('gaugeHost').innerHTML='<div class="gauge-ring"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="none" stroke="#EFEFF2" stroke-width="7"/><circle cx="40" cy="40" r="34" fill="none" stroke="#17181C" stroke-width="7" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="'+off+'" style="transition:stroke-dashoffset .9s ease"/></svg><div class="gauge-num disp">'+s.corriente+'%</div></div><div class="gauge-info"><h4>Cartera al corriente</h4><div class="kpi-trend positive">'+ARROW_UP+'0.9% <span class="muted">vs. mes anterior</span></div></div>';
-  var cnt={'Al corriente':0,'Vencido':0,'Liquidado':0}; CREDITS.forEach(function(c){ cnt[estadoCred(c)]++; });
+/* ---- Periodos del dashboard (datos de la demostración) ---- */
+var MESES=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+var MESES_L=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+var PERIODOS=(function(){
+  var d=[],w=[],m=[],i;
+  for(i=0;i<10;i++){ var dt=new Date(2026,7,22-i); d.push(dt.getDate()+' '+MESES[dt.getMonth()]+' '+dt.getFullYear()); }
+  for(i=0;i<8;i++){ var en=new Date(2026,7,22-7*i), st=new Date(en.getTime()-6*86400000); w.push(st.getDate()+(st.getMonth()!==en.getMonth()?' '+MESES[st.getMonth()]:'')+' – '+en.getDate()+' '+MESES[en.getMonth()]+' '+en.getFullYear()); }
+  for(i=0;i<12;i++){ var mm=new Date(2026,7-i,1); m.push(MESES_L[mm.getMonth()]+' '+mm.getFullYear()); }
+  return {dia:d,semana:w,mes:m,anio:['2026','2025','2024']};
+})();
+function noise(x){ var s=Math.sin(x*12.9898+78.233)*43758.5453; return s-Math.floor(s); }
+var BASE_M=[134,117,126,91,112,98];
+function monthCollect(off){ if(off<6){ return BASE_M[off]*1000; } return Math.round(134000*Math.pow(0.975,off)*(0.88+0.24*noise(off+3))/100)*100; }
+function niceMax(v){ var p=Math.pow(10,Math.floor(Math.log(v)/Math.LN10)), n=v/p; return (n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p; }
+function axisLbl(v){
+  if(cur==='USD'){ v=v/USD_RATE; }
+  if(v>=1e6){ return (v/1e6).toFixed(v%1e6?1:0).replace('.0','')+'M'; }
+  if(v>=1e3){ return (v/1e3).toFixed(v%1e3?1:0).replace('.0','')+'K'; }
+  return String(Math.round(v));
+}
+function baseCounts(){ var c={C:0,V:0,L:0}; CREDITS.forEach(function(x){ var e=estadoCred(x); if(e==='Vencido'){ c.V++; } else if(e==='Liquidado'){ c.L++; } else { c.C++; } }); return c; }
+function snap(off){
+  var b=stats(), bc=baseCounts();
+  if(off===0){ return {cartera:b.cartera,clientes:b.clientes,venc:b.venc,mora:b.mora,corriente:b.corriente,nC:bc.C,nV:bc.V,nL:bc.L}; }
+  var n1=noise(off*3.1+1), n2=noise(off*5.7+2), n3=noise(off*2.3+3);
+  var cartera=b.cartera*Math.pow(0.965,off)*(0.97+0.06*n1);
+  var mora=b.mora*(1+0.035*off)*(0.9+0.2*n2);
+  return {cartera:cartera,venc:cartera*mora/100,mora:mora,
+    clientes:Math.max(1,Math.round(b.clientes*Math.pow(0.97,off)*(0.97+0.06*n3))),
+    corriente:Math.max(40,Math.min(99,Math.round(b.corriente-0.9*off*(0.6+n2)+(n1-0.5)*3))),
+    nV:Math.max(1,Math.round(bc.V*mora/b.mora)),nL:Math.max(0,Math.round(bc.L*Math.pow(0.7,off))),nC:Math.max(2,Math.round(bc.C*Math.pow(0.97,off)*(0.95+0.1*n3)))};
+}
+function periodModel(){
+  var p=S.period, bars=[], off, step, title, cmp, m0=monthCollect(0), j, k;
+  if(p.key==='mes'){
+    off=p.idx; step=1; cmp='vs. mes anterior'; title='Cobranza de los últimos 6 meses';
+    for(j=5;j>=0;j--){ var d=new Date(2026,7-off-j,1); bars.push({l:MESES[d.getMonth()],f:MESES_L[d.getMonth()]+' '+d.getFullYear(),v:monthCollect(off+j),cur:j===0}); }
+  } else if(p.key==='anio'){
+    var y=2026-p.idx; off=(2026-y)*12-(y===2026?0:4); step=12; cmp='vs. año anterior'; title='Cobranza mensual '+y;
+    for(k=0;k<12;k++){ var o=(2026-y)*12+(7-k), fut=o<0; bars.push({l:MESES[k],f:MESES_L[k]+' '+y+(fut?' (proyección)':''),v:fut?Math.round(m0*Math.pow(1.025,-o)/100)*100:monthCollect(o),cur:y===2026&&k===7,proj:fut}); }
+  } else if(p.key==='semana'){
+    off=p.idx*0.25; step=0.25; cmp='vs. semana anterior'; title='Cobranza diaria de la semana';
+    var DN=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'], base=monthCollect(Math.round(off))/22;
+    for(k=0;k<7;k++){ bars.push({l:DN[k].slice(0,3),f:DN[k],v:Math.round(base*(0.55+0.9*noise(p.idx*7+k+1))*(k>=5?0.35:1)/10)*10}); }
+  } else {
+    off=p.idx*0.03; step=0.03; cmp='vs. día anterior'; title='Cobranza por hora del día';
+    var b2=m0/22/10;
+    for(k=0;k<10;k++){ bars.push({l:(9+k)+'h',f:(9+k)+':00 – '+(10+k)+':00',v:Math.round(b2*(0.4+1.2*noise(p.idx*11+k+2))/10)*10}); }
+  }
+  if(p.key==='semana'||p.key==='dia'){ var mi=0; bars.forEach(function(x,i){ if(x.v>bars[mi].v){ mi=i; } }); bars[mi].cur=true; }
+  return {off:off,step:step,bars:bars,title:title,cmp:cmp};
+}
+function prodSegs(off){
   var byProd={}; CREDITS.forEach(function(c){ byProd[c.prod]=(byProd[c.prod]||0)+c.monto; });
-  var pc=['var(--accent)','var(--ink)','#9AA3F5'], pi=0, pseg=Object.keys(byProd).map(function(k){ return {l:k.replace('Crédito ',''),v:byProd[k],c:pc[pi++%3]}; });
-  var top=pseg.slice().sort(function(a,b){ return b.v-a.v; })[0], tot=sum(pseg,function(x){ return x.v; });
-  $('dashDonuts').innerHTML=donutCard('Cartera por estado',[{l:'Al corriente',v:cnt['Al corriente'],c:'var(--green)'},{l:'Vencida',v:cnt['Vencido'],c:'var(--red)'},{l:'Liquidada',v:cnt['Liquidado'],c:'var(--blue)'}],cnt['Vencido'],'vencidos')
-   +donutCard('Créditos por producto',pseg,Math.round(top.v/tot*100)+'%',top.l);
+  var pc=['var(--accent)','var(--ink)','#9AA3F5'], i=0;
+  return Object.keys(byProd).map(function(k){ var f=off===0?1:(0.85+0.3*noise(off*2+i)); return {l:k.replace('Crédito ',''),v:byProd[k]*f,c:pc[i++%3]}; });
+}
+function renderDashboard(){
+  var pm=periodModel(), a=snap(pm.off), b=snap(pm.off+pm.step);
+  $('kpiGrid').innerHTML=kpi('Cartera total',money(a.cartera),pct(a.cartera,b.cartera),true,'%',pm.cmp,true)
+   +kpi('Clientes activos',a.clientes,pct(a.clientes,b.clientes),true,'%',pm.cmp)
+   +kpi('Cartera vencida',money(a.venc),pct(a.venc,b.venc),false,'%',pm.cmp)
+   +kpi('Tasa de morosidad',a.mora.toFixed(2)+'%',a.mora-b.mora,false,' pp',pm.cmp);
+  var mx=niceMax(Math.max.apply(null,pm.bars.map(function(x){ return x.v; }))*1.05);
+  $('barTitle').textContent=pm.title;
+  $('barAxis').innerHTML=[1,0.75,0.5,0.25,0].map(function(f){ return '<span>'+axisLbl(mx*f)+'</span>'; }).join('');
+  $('barPlot').innerHTML=pm.bars.map(function(x){ return '<div class="bar-col"><div class="bar'+(x.cur?' current':'')+(x.proj?' proj':'')+'" style="height:'+Math.max(2,Math.round(x.v/mx*100))+'%"><div class="bar-tooltip"><b>'+x.f+'</b><span>'+money(x.v)+'</span></div></div></div>'; }).join('');
+  $('barLabels').innerHTML=pm.bars.map(function(x){ return '<span'+(x.cur?' class="current"':'')+'>'+x.l+'</span>'; }).join('');
+  var dg=a.corriente-b.corriente, off=(213.6*(1-a.corriente/100)).toFixed(1);
+  $('gaugeHost').innerHTML='<div class="gauge-ring"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="none" stroke="#EFEFF2" stroke-width="7"/><circle cx="40" cy="40" r="34" fill="none" stroke="#17181C" stroke-width="7" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="'+off+'" style="transition:stroke-dashoffset .9s ease"/></svg><div class="gauge-num disp">'+a.corriente+'%</div></div><div class="gauge-info"><h4>Cartera al corriente</h4><div class="kpi-trend '+(dg>=0?'positive':'negative')+'">'+(dg>=0?ARROW_UP:ARROW_DN)+Math.abs(dg).toFixed(1)+' pp <span class="muted">'+pm.cmp+'</span></div></div>';
+  var ps=prodSegs(pm.off), top=ps.slice().sort(function(x,y){ return y.v-x.v; })[0], tot=sum(ps,function(x){ return x.v; });
+  $('dashDonuts').innerHTML=donutCard('Cartera por estado',[{l:'Al corriente',v:a.nC,c:'var(--green)'},{l:'Vencida',v:a.nV,c:'var(--red)'},{l:'Liquidada',v:a.nL,c:'var(--blue)'}],a.nV,'vencidos')
+   +donutCard('Créditos por producto',ps,Math.round(top.v/tot*100)+'%',top.l);
 }
 function lineChart(vals,labels){
   var mn=Math.min.apply(null,vals), mx=Math.max.apply(null,vals), rg=(mx-mn)||1;
@@ -1131,7 +1193,7 @@ var VIEW_META={
   seguimiento:['Seguimiento','Gestión de cobranza por crédito'],
   conciliacion:['Conciliación bancaria','Movimientos detectados desde la cuenta bancaria'],
   analitica:['Analítica','Métricas detalladas de la cartera'],
-  asistente:['Asistente IA','Consulta datos con lenguaje natural']
+  asistente:['Zuri','Tu asistente de IA de Finexa']
 };
 var NAV_PARENT={cliente:'clientes',credito:'creditos',seguimiento:'cobranza'};
 var RENDER={dashboard:renderDashboard,clientes:renderClientes,cliente:renderCliente,creditos:renderCreditos,credito:renderCredito,pagos:renderPagos,cartera:renderCartera,cobranza:renderCobranza,seguimiento:renderSeguimiento,analitica:renderAnalitica};
@@ -1158,21 +1220,27 @@ function closePill(){ pillDropdown.classList.remove('open'); openPill=null; }
 function closeFooter(){ footerDropdown.classList.remove('open'); openFooter=null; }
 function closeNotif(){ notifDropdown.classList.remove('open'); }
 function closeAll(){ closePill(); closeFooter(); closeNotif(); }
-var PILL_OPTIONS={dia:['22 Ago 2026','21 Ago 2026','20 Ago 2026','19 Ago 2026','18 Ago 2026'],semana:['18 – 24 Ago 2026','11 – 17 Ago 2026','4 – 10 Ago 2026','28 Jul – 3 Ago 2026'],mes:['Agosto 2026','Julio 2026','Junio 2026','Mayo 2026','Abril 2026','Marzo 2026'],anio:['2026','2025','2024']};
-var PILL_DEFAULT={dia:'22 Ago 2026',semana:'18 – 24 Ago 2026',mes:'1 – 31 Ago 2026',anio:'Ene – Dic 2026'};
+function badgeLabel(k,i){
+  var o=PERIODOS[k][i];
+  if(k==='mes'){ var d=new Date(2026,7-i,1); return '1 – '+new Date(d.getFullYear(),d.getMonth()+1,0).getDate()+' '+MESES[d.getMonth()]+' '+d.getFullYear(); }
+  if(k==='anio'){ return 'Ene – Dic '+o; }
+  return o;
+}
+function setPeriod(k,i){ S.period={key:k,idx:i}; $('dateBadgeText').textContent=badgeLabel(k,i); renderDashboard(); }
+function showPillOpts(k){
+  pillDropdown.innerHTML=PERIODOS[k].map(function(o,i){ return '<div class="pill-dropdown-item'+(S.period.key===k&&S.period.idx===i?' sel':'')+'" data-k="'+k+'" data-idx="'+i+'">'+o+'</div>'; }).join('');
+  pillDropdown.classList.add('open');
+}
 document.querySelectorAll('[data-pill]').forEach(function(p){
   p.addEventListener('click',function(e){
     e.stopPropagation(); closeFooter(); closeNotif();
     var k=p.getAttribute('data-pill');
     document.querySelectorAll('[data-pill]').forEach(function(x){ x.classList.remove('active'); }); p.classList.add('active');
-    $('dateBadgeText').textContent=PILL_DEFAULT[k];
     if(openPill===k){ closePill(); return; }
-    openPill=k;
-    pillDropdown.innerHTML=PILL_OPTIONS[k].map(function(o){ return '<div class="pill-dropdown-item" data-opt="'+o+'">'+o+'</div>'; }).join('');
-    pillDropdown.classList.add('open');
+    setPeriod(k,0); openPill=k; showPillOpts(k);
   });
 });
-pillDropdown.addEventListener('click',function(e){ var i=e.target.closest('.pill-dropdown-item'); if(i){ $('dateBadgeText').textContent=i.getAttribute('data-opt'); closePill(); } });
+pillDropdown.addEventListener('click',function(e){ var it=e.target.closest('.pill-dropdown-item'); if(it){ setPeriod(it.getAttribute('data-k'),+it.getAttribute('data-idx')); closePill(); } });
 var FOOTER_OPTIONS={
   config:{title:'Configuración',items:['Perfil de la cuenta','Usuarios y permisos','Notificaciones','Seguridad y accesos','Integraciones bancarias','Apariencia','Idioma y región','Facturación de la cuenta']},
   help:{title:'Centro de ayuda',items:['Preguntas frecuentes','Documentación de Finexa','Contactar soporte','Historial de tickets','Novedades del producto','Enviar sugerencia']},
@@ -1189,10 +1257,10 @@ document.querySelectorAll('[data-footer]').forEach(function(item){
   });
 });
 var NOTIFS=[
-  {t:'Marina Gómez Vidal lleva 35 días de atraso',h:'Hace 2 h',c:'red'},
+  {t:'Jair de Roo Mendez lleva 35 días de atraso',h:'Hace 2 h',c:'red'},
   {t:'Se concilió un abono de $23,000 (Ref. 29)',h:'Hace 5 h',c:'green'},
-  {t:'Nuevo crédito otorgado a Sofía Ramírez Torres',h:'Hace 1 día',c:'blue'},
-  {t:'Carlos Delgado Ruiz no contestó la llamada de cobranza',h:'Hace 1 día',c:'amber'},
+  {t:'Nuevo crédito otorgado a Yuritzi Figueroa',h:'Hace 1 día',c:'blue'},
+  {t:'Carlos Alberto Morales no contestó la llamada de cobranza',h:'Hace 1 día',c:'amber'},
   {t:'Rodrigo Suárez prometió pagar el 25/08/2026',h:'Hace 1 día',c:'amber'},
   {t:'La cartera vencida subió 12.4% este mes',h:'Hace 2 días',c:'red'}
 ];
@@ -1212,6 +1280,7 @@ notifDropdown.addEventListener('click',function(e){
 function refreshMoney(){
   document.querySelectorAll('.money[data-mxn]').forEach(function(el){ el.textContent=formatMoney(el.getAttribute('data-mxn'),+el.getAttribute('data-dec')||0); });
   Object.keys(tableStore).forEach(function(id){ var w=$(id); if(w){ w.innerHTML=tableInner(id); } });
+  if(document.querySelector('.view.active[data-view="dashboard"]')){ renderDashboard(); }
 }
 document.querySelectorAll('.cur-btn').forEach(function(b){
   b.addEventListener('click',function(){ cur=b.getAttribute('data-cur'); document.querySelectorAll('.cur-btn').forEach(function(x){ x.classList.remove('active'); }); b.classList.add('active'); refreshMoney(); });
@@ -1321,7 +1390,7 @@ function respond(text){
   if(/credit/.test(q)){ return {h:'<p>Créditos registrados:</p>'+buildTable('credits'),w:1}; }
   if(/cliente/.test(q)){ return {h:'<p>Directorio de clientes:</p>'+buildTable('clients'),w:1}; }
   if(/resum/.test(q)){ return {h:'Resumen del mes: cartera total de '+formatMoney(st.cartera)+', '+st.clientes+' clientes activos y una tasa de morosidad de '+st.mora.toFixed(2)+'%. La cartera vencida suma '+formatMoney(st.venc)+'.',w:0}; }
-  return {h:'Aún no tengo acceso a esa información. Prueba con cartera vencida, créditos, clientes, pagos o un resumen del mes.',w:0};
+  return {h:'Todavía no tengo esa información, soy Zuri y estoy aprendiendo. Prueba con cartera vencida, créditos, clientes, pagos o un resumen del mes.',w:0};
 }
 var aBody=$('assistantBody'), aInput=$('assistantInput');
 function addMsg(h,who){ var d=document.createElement('div'); d.className='msg '+who; d.innerHTML=h; aBody.appendChild(d); aBody.scrollTop=aBody.scrollHeight; }
@@ -1334,7 +1403,7 @@ function aSend(text){
 $('assistantSend').addEventListener('click',function(){ aSend(); });
 aInput.addEventListener('keydown',function(e){ if(e.key==='Enter'){ aSend(); } });
 document.querySelectorAll('#assistantChips [data-chip]').forEach(function(c){ c.addEventListener('click',function(){ aSend(c.textContent.trim()); }); });
-$('newChatBtn').addEventListener('click',function(){ aBody.innerHTML='<div class="msg bot">¡Hola! 👋 Soy el asistente de Finexa. Pregúntame por la cartera vencida, créditos, clientes, pagos o pídeme un resumen del mes.</div>'; });
+$('newChatBtn').addEventListener('click',function(){ aBody.innerHTML='<div class="msg bot">¡Hola! 👋 Soy Zuri, tu asistente de Finexa. Pregúntame por la cartera vencida, créditos, clientes, pagos o pídeme un resumen del mes.</div>'; });
 
 /* ================= Init ================= */
 switchView('dashboard');
